@@ -77,6 +77,7 @@
       afterDetails: [
         {
           label: 'Bulk actions',
+          context: { x: 478, y: 285, width: 668, height: 212 },
           description:
             'Release Appointments sits with the table and the records it acts on.',
           x: 543,
@@ -86,7 +87,7 @@
         },
         {
           label: 'Page actions',
-          context: { x: 920, y: 150, width: 910, height: 160 },
+          context: { x: 920, y: 150, width: 910, height: 125 },
           description:
             'Customize Filters and Book Appointment are separate from actions on selected records.',
           x: 1209,
@@ -139,7 +140,7 @@
       afterDetails: [
         {
           label: 'Quick filters',
-          context: { x: 1008, y: 270, width: 500, height: 100 },
+          context: { x: 1008, y: 270, width: 500, height: 80 },
           description:
             'Ready to Transfer is a selected filter preset, rather than another page in the hierarchy.',
           x: 1150,
@@ -149,6 +150,7 @@
         },
         {
           label: 'Bulk actions',
+          context: { x: 460, y: 360, width: 752, height: 178 },
           description:
             'Schedule and transfer actions sit directly above the selectable records.',
           x: 533,
@@ -206,6 +208,7 @@
       afterDetails: [
         {
           label: 'Separate view settings',
+          context: { x: 430, y: 190, width: 1140, height: 110 },
           description:
             'View settings are separate from actions on appointment records.',
           x: 450,
@@ -215,6 +218,7 @@
         },
         {
           label: 'Visible filters',
+          context: { x: 415, y: 310, width: 1200, height: 660 },
           description:
             'Checkboxes let people choose which filters appear beside the table.',
           x: 515,
