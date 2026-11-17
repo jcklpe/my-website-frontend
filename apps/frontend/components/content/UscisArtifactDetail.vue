@@ -5,11 +5,12 @@
     caption: string;
     width: number;
     height: number;
-    treatment: 'loupe' | 'rectangular' | 'layers';
+    treatment: 'opposed' | 'rectangular' | 'layers';
     paired?: boolean;
     details: {
       label: string;
       description: string;
+      context?: { x: number; y: number; width: number; height: number };
       x: number;
       y: number;
       width: number;
@@ -32,7 +33,6 @@
   });
   const callouts = computed(() =>
     props.details.map((detail, index) => {
-      const circular = props.treatment === 'loupe';
       const landscape = props.width > props.height;
       // These placements lift details across different edges of the full screen.
       let placement =
@@ -51,82 +51,49 @@
             ? { x: 465, y: 25, width: 400 }
             : { x: 35, y: 410, width: 470 };
       }
-      if (circular) {
+      if (props.treatment === 'opposed') {
         placement =
           index === 0
-            ? { x: 25, y: 105, width: 300 }
-            : { x: 540, y: 585, width: 280 };
+            ? { x: 25, y: 105, width: 400 }
+            : { x: 480, y: 535, width: 380 };
       }
       const { x, width } = placement;
+      const paddingX = detail.width * 0.12;
+      const paddingY = Math.max(56, detail.height * 0.3);
+      const cropLeft = Math.max(0, detail.x - paddingX);
+      const cropTop = Math.max(0, detail.y - paddingY);
+      const crop = detail.context ?? {
+        x: cropLeft,
+        y: cropTop,
+        width:
+          Math.min(props.width, detail.x + detail.width + paddingX) - cropLeft,
+        height:
+          Math.min(props.height, detail.y + detail.height + paddingY) - cropTop,
+      };
+      const height = (width * crop.height) / crop.width;
+      const radius = Math.min(32, height * 0.24);
       let y = placement.y;
-      const height = circular ? width : (width * detail.height) / detail.width;
       if (props.treatment === 'layers' && index === 0) {
         y = screen.value.y - height * 0.35;
       }
-      const cropSize = Math.max(detail.width * 1.15, detail.height * 1.8);
-      const crop = circular
-        ? {
-            x: detail.x + detail.width / 2 - cropSize / 2,
-            y: detail.y + detail.height / 2 - cropSize / 2,
-            width: cropSize,
-            height: cropSize,
-          }
-        : detail;
       const scale = screen.value.width / props.width;
       const source = {
-        x: screen.value.x + detail.x * scale,
-        y: screen.value.y + detail.y * scale,
-        width: detail.width * scale,
-        height: detail.height * scale,
+        x: screen.value.x + crop.x * scale,
+        y: screen.value.y + crop.y * scale,
+        width: crop.width * scale,
+        height: crop.height * scale,
       };
-      const sourceCenter = {
-        x: source.x + source.width / 2,
-        y: source.y + source.height / 2,
-      };
-      const targetCenter = { x: x + width / 2, y: y + height / 2 };
-      const dx = targetCenter.x - sourceCenter.x;
-      const dy = targetCenter.y - sourceCenter.y;
-      const distance = Math.hypot(dx, dy);
-      const sourceFraction =
-        1 /
-        Math.max(
-          Math.abs(dx) / (source.width / 2),
-          Math.abs(dy) / (source.height / 2),
-        );
-      const targetFraction = circular
-        ? width / 2 / distance
-        : 1 / Math.max(Math.abs(dx) / (width / 2), Math.abs(dy) / (height / 2));
-      const start = {
-        x: sourceCenter.x + dx * sourceFraction,
-        y: sourceCenter.y + dy * sourceFraction,
-      };
-      const end = {
-        x: targetCenter.x - dx * targetFraction,
-        y: targetCenter.y - dy * targetFraction,
-      };
-      // The wide original navigation screen has another source region directly below this one.
-      if (landscape && !circular && index === 0) {
-        start.x = source.x;
-        start.y = source.y + source.height / 2;
-        end.x = x + width * 0.2;
-        end.y = y;
-      }
-      // Overlapping source and inset need no connector. Otherwise stop exactly at both visible boundaries.
-      const leader =
-        distance > 0 && sourceFraction + targetFraction < 0.96
-          ? `M ${start.x} ${start.y} L ${end.x} ${end.y}`
-          : undefined;
+      const sourceRadius = (radius * source.width) / width;
+      const target = { x, y, width, height };
+      const guides = projectionGuides(source, sourceRadius, target, radius);
       return {
         ...detail,
-        x,
-        y,
-        width,
-        height,
+        ...target,
+        radius,
         crop,
         source,
-        circular,
-        leader,
-        start,
+        sourceRadius,
+        guides,
       };
     }),
   );
@@ -136,6 +103,64 @@
       ...callouts.value.map((detail) => detail.y + detail.height + 45),
     ),
   );
+
+  type Frame = { x: number; y: number; width: number; height: number };
+  type Corner = { x: number; y: number; frame: 'source' | 'target' };
+
+  function roundedCorners(
+    rect: Frame,
+    radius: number,
+    frame: Corner['frame'],
+  ): Corner[] {
+    // The diagonal point of each rounded corner lies on the visible frame boundary.
+    const inset = radius * (1 - Math.SQRT1_2);
+    const left = rect.x + inset;
+    const right = rect.x + rect.width - inset;
+    const top = rect.y + inset;
+    const bottom = rect.y + rect.height - inset;
+    return [
+      { x: left, y: top, frame },
+      { x: right, y: top, frame },
+      { x: right, y: bottom, frame },
+      { x: left, y: bottom, frame },
+    ];
+  }
+
+  function projectionGuides(
+    source: Frame,
+    sourceRadius: number,
+    target: Frame,
+    radius: number,
+  ) {
+    const corners = [
+      ...roundedCorners(source, sourceRadius, 'source'),
+      ...roundedCorners(target, radius, 'target'),
+    ];
+    corners.sort((a, b) => a.x - b.x || a.y - b.y);
+    function turn(a: Corner, b: Corner, c: Corner) {
+      return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    }
+    function outerEdge(points: Corner[]) {
+      const edge: Corner[] = [];
+      for (const point of points) {
+        while (
+          edge.length > 1 &&
+          turn(edge[edge.length - 2]!, edge[edge.length - 1]!, point) <= 0
+        ) {
+          edge.pop();
+        }
+        edge.push(point);
+      }
+      return edge.slice(0, -1);
+    }
+    // Only the outer connecting edges are drawn; four corner lines would cross through the enlarged content.
+    const hull = [...outerEdge(corners), ...outerEdge([...corners].reverse())];
+    return hull.flatMap((point, index) => {
+      const next = hull[(index + 1) % hull.length]!;
+      if (point.frame === next.frame) return [];
+      return [`M ${point.x} ${point.y} L ${next.x} ${next.y}`];
+    });
+  }
 
   function inspect() {
     void openImage(props.src, props.alt, thumbnail.value);
@@ -167,49 +192,38 @@
       >
         <g aria-hidden="true">
           <g v-for="detail in callouts" :key="detail.label">
-            <rect class="source-region" v-bind="detail.source" />
-            <path v-if="detail.leader" class="leader" :d="detail.leader" />
-            <circle
-              v-if="detail.leader"
-              class="source-dot"
-              :cx="detail.start.x"
-              :cy="detail.start.y"
-              r="3"
+            <rect
+              class="source-region"
+              v-bind="detail.source"
+              :rx="detail.sourceRadius"
+            />
+            <path
+              v-for="guide in detail.guides"
+              :key="guide"
+              class="leader"
+              :d="guide"
             />
           </g>
         </g>
         <g v-for="(detail, index) in callouts" :key="detail.label">
           <defs>
             <clipPath :id="`${drawingId}-${index}`">
-              <circle
-                v-if="detail.circular"
-                :cx="detail.x + detail.width / 2"
-                :cy="detail.y + detail.height / 2"
-                :r="detail.width / 2"
-              />
               <rect
-                v-else
                 :x="detail.x"
                 :y="detail.y"
                 :width="detail.width"
                 :height="detail.height"
+                :rx="detail.radius"
               />
             </clipPath>
           </defs>
-          <circle
-            v-if="detail.circular"
-            class="callout-ground"
-            :cx="detail.x + detail.width / 2"
-            :cy="detail.y + detail.height / 2"
-            :r="detail.width / 2"
-          />
           <rect
-            v-else
             class="callout-ground"
             :x="detail.x"
             :y="detail.y"
             :width="detail.width"
             :height="detail.height"
+            :rx="detail.radius"
           />
           <g :clip-path="`url(#${drawingId}-${index})`">
             <svg
@@ -223,24 +237,15 @@
               <image :href="src" :width="width" :height="height" />
             </svg>
           </g>
-          <circle
-            v-if="detail.circular"
-            class="callout-outline"
-            :cx="detail.x + detail.width / 2"
-            :cy="detail.y + detail.height / 2"
-            :r="detail.width / 2"
-          />
           <rect
-            v-else
             class="callout-outline"
             :x="detail.x"
             :y="detail.y"
             :width="detail.width"
             :height="detail.height"
+            :rx="detail.radius"
           />
-          <g
-            :transform="`translate(${detail.circular ? detail.x + detail.width / 2 : detail.x}, ${detail.y - 16})`"
-          >
+          <g :transform="`translate(${detail.x + 18}, ${detail.y - 16})`">
             <circle class="number-ground" r="13" />
             <text class="number" text-anchor="middle" dy="4">
               {{ index + 1 }}
@@ -314,10 +319,7 @@
   .leader {
     fill: none;
     stroke: var(--color-primary);
-    stroke-width: 1;
-  }
-  .source-dot {
-    fill: var(--color-primary);
+    stroke-width: 1.5;
   }
   .callout-ground {
     fill: white;
@@ -329,12 +331,6 @@
     fill: none;
     stroke: var(--color-primary);
     stroke-width: 1;
-  }
-  .layers .callout-ground {
-    filter: drop-shadow(10px 14px 0 #0c112b20);
-  }
-  .loupe .callout-ground {
-    filter: none;
   }
   .number-ground {
     fill: var(--color-primary);

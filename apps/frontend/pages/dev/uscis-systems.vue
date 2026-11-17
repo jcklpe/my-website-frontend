@@ -47,7 +47,7 @@
   const evidence = [
     {
       name: 'InfoPass',
-      beforeTreatment: 'loupe' as const,
+      beforeTreatment: 'opposed' as const,
       afterTreatment: 'rectangular' as const,
       before: { id: 413 },
       beforeLabel: 'Existing structure',
@@ -86,6 +86,7 @@
         },
         {
           label: 'Page actions',
+          context: { x: 920, y: 150, width: 910, height: 160 },
           description:
             'Customize Filters and Book Appointment are separate from actions on selected records.',
           x: 1209,
@@ -116,6 +117,7 @@
       beforeDetails: [
         {
           label: 'Nested navigation',
+          context: { x: 70, y: 145, width: 850, height: 190 },
           description:
             'Administration contains another row of pages, including Manage Users and List of Employees.',
           x: 280,
@@ -125,6 +127,7 @@
         },
         {
           label: 'Page tabs',
+          context: { x: 220, y: 330, width: 650, height: 270 },
           description:
             'The Manage Sites page introduces another set of tabs for Edit Site and Add Site.',
           x: 400,
@@ -136,6 +139,7 @@
       afterDetails: [
         {
           label: 'Quick filters',
+          context: { x: 1008, y: 270, width: 500, height: 100 },
           description:
             'Ready to Transfer is a selected filter preset, rather than another page in the hierarchy.',
           x: 1150,
