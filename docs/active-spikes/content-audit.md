@@ -50,3 +50,6 @@ The Editorial panel and Timeline styles also have insertable, unsynced native bl
 
 ## Case-study composition refinement
 The second USCIS pass restores the source deck’s deliberate image/text relationships without importing its slide furniture. Backstory is supporting context beside the narrative; Impact pairs a coherent text surface with the original illustration; problem/solution pairs and InfoPass stages remain editable core blocks with internal labels rather than a crowded heading hierarchy. Keep existing illustrations while replacement artwork is considered. Across the other retained case studies, consolidate uninterrupted image collections into wide masonry galleries and use wide native galleries for pairs, preserving narrative boundaries and image order.
+
+## Import cleanup boundary — 2026-11-17
+Audit all published local CMS Pages, writing posts, and case studies for import defects. Repair unambiguous duplicated opening media/titles, empty import remnants, and broken links with an established equivalent destination. Preserve prose, captions, attribution, canonical ownership, and authored compositions. Reused images that illustrate nearby text and ambiguous repetitions remain for human judgment. Back up the CMS, compare exact content changes, and verify the rendered results. This pass does not authorize deployment or broader narrative revisions.
