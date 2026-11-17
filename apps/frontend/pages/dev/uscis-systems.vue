@@ -3,7 +3,7 @@
 
   definePageMeta({ hideSiteNav: true });
   useSiteSeoMeta({
-    title: 'USCIS — Three systems, common ground',
+    title: 'USCIS — Connecting three appointment systems',
     description:
       'An interactive exploration of shared design patterns across three USCIS appointment systems.',
   });
@@ -20,21 +20,21 @@
   const stages = [
     {
       label: 'Separate systems',
-      title: 'Three products. Three ways of working.',
+      title: 'Each system had developed separately.',
       description:
-        'InfoPass, Adjudications, and Biometrics had evolved independently. Each had its own contract, stakeholders, and operating assumptions.',
+        'InfoPass, Adjudications, and Biometrics had evolved independently. Each had its own contract, stakeholders, and ways of working.',
     },
     {
       label: 'Shared work',
-      title: 'Look past the screens.',
+      title: 'The systems supported similar tasks.',
       description:
         'The interfaces looked different, but the work had common structure: finding records, narrowing results, and acting on them.',
     },
     {
       label: 'Common patterns',
-      title: 'A shared language. Room to work differently.',
+      title: 'Similar tasks could use the same patterns.',
       description:
-        'Align the patterns, not every decision. Shared ways to browse, filter, and act let products evolve without starting over each time.',
+        'Teams could reuse ways to browse, filter, and act on records while keeping the differences their products needed.',
     },
   ];
   const activeStage = computed(() => stages[stage.value]!);
@@ -45,9 +45,9 @@
       name: 'InfoPass',
       before: 413,
       after: 415,
-      title: 'Make the structure visible.',
+      title: 'Organizing records, filters, and actions',
       description:
-        'Separate page-level, bulk, and record-level actions. Bring filtering into a consistent relationship with the records it changes.',
+        'The proposed layout separated actions for the whole page, selected records, and individual records. Filters sat alongside the table.',
       beforeCaption: 'Original appointment-management screen',
       afterCaption: 'Record-management pattern proposed in the design work',
     },
@@ -55,9 +55,9 @@
       name: 'Adjudications',
       before: 416,
       after: 418,
-      title: 'Keep the workflow. Lose the maze.',
+      title: 'Replacing nested pages with filter presets',
       description:
-        'Deep page hierarchies hid the relationship between views. Quick-filter presets made those differences explicit while preserving the workflows people relied on.',
+        'The original screen had five levels of navigation. Filter presets kept those workflows available and showed which filters each view used.',
       beforeCaption: 'Original hierarchy, annotated with five layers',
       afterCaption: 'Quick-filter view from the design work',
     },
@@ -75,6 +75,12 @@
       ...findImage(activeEvidence.value.after),
     },
   ]);
+
+  const narrativeImages = computed(() => ({
+    logos: findImage(405),
+    research: findImage(1043),
+    governance: findImage(420),
+  }));
 
   function findImage(id: number) {
     const block = source.value?.blocks?.find(
@@ -110,15 +116,16 @@
     </nav>
 
     <header class="opening">
-      <p class="eyebrow">Design across organizational boundaries</p>
-      <h1>Three systems.<br /><em>Common ground.</em></h1>
+      <p class="eyebrow">Design system work at USCIS</p>
+      <h1>Connecting three<br /><em>appointment systems.</em></h1>
       <div class="opening-bottom">
         <a class="explore-link" href="#systems"
-          >Explore the relationship <span aria-hidden="true">↓</span></a
+          >Compare the systems <span aria-hidden="true">↓</span></a
         >
         <p>
-          Three appointment products had grown apart. The work was to find what
-          they could share—and give their teams a way to build on it.
+          InfoPass, Adjudications, and Biometrics handled appointment scheduling
+          at USCIS. I worked with their teams to identify shared needs and
+          develop patterns they could use across all three products.
         </p>
       </div>
     </header>
@@ -126,7 +133,7 @@
     <section
       id="systems"
       class="systems-section"
-      aria-label="Three systems, one shared design language"
+      aria-label="How the three systems could share design patterns"
     >
       <div
         class="stage-controls"
@@ -251,88 +258,76 @@
       </div>
     </section>
 
-    <section class="evidence-section" aria-labelledby="evidence-title">
-      <div class="evidence-heading">
-        <div>
-          <p class="eyebrow">Inside the actual work</p>
-          <h2 id="evidence-title">From pages<br />to <em>patterns.</em></h2>
-        </div>
-        <div class="evidence-intro">
-          <p>
-            Start with one product. Make the overlap concrete. Let the pattern
-            travel through useful work.
-          </p>
-          <p class="small-copy">
-            InfoPass was the starting point: the least complex application, with
-            a product owner open to experimentation.
-          </p>
-        </div>
-      </div>
-
-      <div
-        class="evidence-controls"
-        role="group"
-        aria-label="Choose interface evidence"
-      >
-        <button
-          v-for="(item, index) in evidence"
-          :key="item.name"
-          type="button"
-          :aria-pressed="selectedEvidence === index"
-          :class="{ 'is-selected': selectedEvidence === index }"
-          aria-controls="artifact-pair"
-          @click="selectedEvidence = index"
-        >
-          {{ item.name }} <span aria-hidden="true">↗</span>
-        </button>
-      </div>
-      <div class="evidence-description" aria-live="polite">
-        <h3>{{ activeEvidence.title }}</h3>
-        <p>{{ activeEvidence.description }}</p>
-      </div>
-      <div v-if="!error && source" id="artifact-pair" class="artifact-pair">
-        <figure
-          v-for="artifact in artifacts"
-          :key="artifact.label"
-          class="artifact"
-        >
-          <div class="artifact-heading">
-            <span>{{ artifact.label }}</span
-            ><span aria-hidden="true">↗</span>
+    <UscisPrototypeArticle :images="narrativeImages">
+      <section class="evidence-section" aria-labelledby="evidence-title">
+        <div class="evidence-heading">
+          <div>
+            <p class="eyebrow">Interface changes</p>
+            <h2 id="evidence-title">Comparing<br /><em>the interfaces</em></h2>
           </div>
-          <button
-            v-if="artifact.src"
-            type="button"
-            class="image-button"
-            :aria-label="`Enlarge: ${artifact.caption}`"
-            @click="inspectArtifact($event, artifact.src, artifact.alt)"
-          >
-            <img :src="artifact.src" :alt="artifact.alt" loading="lazy" />
-            <span class="image-hint">Open full artifact ↗</span>
-          </button>
-          <p v-else class="unavailable">This source image is unavailable.</p>
-          <figcaption>{{ artifact.caption }}</figcaption>
-        </figure>
-      </div>
-      <p v-else class="unavailable">
-        The original images are unavailable. You can still explore the model
-        above or read the full case study.
-      </p>
-    </section>
+          <div class="evidence-intro">
+            <p>
+              Many pages displayed records, filtered them, and let users act on
+              them. A shared layout could support those tasks across products.
+            </p>
+            <p class="small-copy">
+              These original screens and proposed designs show how that approach
+              applied to InfoPass and Adjudications.
+            </p>
+          </div>
+        </div>
 
-    <section class="closing">
-      <p class="eyebrow">The work behind the interfaces</p>
-      <h2>Common patterns need<br /><em>common understanding.</em></h2>
-      <div class="closing-bottom">
-        <p>
-          Research, shared vocabulary, and design governance made coordination
-          possible across products. The interface was one part of that work.
-        </p>
-        <NuxtLink :to="caseStudyPath"
-          >Read the full case study <span aria-hidden="true">↗</span></NuxtLink
+        <div
+          class="evidence-controls"
+          role="group"
+          aria-label="Choose interface evidence"
         >
-      </div>
-    </section>
+          <button
+            v-for="(item, index) in evidence"
+            :key="item.name"
+            type="button"
+            :aria-pressed="selectedEvidence === index"
+            :class="{ 'is-selected': selectedEvidence === index }"
+            aria-controls="artifact-pair"
+            @click="selectedEvidence = index"
+          >
+            {{ item.name }} <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="evidence-description" aria-live="polite">
+          <h3>{{ activeEvidence.title }}</h3>
+          <p>{{ activeEvidence.description }}</p>
+        </div>
+        <div v-if="!error && source" id="artifact-pair" class="artifact-pair">
+          <figure
+            v-for="artifact in artifacts"
+            :key="artifact.label"
+            class="artifact"
+          >
+            <div class="artifact-heading">
+              <span>{{ artifact.label }}</span
+              ><span aria-hidden="true">↗</span>
+            </div>
+            <button
+              v-if="artifact.src"
+              type="button"
+              class="image-button"
+              :aria-label="`Enlarge: ${artifact.caption}`"
+              @click="inspectArtifact($event, artifact.src, artifact.alt)"
+            >
+              <img :src="artifact.src" :alt="artifact.alt" loading="lazy" />
+              <span class="image-hint">View full image ↗</span>
+            </button>
+            <p v-else class="unavailable">This source image is unavailable.</p>
+            <figcaption>{{ artifact.caption }}</figcaption>
+          </figure>
+        </div>
+        <p v-else class="unavailable">
+          The original images are unavailable. You can still explore the model
+          above or read the full case study.
+        </p>
+      </section>
+    </UscisPrototypeArticle>
   </div>
 </template>
 
@@ -397,7 +392,7 @@
 
   h1 {
     margin: 0;
-    font: 400 clamp(100px, 16vw, 232px)/0.85 var(--font-bodoni);
+    font: 400 clamp(76px, 12vw, 174px)/0.85 var(--font-bodoni);
     letter-spacing: -0.015em;
     em {
       color: var(--model-blue);
@@ -943,43 +938,6 @@
     padding: 32px;
     background: var(--color-surface-blueprint);
   }
-  .closing {
-    padding: 65px 7vw 80px;
-    background: var(--color-ink);
-    color: var(--color-surface);
-  }
-  .closing h2 {
-    margin: 0;
-    font: 400 clamp(60px, 8vw, 120px)/1.03 var(--font-bodoni);
-    letter-spacing: -0.04em;
-  }
-  .closing em {
-    color: #a8bfff;
-  }
-  .closing-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 40px;
-    margin-top: 40px;
-  }
-  .closing-bottom p {
-    max-width: 500px;
-    margin: 0;
-    font-size: 18px;
-    line-height: 1.6;
-  }
-  .closing-bottom a {
-    padding-bottom: 10px;
-    border-bottom: 1px solid;
-    color: var(--color-surface);
-    text-decoration: none;
-    font: 14px var(--font-mono);
-  }
-  .closing-bottom a span {
-    margin-left: 24px;
-  }
-
   @media (max-width: 900px) {
     .stage-controls button {
       padding: 16px 12px;
@@ -1027,7 +985,7 @@
       letter-spacing: 0.02em;
     }
     h1 {
-      font-size: clamp(64px, 19vw, 110px);
+      font-size: clamp(52px, 14vw, 84px);
     }
     .opening-bottom {
       flex-direction: column-reverse;
@@ -1215,17 +1173,6 @@
     }
     .closing {
       padding: 45px 5vw;
-    }
-    .closing h2 {
-      font-size: 58px;
-    }
-    .closing-bottom {
-      flex-direction: column;
-      align-items: start;
-      gap: 28px;
-    }
-    .closing-bottom p {
-      font-size: 16px;
     }
   }
 
