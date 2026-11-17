@@ -14,17 +14,9 @@
       height: number;
     }[];
   }>();
-  const selected = ref(0);
-  const detail = computed(() => props.details[selected.value]!);
   const cropId = useId();
   const { openImage } = useImageLightbox();
   const thumbnail = ref<HTMLImageElement>();
-  watch(
-    () => props.src,
-    () => {
-      selected.value = 0;
-    },
-  );
 
   function inspect() {
     void openImage(props.src, props.alt, thumbnail.value);
@@ -33,51 +25,24 @@
 
 <template>
   <div class="inspection">
-    <button
-      type="button"
-      class="overview"
-      :aria-label="`Enlarge: ${caption}`"
-      @click="inspect"
+    <figure
+      v-for="(detail, index) in details"
+      :key="detail.label"
+      class="detail"
     >
-      <img ref="thumbnail" :src="src" :alt="alt" loading="lazy" />
+      <div class="detail-heading">
+        <span class="marker" aria-hidden="true">{{ index + 1 }}</span>
+        <span>{{ detail.label }}</span>
+      </div>
       <svg
-        class="locator"
-        :viewBox="`0 0 ${width} ${height}`"
-        preserveAspectRatio="xMidYMin meet"
-        aria-hidden="true"
-      >
-        <rect
-          :x="detail.x"
-          :y="detail.y"
-          :width="detail.width"
-          :height="detail.height"
-        />
-      </svg>
-      <span class="image-hint">View full image ↗</span>
-    </button>
-    <div
-      class="detail-controls"
-      role="group"
-      :aria-label="`Magnified details: ${caption}`"
-    >
-      <button
-        v-for="(item, index) in details"
-        :key="item.label"
-        type="button"
-        :aria-pressed="selected === index"
-        @click="selected = index"
-      >
-        {{ item.label }}
-      </button>
-    </div>
-    <figure class="detail">
-      <svg
+        class="excerpt"
         :viewBox="`${detail.x} ${detail.y} ${detail.width} ${detail.height}`"
+        :style="{ aspectRatio: `${detail.width} / ${detail.height}` }"
         role="img"
         :aria-label="`Magnified detail: ${detail.label}`"
       >
         <defs>
-          <clipPath :id="cropId">
+          <clipPath :id="`${cropId}-${index}`">
             <rect
               :x="detail.x"
               :y="detail.y"
@@ -90,30 +55,108 @@
           :href="src"
           :width="width"
           :height="height"
-          :clip-path="`url(#${cropId})`"
+          :clip-path="`url(#${cropId}-${index})`"
         />
       </svg>
-      <figcaption aria-live="polite">{{ detail.description }}</figcaption>
+      <figcaption>{{ detail.description }}</figcaption>
     </figure>
+    <button
+      type="button"
+      class="overview"
+      :aria-label="`Enlarge: ${caption}`"
+      @click="inspect"
+    >
+      <span
+        class="overview-image"
+        :style="{ aspectRatio: `${width} / ${height}` }"
+      >
+        <img ref="thumbnail" :src="src" :alt="alt" loading="lazy" />
+        <svg
+          class="locator"
+          :viewBox="`0 0 ${width} ${height}`"
+          aria-hidden="true"
+        >
+          <rect
+            v-for="detail in details"
+            :key="detail.label"
+            :x="detail.x"
+            :y="detail.y"
+            :width="detail.width"
+            :height="detail.height"
+          />
+        </svg>
+      </span>
+      <span class="overview-label"
+        >View the full screen <span aria-hidden="true">↗</span></span
+      >
+    </button>
   </div>
 </template>
 
 <style scoped lang="scss">
-  .overview {
-    position: relative;
+  .inspection {
+    padding: 24px 0 0;
+  }
+  .detail {
+    margin: 0 0 32px;
+  }
+  .detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font: 14px/1.4 var(--font-mono);
+  }
+  .marker {
+    display: grid;
+    place-items: center;
+    flex: 0 0 24px;
+    height: 24px;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    font-size: 12px;
+  }
+  .excerpt {
     display: block;
     width: 100%;
-    padding: 0;
-    border: 1px solid var(--color-ink);
+    height: auto;
     background: white;
+    outline: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+  }
+  .detail figcaption {
+    margin: 14px 0 0;
+    max-width: 46ch;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .overview {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px 0;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    background: transparent;
+    color: var(--color-primary);
+    text-align: left;
     cursor: zoom-in;
+  }
+  .overview-image {
+    position: relative;
+    display: block;
+    flex: none;
+    width: auto;
+    height: 108px;
+    max-width: 48%;
+    outline: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    background: white;
   }
   .overview img {
     display: block;
     width: 100%;
-    height: clamp(250px, 30vw, 420px);
+    height: 100%;
     object-fit: contain;
-    object-position: top;
   }
   .locator {
     position: absolute;
@@ -125,70 +168,12 @@
   .locator rect {
     fill: #2657eb15;
     stroke: var(--color-primary);
-    stroke-width: 2;
+    stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
-  .image-hint {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    padding: 8px 10px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-ink);
-    color: var(--color-ink);
-    font: 11px var(--font-mono);
-  }
-  .detail-controls {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding-top: 24px;
-    margin-top: 0;
-  }
-  .detail-controls::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    height: 20px;
-    border-left: 1px solid var(--color-primary);
-  }
-  .detail-controls button {
-    padding: 10px 0;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: transparent;
-    font: 12px var(--font-mono);
-    color: var(--color-muted);
-    cursor: pointer;
-  }
-  .detail-controls button[aria-pressed='true'] {
-    color: var(--color-primary);
-    border-color: var(--color-primary);
-  }
-  .detail {
-    margin: 12px 0 0;
-  }
-  .detail svg {
-    display: block;
-    width: 100%;
-    height: 220px;
-    box-sizing: border-box;
-    padding: 12px;
-    background: white;
-    border: 2px solid var(--color-primary);
-    box-shadow: 6px 6px 0 #2657eb18;
-  }
-  .detail figcaption {
-    margin-top: 18px;
-    font-size: 16px;
-    line-height: 1.5;
-  }
-  @include breakpoint(phone) {
-    .detail svg {
-      height: 180px;
-      padding: 8px;
-    }
+  .overview-label {
+    font: 12px/1.6 var(--font-mono);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 </style>
