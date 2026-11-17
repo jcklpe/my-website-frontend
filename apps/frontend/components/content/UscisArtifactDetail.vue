@@ -6,6 +6,7 @@
     width: number;
     height: number;
     treatment: 'loupe' | 'rectangular' | 'layers';
+    paired?: boolean;
     details: {
       label: string;
       description: string;
@@ -142,7 +143,7 @@
 </script>
 
 <template>
-  <div class="inspection" :class="treatment">
+  <div class="inspection" :class="[treatment, { paired }]">
     <div class="composition" :style="{ aspectRatio: `900 / ${canvasHeight}` }">
       <button
         class="screen"
@@ -251,7 +252,7 @@
     <button type="button" class="inspect-link" @click="inspect">
       View the full screen <span aria-hidden="true">↗</span>
     </button>
-    <div class="annotations">
+    <div v-if="!paired" class="annotations">
       <figure
         v-for="(detail, index) in details"
         :key="detail.label"
@@ -268,6 +269,18 @@
 </template>
 
 <style scoped lang="scss">
+  .paired {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .paired .composition {
+    flex: none;
+  }
+  .paired .inspect-link {
+    margin-top: auto;
+    padding-top: 14px;
+  }
   .composition {
     position: relative;
     margin-top: 20px;

@@ -483,10 +483,33 @@
               :height="artifact.height"
               :details="artifact.details"
               :treatment="artifact.treatment"
+              paired
             />
             <p v-else class="unavailable">This source image is unavailable.</p>
             <figcaption>{{ artifact.caption }}</figcaption>
           </figure>
+          <div class="comparison-notes">
+            <section
+              v-for="artifact in artifacts"
+              :key="artifact.label"
+              :aria-label="`${artifact.label}: details`"
+            >
+              <p class="notes-label">{{ artifact.label }}</p>
+              <div
+                v-for="(detail, index) in artifact.details"
+                :key="detail.label"
+                class="comparison-note"
+              >
+                <span class="note-marker" aria-hidden="true">{{
+                  index + 1
+                }}</span>
+                <div>
+                  <strong>{{ detail.label }}</strong>
+                  <p>{{ detail.description }}</p>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
         <p v-else class="unavailable">
           The original images are unavailable. You can still explore the model
@@ -1049,16 +1072,51 @@
   }
   .artifact-pair {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 64px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 28px;
   }
   .artifact {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     margin: 0;
-    width: 90%;
   }
-  .artifact:nth-child(even) {
-    margin-left: auto;
+  .comparison-notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column: 1 / -1;
+    gap: 48px;
+    padding-top: 24px;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
+  }
+  .notes-label {
+    margin: 0 0 20px;
+    color: var(--color-muted);
+    font: 12px var(--font-mono);
+  }
+  .comparison-note {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .note-marker {
+    display: grid;
+    place-items: center;
+    flex: 0 0 23px;
+    height: 23px;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    font: 12px var(--font-mono);
+  }
+  .comparison-note strong {
+    font: 14px/1.5 var(--font-mono);
+  }
+  .comparison-note p {
+    margin: 6px 0 0;
+    max-width: 42ch;
+    font-size: 16px;
+    line-height: 1.5;
   }
   .artifact-heading {
     display: flex;
@@ -1307,12 +1365,20 @@
     .evidence-controls button span {
       display: none;
     }
-    .artifact {
-      width: 100%;
-    }
     .artifact-pair {
+      column-gap: 8px;
+      row-gap: 20px;
+    }
+    .artifact-heading {
+      min-height: 48px;
+      align-items: center;
+    }
+    .artifact-heading > span:last-child {
+      display: none;
+    }
+    .comparison-notes {
       grid-template-columns: 1fr;
-      gap: 30px;
+      gap: 12px;
     }
   }
 
