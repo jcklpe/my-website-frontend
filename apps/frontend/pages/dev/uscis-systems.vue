@@ -47,6 +47,8 @@
   const evidence = [
     {
       name: 'InfoPass',
+      beforeTreatment: 'loupe' as const,
+      afterTreatment: 'rectangular' as const,
       before: { id: 413 },
       beforeLabel: 'Existing structure',
       afterLabel: 'Proposed pattern',
@@ -104,6 +106,8 @@
     },
     {
       name: 'Adjudications',
+      beforeTreatment: 'rectangular' as const,
+      afterTreatment: 'layers' as const,
       before: { id: 416 },
       beforeLabel: 'Existing structure',
       afterLabel: 'Proposed pattern',
@@ -161,6 +165,8 @@
     },
     {
       name: 'Biometrics',
+      beforeTreatment: 'rectangular' as const,
+      afterTreatment: 'layers' as const,
       before: {
         src: biometricsAppointments,
         alt: 'Proposed Biometrics appointment list with receipt number, support center, time, date, and applicant columns',
@@ -225,6 +231,7 @@
     {
       label: activeEvidence.value.beforeLabel,
       caption: activeEvidence.value.beforeCaption,
+      treatment: activeEvidence.value.beforeTreatment,
       ...activeEvidence.value.beforeSize,
       details: activeEvidence.value.beforeDetails,
       ...(activeEvidence.value.before.id !== undefined
@@ -234,6 +241,7 @@
     {
       label: activeEvidence.value.afterLabel,
       caption: activeEvidence.value.afterCaption,
+      treatment: activeEvidence.value.afterTreatment,
       ...activeEvidence.value.afterSize,
       details: activeEvidence.value.afterDetails,
       ...activeEvidence.value.after,
@@ -459,7 +467,7 @@
         <div v-if="!error && source" id="artifact-pair" class="artifact-pair">
           <figure
             v-for="artifact in artifacts"
-            :key="artifact.label"
+            :key="artifact.src || artifact.label"
             class="artifact"
           >
             <div class="artifact-heading">
@@ -474,6 +482,7 @@
               :width="artifact.width"
               :height="artifact.height"
               :details="artifact.details"
+              :treatment="artifact.treatment"
             />
             <p v-else class="unavailable">This source image is unavailable.</p>
             <figcaption>{{ artifact.caption }}</figcaption>
@@ -1040,19 +1049,23 @@
   }
   .artifact-pair {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    grid-template-columns: 1fr;
+    gap: 64px;
   }
   .artifact {
     min-width: 0;
     margin: 0;
+    width: 90%;
+  }
+  .artifact:nth-child(even) {
+    margin-left: auto;
   }
   .artifact-heading {
     display: flex;
     justify-content: space-between;
-    padding: 12px 16px;
-    background: var(--color-ink);
-    color: var(--color-surface);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-ink);
+    color: var(--color-ink);
     font: 12px var(--font-mono);
   }
   .artifact figcaption {
@@ -1293,6 +1306,9 @@
     }
     .evidence-controls button span {
       display: none;
+    }
+    .artifact {
+      width: 100%;
     }
     .artifact-pair {
       grid-template-columns: 1fr;
