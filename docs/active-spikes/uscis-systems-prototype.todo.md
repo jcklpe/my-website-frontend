@@ -9,11 +9,13 @@ A separate art-directed trial of the three-system relationship described in the 
 - Distinguish explanatory schematics from original artifacts.
 - Keep the core explanation readable without motion or pointer interaction.
 ## Current State Overview
-Separate preview implemented at `http://my-website.localhost/dev/uscis-systems`, with a plain-language opening, responsive logo pairs, and an illustrated article continuation. Current CMS content and case-study route are unchanged. No production change selected.
+Separate preview implemented at `http://my-website.localhost/dev/uscis-systems`, with the selected original headline, an unlabelled logo transition, the complete nouns-and-verbs example, and magnified interface details. Current CMS content and case-study route are unchanged. No production change selected.
 ## To Do
 ## Ready for human visual QA
 - U1. Review the three-stage diagram, shared-pattern highlighting, typography, motion, and original-screen comparisons. Decide whether this direction warrants further development or integration.
 - U3. Simplify prototype copy, separate the logo pairs, and extend the page into an illustrated narrative using the existing case-study evidence. Preserve the published case study for comparison. Implemented; review the tone and the transition from overview to research, inventory, interfaces, and governance. This is a condensed layout trial, not a complete port of every original paragraph and artifact.
+- U5. Restore “Three systems. Common ground.”, recompose the logos without visible labels, restore the full inventory example, and add wireframe magnification insets. Implemented; review the composition and the selected details on both InfoPass and Adjudications.
 ## Done
 - U2. Checked desktop, 800px tablet, and 390px phone layouts; native stage and pattern controls; keyboard stage activation; original-image loading, evidence switching, lightbox opening and Escape dismissal. Reduced-motion emulation removes transitions. No horizontal overflow at the tested widths or browser console errors. `corepack pnpm check` passes with the two existing About/Now `v-html` warnings. Real-device motion feel remains human QA.
 - U4. Checked the article extension at desktop and phone widths, tablet width fit, section navigation, six logo crops, and the governance lightbox. Explicit SVG clip rectangles prevent adjacent artwork from showing in letterboxed crops. Application checks and touched-file formatting pass; existing About/Now lint warnings remain.
+- U6. Verified all 20 inventory list items (5 Investigator fields, 6 Case fields, 9 verbs), desktop and phone inset readability, mouse and keyboard detail selection, and selection reset when switching products. No horizontal phone overflow or browser console errors observed. Application checks pass with the existing About/Now warnings.

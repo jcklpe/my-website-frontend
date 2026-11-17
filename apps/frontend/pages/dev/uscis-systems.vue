@@ -3,7 +3,7 @@
 
   definePageMeta({ hideSiteNav: true });
   useSiteSeoMeta({
-    title: 'USCIS — Connecting three appointment systems',
+    title: 'USCIS — Three systems, common ground',
     description:
       'An interactive exploration of shared design patterns across three USCIS appointment systems.',
   });
@@ -13,7 +13,6 @@
     'uscis-systems-prototype-source',
     () => queryWordPressCaseStudyBySlug('design-system-operations-at-uscis'),
   );
-  const { openImage } = useImageLightbox();
   const stage = ref(0);
   const selectedEvidence = ref(0);
   const tracedOperation = ref(0);
@@ -44,6 +43,48 @@
     {
       name: 'InfoPass',
       before: 413,
+      beforeSize: { width: 1427, height: 1210 },
+      afterSize: { width: 1786, height: 2048 },
+      beforeDetails: [
+        {
+          label: 'Release controls',
+          description:
+            'The release action and its reason selector sit above the table.',
+          x: 115,
+          y: 680,
+          width: 390,
+          height: 110,
+        },
+        {
+          label: 'Record actions',
+          description:
+            'Edit, reschedule, and email actions sit within each record row.',
+          x: 990,
+          y: 910,
+          width: 285,
+          height: 80,
+        },
+      ],
+      afterDetails: [
+        {
+          label: 'Bulk actions',
+          description:
+            'Release Appointments sits with the table and the records it acts on.',
+          x: 505,
+          y: 260,
+          width: 500,
+          height: 150,
+        },
+        {
+          label: 'Page actions',
+          description:
+            'Customize Filters and Book Appointment are separate from actions on selected records.',
+          x: 1125,
+          y: 170,
+          width: 470,
+          height: 70,
+        },
+      ],
       after: 415,
       title: 'Organizing records, filters, and actions',
       description:
@@ -54,6 +95,48 @@
     {
       name: 'Adjudications',
       before: 416,
+      beforeSize: { width: 2048, height: 781 },
+      afterSize: { width: 1711, height: 2048 },
+      beforeDetails: [
+        {
+          label: 'Nested navigation',
+          description:
+            'Administration contains another row of pages, including Manage Users and List of Employees.',
+          x: 280,
+          y: 195,
+          width: 520,
+          height: 130,
+        },
+        {
+          label: 'Page tabs',
+          description:
+            'The Manage Sites page introduces another set of tabs for Edit Site and Add Site.',
+          x: 400,
+          y: 435,
+          width: 310,
+          height: 75,
+        },
+      ],
+      afterDetails: [
+        {
+          label: 'Quick filters',
+          description:
+            'Ready to Transfer is a selected filter preset, rather than another page in the hierarchy.',
+          x: 1025,
+          y: 245,
+          width: 300,
+          height: 70,
+        },
+        {
+          label: 'Bulk actions',
+          description:
+            'Schedule and transfer actions sit directly above the selectable records.',
+          x: 475,
+          y: 320,
+          width: 540,
+          height: 110,
+        },
+      ],
       after: 418,
       title: 'Replacing nested pages with filter presets',
       description:
@@ -67,11 +150,15 @@
     {
       label: 'Existing structure',
       caption: activeEvidence.value.beforeCaption,
+      ...activeEvidence.value.beforeSize,
+      details: activeEvidence.value.beforeDetails,
       ...findImage(activeEvidence.value.before),
     },
     {
       label: 'Proposed pattern',
       caption: activeEvidence.value.afterCaption,
+      ...activeEvidence.value.afterSize,
+      details: activeEvidence.value.afterDetails,
       ...findImage(activeEvidence.value.after),
     },
   ]);
@@ -95,12 +182,6 @@
         extractAttribute(image?.attributes, 'alt') || 'USCIS design artifact',
     };
   }
-
-  function inspectArtifact(event: MouseEvent, src: string, alt: string) {
-    const button = event.currentTarget as HTMLButtonElement;
-    const image = button.querySelector('img');
-    void openImage(src, alt, image ?? undefined);
-  }
 </script>
 
 <template>
@@ -117,7 +198,7 @@
 
     <header class="opening">
       <p class="eyebrow">Design system work at USCIS</p>
-      <h1>Connecting three<br /><em>appointment systems.</em></h1>
+      <h1>Three systems.<br /><em>Common ground.</em></h1>
       <div class="opening-bottom">
         <a class="explore-link" href="#systems"
           >Compare the systems <span aria-hidden="true">↓</span></a
@@ -308,16 +389,15 @@
               <span>{{ artifact.label }}</span
               ><span aria-hidden="true">↗</span>
             </div>
-            <button
+            <UscisArtifactDetail
               v-if="artifact.src"
-              type="button"
-              class="image-button"
-              :aria-label="`Enlarge: ${artifact.caption}`"
-              @click="inspectArtifact($event, artifact.src, artifact.alt)"
-            >
-              <img :src="artifact.src" :alt="artifact.alt" loading="lazy" />
-              <span class="image-hint">View full image ↗</span>
-            </button>
+              :src="artifact.src"
+              :alt="artifact.alt"
+              :caption="artifact.caption"
+              :width="artifact.width"
+              :height="artifact.height"
+              :details="artifact.details"
+            />
             <p v-else class="unavailable">This source image is unavailable.</p>
             <figcaption>{{ artifact.caption }}</figcaption>
           </figure>
@@ -392,7 +472,7 @@
 
   h1 {
     margin: 0;
-    font: 400 clamp(76px, 12vw, 174px)/0.85 var(--font-bodoni);
+    font: 400 clamp(100px, 16vw, 232px)/0.85 var(--font-bodoni);
     letter-spacing: -0.015em;
     em {
       color: var(--model-blue);
@@ -898,37 +978,6 @@
     color: var(--color-surface);
     font: 12px var(--font-mono);
   }
-  .image-button {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 1px solid var(--color-ink);
-    background: white;
-    cursor: zoom-in;
-    overflow: hidden;
-  }
-  .image-button img {
-    display: block;
-    width: 100%;
-    height: clamp(280px, 32vw, 490px);
-    object-fit: contain;
-    object-position: top;
-    transition: transform 600ms var(--snappy-ease-out);
-  }
-  .image-button:hover img {
-    transform: scale(1.025);
-  }
-  .image-hint {
-    position: absolute;
-    bottom: 12px;
-    right: 12px;
-    padding: 10px 12px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-ink);
-    color: var(--color-ink);
-    font: 11px var(--font-mono);
-  }
   .artifact figcaption {
     padding-top: 12px;
     font: 12px/1.5 var(--font-mono);
@@ -985,7 +1034,7 @@
       letter-spacing: 0.02em;
     }
     h1 {
-      font-size: clamp(52px, 14vw, 84px);
+      font-size: clamp(64px, 19vw, 110px);
     }
     .opening-bottom {
       flex-direction: column-reverse;
@@ -1168,12 +1217,6 @@
       grid-template-columns: 1fr;
       gap: 30px;
     }
-    .image-button img {
-      height: 320px;
-    }
-    .closing {
-      padding: 45px 5vw;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1185,9 +1228,6 @@
       scroll-behavior: auto !important;
     }
     .stage-0 .system {
-      transform: none;
-    }
-    .image-button:hover img {
       transform: none;
     }
   }

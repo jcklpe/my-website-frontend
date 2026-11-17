@@ -48,21 +48,15 @@
 
 <template>
   <article class="account" aria-label="USCIS project account">
-    <section class="identity" aria-labelledby="identity-heading">
-      <div class="section-intro">
-        <h2 id="identity-heading">The visual identity</h2>
-        <p>
-          The logos show a visible part of the change. The revised marks use a
-          common calendar symbol and type treatment, with a different icon for
-          each system. The products remain distinct, but look related.
-        </p>
-      </div>
+    <section
+      class="identity"
+      aria-label="The three products before and after the redesign"
+    >
       <div v-if="images.logos.src" class="logo-comparison">
-        <div class="comparison-labels" aria-hidden="true">
-          <span>Original logos</span><span /><span>Revised logos</span>
-        </div>
+        <span class="direction" aria-hidden="true">↗</span>
         <figure v-for="mark in marks" :key="mark.name" class="logo-pair">
           <svg
+            class="original-mark"
             :viewBox="mark.before.viewBox"
             role="img"
             :aria-label="`Original ${mark.name} logo`"
@@ -79,8 +73,8 @@
               :clip-path="`url(#original-${mark.name})`"
             />
           </svg>
-          <span class="direction" aria-hidden="true">→</span>
           <svg
+            class="revised-mark"
             :viewBox="mark.after.viewBox"
             role="img"
             :aria-label="`Revised ${mark.name} logo`"
@@ -207,28 +201,44 @@
           </p>
         </div>
         <figure class="inventory-example">
+          <div class="entity investigator">
+            <h3>Investigator</h3>
+            <ul>
+              <li>Name</li>
+              <li>Email address</li>
+              <li>Phone number</li>
+              <li>Role (e.g. Admin, Case Worker)</li>
+              <li>Office location</li>
+            </ul>
+          </div>
           <div class="entity">
             <h3>Case</h3>
             <ul>
               <li>Case number</li>
               <li>Date opened</li>
-              <li>Status</li>
+              <li>Status (open, assigned, resolved, closed)</li>
               <li>Assigned investigator</li>
+              <li>Subject of investigation (linked User)</li>
+              <li>Description</li>
             </ul>
           </div>
           <div class="entity-actions">
-            <h3>Actions</h3>
+            <h3>Verbs</h3>
             <ul>
-              <li>View case details</li>
-              <li>Create a case</li>
-              <li>Edit a case</li>
-              <li>Assign an investigator</li>
-              <li>Update the status</li>
+              <li>View <strong>case</strong> details</li>
+              <li>View <strong>investigator</strong> details</li>
+              <li>Create new <strong>case</strong></li>
+              <li>Create new <strong>investigator</strong></li>
+              <li>Edit <strong>investigator</strong></li>
+              <li>Edit <strong>case</strong></li>
+              <li>
+                Assign <strong>case</strong> to <strong>investigator</strong>
+              </li>
+              <li>Update <strong>case</strong> status</li>
+              <li>Change <strong>investigator</strong> role</li>
             </ul>
           </div>
-          <figcaption>
-            A shortened example from the nouns and verbs inventory.
-          </figcaption>
+          <figcaption>The nouns and verbs inventory example.</figcaption>
         </figure>
       </div>
     </section>
@@ -296,55 +306,59 @@
   .identity {
     margin: 0 7vw 60px;
   }
-  .section-intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8vw;
-    align-items: start;
-    margin-bottom: 35px;
-  }
-  .section-intro h2 {
-    margin: 0;
-    font: italic 500 clamp(26px, 3vw, 40px)/1.2 var(--font-mono);
-  }
-  .section-intro p {
-    margin: 0;
-    font-size: 18px;
-    line-height: 1.6;
-  }
   .logo-comparison {
-    background: #fff;
-    padding: 24px 4vw;
-    border: 1px solid var(--color-ink);
-  }
-  .comparison-labels {
-    display: grid;
-    grid-template-columns: 1fr 60px 1fr;
-    gap: 20px;
-    font: 12px var(--font-mono);
-    color: var(--color-muted);
+    position: relative;
+    min-height: 450px;
+    isolation: isolate;
+    mix-blend-mode: multiply;
   }
   .logo-pair {
-    display: grid;
-    grid-template-columns: 1fr 60px 1fr;
-    align-items: center;
-    gap: 20px;
-    margin: 0;
-    padding: 28px 0;
-  }
-  .logo-pair + .logo-pair {
-    border-top: 1px solid #0c112b20;
+    display: contents;
   }
   .logo-pair svg {
-    display: block;
-    width: 100%;
-    height: clamp(70px, 8vw, 110px);
+    position: absolute;
     overflow: hidden;
+    width: 40%;
+    height: 90px;
+  }
+  .original-mark {
+    left: 0;
+  }
+  .logo-pair:nth-of-type(1) .original-mark {
+    top: 70px;
+    width: 29%;
+    transform: rotate(-7deg);
+  }
+  .logo-pair:nth-of-type(2) .original-mark {
+    top: 190px;
+    left: 5%;
+    transform: rotate(4deg);
+  }
+  .logo-pair:nth-of-type(3) .original-mark {
+    top: 305px;
+    left: 1%;
+    width: 36%;
+    transform: rotate(-3deg);
+  }
+  .logo-pair .revised-mark {
+    left: 59%;
+    width: 41%;
+  }
+  .logo-pair:nth-of-type(1) .revised-mark {
+    top: 20px;
+  }
+  .logo-pair:nth-of-type(2) .revised-mark {
+    top: 145px;
+  }
+  .logo-pair:nth-of-type(3) .revised-mark {
+    top: 270px;
   }
   .direction {
-    text-align: center;
+    position: absolute;
+    left: 44%;
+    top: 135px;
     color: var(--color-primary);
-    font: 36px var(--font-mono);
+    font: 110px/1 var(--font-mono);
   }
   .reading-links {
     display: flex;
@@ -436,13 +450,13 @@
   }
   .inventory-layout {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 7vw;
+    grid-template-columns: 1fr;
+    gap: 45px;
     align-items: start;
   }
   .inventory-example {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1.15fr;
     gap: 20px;
     margin: 0;
     padding-top: 5px;
@@ -465,6 +479,14 @@
   }
   .entity li + li {
     margin-top: 12px;
+  }
+  .investigator {
+    background: var(--color-ink);
+    color: var(--color-surface);
+    border-color: var(--color-ink);
+  }
+  .investigator h3 {
+    color: var(--color-surface);
   }
   .entity-actions {
     padding: 24px 0;
@@ -548,7 +570,17 @@
       gap: 35px;
     }
     .inventory-example {
-      max-width: 620px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .entity-actions {
+      grid-column: 1 / -1;
+    }
+    .entity-actions ul {
+      columns: 2;
+      column-gap: 35px;
+    }
+    .entity-actions li {
+      break-inside: avoid;
     }
     .governance-layout {
       grid-template-columns: 1fr;
@@ -568,28 +600,47 @@
     .identity {
       margin-inline: 5vw;
     }
-    .section-intro {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
     .logo-comparison {
-      padding: 18px 12px;
-    }
-    .comparison-labels {
-      grid-template-columns: 1fr 20px 1fr;
-      gap: 8px;
-      font-size: 10px;
-    }
-    .logo-pair {
-      grid-template-columns: 1fr 20px 1fr;
-      gap: 8px;
-      padding: 20px 0;
+      min-height: 490px;
     }
     .logo-pair svg {
       height: 60px;
     }
+    .logo-pair .original-mark {
+      left: 0;
+      width: 55%;
+    }
+    .logo-pair:nth-of-type(1) .original-mark {
+      top: 0;
+      width: 42%;
+    }
+    .logo-pair:nth-of-type(2) .original-mark {
+      top: 70px;
+      left: 10%;
+    }
+    .logo-pair:nth-of-type(3) .original-mark {
+      top: 145px;
+      left: 0;
+      width: 58%;
+    }
+    .logo-pair .revised-mark {
+      left: 32%;
+      width: 68%;
+    }
+    .logo-pair:nth-of-type(1) .revised-mark {
+      top: 260px;
+    }
+    .logo-pair:nth-of-type(2) .revised-mark {
+      top: 330px;
+    }
+    .logo-pair:nth-of-type(3) .revised-mark {
+      top: 400px;
+    }
     .direction {
-      font-size: 22px;
+      left: 68%;
+      top: 155px;
+      font-size: 70px;
+      transform: rotate(90deg);
     }
     .reading-links {
       margin-inline: 5vw;
@@ -629,7 +680,11 @@
       font-size: 44px;
     }
     .inventory-example {
-      gap: 14px;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .entity-actions ul {
+      columns: auto;
     }
     .entity {
       padding: 20px 12px;
