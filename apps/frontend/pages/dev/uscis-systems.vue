@@ -187,7 +187,7 @@
           x: 540,
           y: 325,
           width: 1175,
-          height: 170,
+          height: 148,
         },
         {
           label: 'View controls',

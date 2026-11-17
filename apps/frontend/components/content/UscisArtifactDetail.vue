@@ -20,11 +20,11 @@
   const thumbnail = ref<HTMLImageElement>();
 
   const screen = computed(() => {
-    let width = props.width > props.height ? 570 : 430;
-    if (props.treatment === 'layers') width = 500;
+    const landscape = props.width > props.height;
+    const width = landscape ? 660 : 560;
     return {
-      x: 30,
-      y: 35,
+      x: landscape ? 100 : 170,
+      y: 100,
       width,
       height: (width * props.height) / props.width,
     };
@@ -32,15 +32,36 @@
   const callouts = computed(() =>
     props.details.map((detail, index) => {
       const circular = props.treatment === 'loupe';
-      const lifted = props.treatment === 'layers';
-      const width = circular ? 270 : 350;
-      const height = circular
-        ? 270
-        : Math.max(80, (width * detail.height) / detail.width);
-      let x = 520;
-      if (circular) x = 605;
-      if (lifted) x = 475 + index * 45;
-      const y = circular ? 75 + index * 290 : 105 + index * 270;
+      const landscape = props.width > props.height;
+      // These placements lift details across different edges of the full screen.
+      let placement =
+        index === 0
+          ? { x: 35, y: 300, width: 440 }
+          : { x: 470, y: 55, width: 400 };
+      if (landscape) {
+        placement =
+          index === 0
+            ? { x: 35, y: 355, width: 440 }
+            : { x: 465, y: 275, width: 400 };
+      }
+      if (props.treatment === 'layers') {
+        placement =
+          index === 0
+            ? { x: 465, y: 25, width: 400 }
+            : { x: 35, y: 410, width: 470 };
+      }
+      if (circular) {
+        placement =
+          index === 0
+            ? { x: 25, y: 105, width: 300 }
+            : { x: 540, y: 585, width: 280 };
+      }
+      const { x, width } = placement;
+      let y = placement.y;
+      const height = circular ? width : (width * detail.height) / detail.width;
+      if (props.treatment === 'layers' && index === 0) {
+        y = screen.value.y - height * 0.35;
+      }
       const cropSize = Math.max(detail.width * 1.15, detail.height * 1.8);
       const crop = circular
         ? {
@@ -57,9 +78,43 @@
         width: detail.width * scale,
         height: detail.height * scale,
       };
-      const startX = source.x + source.width;
-      const startY = source.y + source.height / 2;
-      const endY = y + height / 2;
+      const sourceCenter = {
+        x: source.x + source.width / 2,
+        y: source.y + source.height / 2,
+      };
+      const targetCenter = { x: x + width / 2, y: y + height / 2 };
+      const dx = targetCenter.x - sourceCenter.x;
+      const dy = targetCenter.y - sourceCenter.y;
+      const distance = Math.hypot(dx, dy);
+      const sourceFraction =
+        1 /
+        Math.max(
+          Math.abs(dx) / (source.width / 2),
+          Math.abs(dy) / (source.height / 2),
+        );
+      const targetFraction = circular
+        ? width / 2 / distance
+        : 1 / Math.max(Math.abs(dx) / (width / 2), Math.abs(dy) / (height / 2));
+      const start = {
+        x: sourceCenter.x + dx * sourceFraction,
+        y: sourceCenter.y + dy * sourceFraction,
+      };
+      const end = {
+        x: targetCenter.x - dx * targetFraction,
+        y: targetCenter.y - dy * targetFraction,
+      };
+      // The wide original navigation screen has another source region directly below this one.
+      if (landscape && !circular && index === 0) {
+        start.x = source.x;
+        start.y = source.y + source.height / 2;
+        end.x = x + width * 0.2;
+        end.y = y;
+      }
+      // Overlapping source and inset need no connector. Otherwise stop exactly at both visible boundaries.
+      const leader =
+        distance > 0 && sourceFraction + targetFraction < 0.96
+          ? `M ${start.x} ${start.y} L ${end.x} ${end.y}`
+          : undefined;
       return {
         ...detail,
         x,
@@ -69,7 +124,8 @@
         crop,
         source,
         circular,
-        leader: `M ${startX} ${startY} L ${x - 25} ${startY} L ${x - 25} ${endY} L ${x} ${endY}`,
+        leader,
+        start,
       };
     }),
   );
@@ -108,15 +164,20 @@
         role="img"
         :aria-label="`Full-screen context and connected details: ${caption}`"
       >
+        <g aria-hidden="true">
+          <g v-for="detail in callouts" :key="detail.label">
+            <rect class="source-region" v-bind="detail.source" />
+            <path v-if="detail.leader" class="leader" :d="detail.leader" />
+            <circle
+              v-if="detail.leader"
+              class="source-dot"
+              :cx="detail.start.x"
+              :cy="detail.start.y"
+              r="3"
+            />
+          </g>
+        </g>
         <g v-for="(detail, index) in callouts" :key="detail.label">
-          <rect class="source-region" v-bind="detail.source" />
-          <path class="leader" :d="detail.leader" />
-          <circle
-            class="source-dot"
-            :cx="detail.source.x + detail.source.width"
-            :cy="detail.source.y + detail.source.height / 2"
-            r="4"
-          />
           <defs>
             <clipPath :id="`${drawingId}-${index}`">
               <circle
@@ -210,11 +271,6 @@
   .composition {
     position: relative;
     margin-top: 20px;
-    background: linear-gradient(
-      135deg,
-      var(--color-signal-soft),
-      transparent 65%
-    );
   }
   .screen {
     position: absolute;
@@ -252,7 +308,9 @@
   }
   .callout-ground {
     fill: white;
-    filter: drop-shadow(4px 5px 0 #0c112b18);
+    stroke: var(--color-surface);
+    stroke-width: 9;
+    filter: drop-shadow(5px 7px 0 #0c112b18);
   }
   .callout-outline {
     fill: none;
@@ -262,8 +320,8 @@
   .layers .callout-ground {
     filter: drop-shadow(10px 14px 0 #0c112b20);
   }
-  .layers .leader {
-    stroke-dasharray: 4 4;
+  .loupe .callout-ground {
+    filter: none;
   }
   .number-ground {
     fill: var(--color-primary);
