@@ -1,6 +1,11 @@
 <script setup lang="ts">
   import { extractAttribute, extractFirstImage } from '~/utils/block-html';
 
+  import infopassAppointments from '~/assets/uscis-prototype/infopass-appointments.svg?url';
+  import adjudicationsAppointments from '~/assets/uscis-prototype/adjudications-appointments.svg?url';
+  import biometricsAppointments from '~/assets/uscis-prototype/biometrics-appointments.svg?url';
+  import biometricsFilters from '~/assets/uscis-prototype/biometrics-customize-filters.svg?url';
+
   definePageMeta({ hideSiteNav: true });
   useSiteSeoMeta({
     title: 'USCIS — Three systems, common ground',
@@ -42,9 +47,11 @@
   const evidence = [
     {
       name: 'InfoPass',
-      before: 413,
+      before: { id: 413 },
+      beforeLabel: 'Existing structure',
+      afterLabel: 'Proposed pattern',
       beforeSize: { width: 1427, height: 1210 },
-      afterSize: { width: 1786, height: 2048 },
+      afterSize: { width: 1920, height: 2202 },
       beforeDetails: [
         {
           label: 'Release controls',
@@ -70,22 +77,25 @@
           label: 'Bulk actions',
           description:
             'Release Appointments sits with the table and the records it acts on.',
-          x: 505,
-          y: 260,
-          width: 500,
-          height: 150,
+          x: 543,
+          y: 280,
+          width: 538,
+          height: 161,
         },
         {
           label: 'Page actions',
           description:
             'Customize Filters and Book Appointment are separate from actions on selected records.',
-          x: 1125,
-          y: 170,
-          width: 470,
-          height: 70,
+          x: 1209,
+          y: 183,
+          width: 505,
+          height: 75,
         },
       ],
-      after: 415,
+      after: {
+        src: infopassAppointments,
+        alt: 'Proposed InfoPass appointment list with filters and record actions',
+      },
       title: 'Organizing records, filters, and actions',
       description:
         'The proposed layout separated actions for the whole page, selected records, and individual records. Filters sat alongside the table.',
@@ -94,9 +104,11 @@
     },
     {
       name: 'Adjudications',
-      before: 416,
+      before: { id: 416 },
+      beforeLabel: 'Existing structure',
+      afterLabel: 'Proposed pattern',
       beforeSize: { width: 2048, height: 781 },
-      afterSize: { width: 1711, height: 2048 },
+      afterSize: { width: 1920, height: 2298 },
       beforeDetails: [
         {
           label: 'Nested navigation',
@@ -122,44 +134,109 @@
           label: 'Quick filters',
           description:
             'Ready to Transfer is a selected filter preset, rather than another page in the hierarchy.',
-          x: 1025,
-          y: 245,
-          width: 300,
-          height: 70,
+          x: 1150,
+          y: 275,
+          width: 337,
+          height: 79,
         },
         {
           label: 'Bulk actions',
           description:
             'Schedule and transfer actions sit directly above the selectable records.',
-          x: 475,
-          y: 320,
-          width: 540,
-          height: 110,
+          x: 533,
+          y: 359,
+          width: 606,
+          height: 123,
         },
       ],
-      after: 418,
+      after: {
+        src: adjudicationsAppointments,
+        alt: 'Proposed Adjudications appointment list with Ready to Transfer selected',
+      },
       title: 'Replacing nested pages with filter presets',
       description:
         'The original screen had five levels of navigation. Filter presets kept those workflows available and showed which filters each view used.',
       beforeCaption: 'Original hierarchy, annotated with five layers',
       afterCaption: 'Quick-filter view from the design work',
     },
+    {
+      name: 'Biometrics',
+      before: {
+        src: biometricsAppointments,
+        alt: 'Proposed Biometrics appointment list with receipt number, support center, time, date, and applicant columns',
+      },
+      after: {
+        src: biometricsFilters,
+        alt: 'Proposed Biometrics dialog for selecting visible filters',
+      },
+      beforeLabel: 'Proposed appointment list',
+      afterLabel: 'Proposed filter controls',
+      beforeSize: { width: 1920, height: 2202 },
+      afterSize: { width: 1920, height: 2202 },
+      beforeDetails: [
+        {
+          label: 'Shared table structure',
+          description:
+            'The table uses the same record selection pattern with fields specific to Biometrics.',
+          x: 540,
+          y: 325,
+          width: 1175,
+          height: 170,
+        },
+        {
+          label: 'View controls',
+          description:
+            'Columns and visible filters can be customized from the appointment list.',
+          x: 1195,
+          y: 185,
+          width: 520,
+          height: 70,
+        },
+      ],
+      afterDetails: [
+        {
+          label: 'Separate view settings',
+          description:
+            'View settings are separate from actions on appointment records.',
+          x: 450,
+          y: 210,
+          width: 1100,
+          height: 80,
+        },
+        {
+          label: 'Visible filters',
+          description:
+            'Checkboxes let people choose which filters appear beside the table.',
+          x: 515,
+          y: 320,
+          width: 1000,
+          height: 500,
+        },
+      ],
+      title: 'Using the pattern for Biometrics',
+      description:
+        'The Biometrics branch uses the same appointment-list structure with different record fields. Both screens here are proposed views from that branch.',
+      beforeCaption: 'Appointment list from the Biometrics design branch',
+      afterCaption: 'Customize Filters dialog from the same branch',
+    },
   ];
   const activeEvidence = computed(() => evidence[selectedEvidence.value]!);
   const artifacts = computed(() => [
     {
-      label: 'Existing structure',
+      label: activeEvidence.value.beforeLabel,
       caption: activeEvidence.value.beforeCaption,
       ...activeEvidence.value.beforeSize,
       details: activeEvidence.value.beforeDetails,
-      ...findImage(activeEvidence.value.before),
+      ...(activeEvidence.value.before.id !== undefined
+        ? findImage(activeEvidence.value.before.id)
+        : activeEvidence.value.before),
     },
     {
-      label: 'Proposed pattern',
+      label: activeEvidence.value.afterLabel,
       caption: activeEvidence.value.afterCaption,
       ...activeEvidence.value.afterSize,
       details: activeEvidence.value.afterDetails,
-      ...findImage(activeEvidence.value.after),
+      ...activeEvidence.value.after,
     },
   ]);
 
@@ -353,7 +430,7 @@
             </p>
             <p class="small-copy">
               These original screens and proposed designs show how that approach
-              applied to InfoPass and Adjudications.
+              applied to InfoPass, Adjudications, and Biometrics.
             </p>
           </div>
         </div>
@@ -1207,11 +1284,15 @@
       gap: 16px;
     }
     .evidence-controls {
-      gap: 24px;
+      justify-content: space-between;
+      gap: 12px;
     }
     .evidence-controls button {
-      font-size: 15px;
-      gap: 20px;
+      font-size: 13px;
+      gap: 0;
+    }
+    .evidence-controls button span {
+      display: none;
     }
     .artifact-pair {
       grid-template-columns: 1fr;
