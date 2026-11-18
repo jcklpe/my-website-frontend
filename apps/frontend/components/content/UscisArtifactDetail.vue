@@ -18,7 +18,9 @@
     }[];
   }>();
   const drawingId = useId();
-  const { openImage } = useImageLightbox();
+  const { openSlides } = useImageLightbox();
+  const galleryError = ref('');
+  let detailSources: Promise<string[]> | undefined;
   const thumbnail = ref<HTMLImageElement>();
 
   const screen = computed(() => {
@@ -162,8 +164,54 @@
     });
   }
 
-  function inspect() {
-    void openImage(props.src, props.alt, thumbnail.value);
+  function prepareDetails() {
+    if (detailSources) return detailSources;
+    detailSources = (async () => {
+      const response = await fetch(props.src);
+      if (!response.ok) throw new Error('Unable to load the source image.');
+      const blob = await response.blob();
+      const embeddedSource = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+      // Embed the source so SVG image documents need no external resources. Recovered SVGs retain their vector detail.
+      return callouts.value.map(({ crop }) => {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${crop.width}" height="${crop.height}" viewBox="${crop.x} ${crop.y} ${crop.width} ${crop.height}"><image href="${embeddedSource}" width="${props.width}" height="${props.height}"/></svg>`;
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      });
+    })().catch((error) => {
+      detailSources = undefined;
+      throw error;
+    });
+    return detailSources;
+  }
+
+  async function inspect(index = 0) {
+    galleryError.value = '';
+    try {
+      const sources = await prepareDetails();
+      await openSlides(
+        [
+          {
+            src: props.src,
+            alt: props.alt,
+            caption: props.caption,
+            getThumbnail: () => thumbnail.value,
+          },
+          ...callouts.value.map((detail, detailIndex) => ({
+            src: sources[detailIndex]!,
+            alt: `${props.caption}: ${detail.label}`,
+            caption: `${detail.label}. ${detail.description}`,
+          })),
+        ],
+        index,
+      );
+    } catch {
+      galleryError.value =
+        'The image details could not load. Please try again.';
+    }
   }
 </script>
 
@@ -180,7 +228,7 @@
           height: `${(screen.height / canvasHeight) * 100}%`,
         }"
         :aria-label="`Enlarge: ${caption}`"
-        @click="inspect"
+        @click="inspect()"
       >
         <img ref="thumbnail" :src="src" :alt="alt" loading="lazy" />
       </button>
@@ -253,10 +301,23 @@
           </g>
         </g>
       </svg>
+      <button
+        v-for="(detail, index) in callouts"
+        :key="detail.label"
+        type="button"
+        class="detail-trigger"
+        :aria-label="`Enlarge ${detail.label}: ${caption}`"
+        :style="{
+          left: `${detail.x / 9}%`,
+          top: `${(detail.y / canvasHeight) * 100}%`,
+          width: `${detail.width / 9}%`,
+          height: `${(detail.height / canvasHeight) * 100}%`,
+          borderRadius: `${(detail.radius / detail.width) * 100}% / ${(detail.radius / detail.height) * 100}%`,
+        }"
+        @click="inspect(index + 1)"
+      />
     </div>
-    <button type="button" class="inspect-link" @click="inspect">
-      View the full screen <span aria-hidden="true">↗</span>
-    </button>
+    <p v-if="galleryError" role="alert">{{ galleryError }}</p>
     <div v-if="!paired" class="annotations">
       <figure
         v-for="(detail, index) in details"
@@ -281,10 +342,6 @@
   }
   .paired .composition {
     flex: none;
-  }
-  .paired .inspect-link {
-    margin-top: auto;
-    padding-top: 14px;
   }
   .composition {
     position: relative;
@@ -339,17 +396,12 @@
     fill: white;
     font: 12px var(--font-mono);
   }
-  .inspect-link {
-    display: block;
-    margin: 12px 0 26px;
-    padding: 4px 0;
+  .detail-trigger {
+    position: absolute;
+    padding: 0;
     border: 0;
-    color: var(--color-primary);
     background: transparent;
     cursor: zoom-in;
-    font: 12px/1.5 var(--font-mono);
-    text-decoration: underline;
-    text-underline-offset: 4px;
   }
   .annotations {
     display: grid;

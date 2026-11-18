@@ -436,13 +436,13 @@
       <section class="evidence-section" aria-labelledby="evidence-title">
         <div class="evidence-heading">
           <div>
-            <p class="eyebrow">Interface changes</p>
+            <p class="eyebrow">Level 3 · Structural patterns</p>
             <h2 id="evidence-title">Comparing<br /><em>the interfaces</em></h2>
           </div>
           <div class="evidence-intro">
             <p>
-              Many pages displayed records, filtered them, and let users act on
-              them. A shared layout could support those tasks across products.
+              At the structural level, the same pattern could support whole
+              products: browse records, filter results, and act on them.
             </p>
             <p class="small-copy">
               These original screens and proposed designs show how that approach
@@ -478,10 +478,6 @@
             :key="artifact.src || artifact.label"
             class="artifact"
           >
-            <div class="artifact-heading">
-              <span>{{ artifact.label }}</span
-              ><span aria-hidden="true">↗</span>
-            </div>
             <UscisArtifactDetail
               v-if="artifact.src"
               :src="artifact.src"
@@ -1126,14 +1122,6 @@
     font-size: 16px;
     line-height: 1.5;
   }
-  .artifact-heading {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--color-ink);
-    color: var(--color-ink);
-    font: 12px var(--font-mono);
-  }
   .artifact figcaption {
     padding-top: 12px;
     font: 12px/1.5 var(--font-mono);
@@ -1376,13 +1364,6 @@
     .artifact-pair {
       column-gap: 8px;
       row-gap: 20px;
-    }
-    .artifact-heading {
-      min-height: 48px;
-      align-items: center;
-    }
-    .artifact-heading > span:last-child {
-      display: none;
     }
     .comparison-notes {
       grid-template-columns: 1fr;

@@ -102,7 +102,7 @@
     <nav class="reading-links" aria-label="In this project account">
       <a href="#research">Research</a>
       <a href="#inventory">Feature inventory</a>
-      <a href="#evidence-title">Interface changes</a>
+      <a href="#shared-patterns">Three levels of shared patterns</a>
       <a href="#governance">Design governance</a>
     </nav>
 
@@ -243,6 +243,60 @@
       </div>
     </section>
 
+    <section
+      id="shared-patterns"
+      class="chapter patterns"
+      aria-labelledby="patterns-title"
+    >
+      <header class="chapter-heading">
+        <p class="eyebrow">Converging on patterns</p>
+        <h2 id="patterns-title">
+          Shared patterns,<br /><em>at three levels</em>
+        </h2>
+      </header>
+      <div class="prose">
+        <p>
+          The inventory revealed similarities at different scales: individual
+          controls, pages, and the structure of whole products. Each gave us a
+          place to align without changing everything at once.
+        </p>
+      </div>
+      <ol class="pattern-levels">
+        <li>
+          <span class="level-number" aria-hidden="true">01</span>
+          <h3>Elements</h3>
+          <p>
+            One table filtered by first and last name; another used a full-name
+            field. Where the work was the same, controls and display conventions
+            could be shared.
+          </p>
+          <p class="level-example">Names, fields, and controls</p>
+        </li>
+        <li>
+          <span class="level-number" aria-hidden="true">02</span>
+          <h3>Pages</h3>
+          <p>
+            “Manage Users” and “List of Employees” both listed users. Different
+            views of the same records could share a page while preserving the
+            tasks people needed to do.
+          </p>
+          <p class="level-example">Related views of the same records</p>
+        </li>
+        <li>
+          <span class="level-number" aria-hidden="true">03</span>
+          <h3>Structure</h3>
+          <p>
+            Appointments and sites had different page hierarchies, but both
+            involved finding records and acting on them. A common structure
+            could carry across products.
+          </p>
+          <a class="level-example" href="#evidence-title"
+            >Compare the screens below ↓</a
+          >
+        </li>
+      </ol>
+    </section>
+
     <slot />
 
     <section
@@ -257,9 +311,10 @@
       <div class="governance-layout">
         <div class="prose">
           <p>
-            Reusing a pattern also meant agreeing on how it should change. Teams
-            needed a way to discuss a proposal, decide whether it applied across
-            products, and keep track of the decisions they made.
+            At each level, reusing a pattern also meant agreeing on how it
+            should change. Teams needed a way to discuss a proposal, decide
+            whether it applied across products, and keep track of the decisions
+            they made.
           </p>
           <p>
             Adoption was gradual and opt-in. A team could use a pattern where it
@@ -509,6 +564,43 @@
     font: 12px/1.5 var(--font-mono);
     color: var(--color-muted);
   }
+  .patterns {
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .pattern-levels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px;
+    margin: 45px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pattern-levels li {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-primary);
+    padding-top: 18px;
+  }
+  .level-number {
+    color: var(--color-primary);
+    font: 400 60px/1 var(--font-bodoni);
+  }
+  .pattern-levels h3 {
+    margin: 20px 0 12px;
+    font: 500 24px var(--font-mono);
+  }
+  .pattern-levels p {
+    margin: 0 0 24px;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .pattern-levels .level-example {
+    margin: auto 0 0;
+    padding-top: 16px;
+    color: var(--color-primary);
+    font: 12px/1.6 var(--font-mono);
+    text-underline-offset: 4px;
+  }
   .governance {
     border-top: 1px solid var(--color-ink);
   }
@@ -678,6 +770,10 @@
     }
     .research-counts dd {
       font-size: 44px;
+    }
+    .pattern-levels {
+      grid-template-columns: 1fr;
+      gap: 28px;
     }
     .inventory-example {
       grid-template-columns: 1fr;
