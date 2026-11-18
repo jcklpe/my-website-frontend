@@ -3,8 +3,6 @@
 
   import infopassAppointments from '~/assets/uscis-prototype/infopass-appointments.svg?url';
   import adjudicationsAppointments from '~/assets/uscis-prototype/adjudications-appointments.svg?url';
-  import biometricsAppointments from '~/assets/uscis-prototype/biometrics-appointments.svg?url';
-  import biometricsFilters from '~/assets/uscis-prototype/biometrics-customize-filters.svg?url';
 
   definePageMeta({ hideSiteNav: true });
   useSiteSeoMeta({
@@ -169,70 +167,6 @@
       beforeCaption: 'Original hierarchy, annotated with five layers',
       afterCaption: 'Quick-filter view from the design work',
     },
-    {
-      name: 'Biometrics',
-      beforeTreatment: 'rectangular' as const,
-      afterTreatment: 'layers' as const,
-      before: {
-        src: biometricsAppointments,
-        alt: 'Proposed Biometrics appointment list with receipt number, support center, time, date, and applicant columns',
-      },
-      after: {
-        src: biometricsFilters,
-        alt: 'Proposed Biometrics dialog for selecting visible filters',
-      },
-      beforeLabel: 'Proposed appointment list',
-      afterLabel: 'Proposed filter controls',
-      beforeSize: { width: 1920, height: 2202 },
-      afterSize: { width: 1920, height: 2202 },
-      beforeDetails: [
-        {
-          label: 'Shared table structure',
-          description:
-            'The table uses the same record selection pattern with fields specific to Biometrics.',
-          x: 540,
-          y: 325,
-          width: 1175,
-          height: 148,
-        },
-        {
-          label: 'View controls',
-          description:
-            'Columns and visible filters can be customized from the appointment list.',
-          x: 1195,
-          y: 185,
-          width: 520,
-          height: 70,
-        },
-      ],
-      afterDetails: [
-        {
-          label: 'Separate view settings',
-          context: { x: 430, y: 190, width: 1140, height: 110 },
-          description:
-            'View settings are separate from actions on appointment records.',
-          x: 450,
-          y: 210,
-          width: 1100,
-          height: 80,
-        },
-        {
-          label: 'Visible filters',
-          context: { x: 415, y: 310, width: 1200, height: 660 },
-          description:
-            'Checkboxes let people choose which filters appear beside the table.',
-          x: 515,
-          y: 320,
-          width: 1000,
-          height: 500,
-        },
-      ],
-      title: 'Using the pattern for Biometrics',
-      description:
-        'The Biometrics branch uses the same appointment-list structure with different record fields. Both screens here are proposed views from that branch.',
-      beforeCaption: 'Appointment list from the Biometrics design branch',
-      afterCaption: 'Customize Filters dialog from the same branch',
-    },
   ];
   const activeEvidence = computed(() => evidence[selectedEvidence.value]!);
   const artifacts = computed(() => [
@@ -242,9 +176,7 @@
       treatment: activeEvidence.value.beforeTreatment,
       ...activeEvidence.value.beforeSize,
       details: activeEvidence.value.beforeDetails,
-      ...(activeEvidence.value.before.id !== undefined
-        ? findImage(activeEvidence.value.before.id)
-        : activeEvidence.value.before),
+      ...findImage(activeEvidence.value.before.id),
     },
     {
       label: activeEvidence.value.afterLabel,
@@ -260,7 +192,28 @@
     logos: findImage(405),
     research: findImage(1043),
     governance: findImage(420),
+    nameFilters: findImage(410),
+    users: findImage(411),
+    employeeDetails: findImage(412),
   }));
+
+  const structuralImages = computed(() => [
+    {
+      ...findImage(413),
+      caption: 'Manage Appointments: records and release controls',
+    },
+    {
+      ...findImage(414),
+      caption: 'Manage Sites: nested tabs and site settings',
+    },
+  ]);
+  const filterImages = computed(() => [
+    { ...findImage(417), caption: 'No quick filter selected' },
+    {
+      ...findImage(418),
+      caption: 'Ready to Transfer selected, with its filters visible',
+    },
+  ]);
 
   function findImage(id: number) {
     const block = source.value?.blocks?.find(
@@ -437,18 +390,35 @@
         <div class="evidence-heading">
           <div>
             <p class="eyebrow">Level 3 · Structural patterns</p>
-            <h2 id="evidence-title">Comparing<br /><em>the interfaces</em></h2>
+            <h2 id="evidence-title">
+              Different pages,<br /><em>shared structure</em>
+            </h2>
           </div>
           <div class="evidence-intro">
             <p>
-              At the structural level, the same pattern could support whole
-              products: browse records, filter results, and act on them.
+              Manage Appointments and Manage Sites organized their controls
+              differently. Both involved finding records, viewing them, and
+              acting on them.
             </p>
             <p class="small-copy">
-              These original screens and proposed designs show how that approach
-              applied to InfoPass, Adjudications, and Biometrics.
+              The common ground was the work underneath the pages: queries,
+              results, and operations on records.
             </p>
           </div>
+        </div>
+
+        <UscisSourceGallery :images="structuralImages" />
+        <div class="structural-explanation">
+          <h3>A shared record-management pattern</h3>
+          <p>
+            The proposed pattern separated page actions, bulk actions, and
+            actions on individual records. Filters and visible columns could
+            change with the task, without needing another page structure.
+          </p>
+          <p>
+            The comparisons below show the proposed InfoPass layout and how the
+            approach carried over to Adjudications.
+          </p>
         </div>
 
         <div
@@ -519,6 +489,16 @@
           The original images are unavailable. You can still explore the model
           above or read the full case study.
         </p>
+        <div class="structural-explanation">
+          <h3>Keeping the workflows people depended on</h3>
+          <p>
+            In Adjudications, separate pages had accumulated different fields
+            and filters. Removing those views would have removed useful ways to
+            work. Quick-filter presets kept them available within the shared
+            layout, and made the active filters visible.
+          </p>
+        </div>
+        <UscisSourceGallery :images="filterImages" />
       </section>
     </UscisPrototypeArticle>
   </div>
@@ -1017,7 +997,7 @@
   }
   .evidence-heading h2 {
     margin: 0;
-    font: 400 clamp(78px, 10vw, 150px)/0.95 var(--font-bodoni);
+    font: 400 clamp(65px, 8vw, 118px)/0.95 var(--font-bodoni);
     letter-spacing: -0.01em;
   }
   .evidence-heading em {
@@ -1034,6 +1014,19 @@
     font-size: 15px;
     line-height: 1.6;
     color: var(--color-muted);
+  }
+  .structural-explanation {
+    max-width: 65ch;
+    margin: 75px 3vw 40px;
+  }
+  .structural-explanation h3 {
+    font: 500 clamp(23px, 2.8vw, 34px)/1.25 var(--font-mono);
+    margin: 0 0 20px;
+  }
+  .structural-explanation p {
+    font-size: clamp(18px, 1.65vw, 21px);
+    line-height: 1.65;
+    margin: 0 0 1em;
   }
   .evidence-controls {
     display: flex;
@@ -1344,7 +1337,7 @@
       margin: 0 1vw 36px;
     }
     .evidence-heading h2 {
-      font-size: 82px;
+      font-size: clamp(58px, 15vw, 90px);
     }
     .evidence-description {
       grid-template-columns: 1fr;

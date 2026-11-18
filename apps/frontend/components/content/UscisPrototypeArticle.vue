@@ -5,6 +5,9 @@
       logos: SourceImage;
       research: SourceImage;
       governance: SourceImage;
+      nameFilters: SourceImage;
+      users: SourceImage;
+      employeeDetails: SourceImage;
     };
   }>();
 
@@ -102,7 +105,9 @@
     <nav class="reading-links" aria-label="In this project account">
       <a href="#research">Research</a>
       <a href="#inventory">Feature inventory</a>
-      <a href="#shared-patterns">Three levels of shared patterns</a>
+      <a href="#shared-patterns">Elements</a>
+      <a href="#page-patterns">Pages</a>
+      <a href="#evidence-title">Structure</a>
       <a href="#governance">Design governance</a>
     </nav>
 
@@ -246,55 +251,78 @@
     <section
       id="shared-patterns"
       class="chapter patterns"
-      aria-labelledby="patterns-title"
+      aria-labelledby="elements-title"
     >
       <header class="chapter-heading">
-        <p class="eyebrow">Converging on patterns</p>
-        <h2 id="patterns-title">
-          Shared patterns,<br /><em>at three levels</em>
+        <p class="eyebrow">Level 1 · Elemental patterns</p>
+        <h2 id="elements-title">
+          The same task,<br /><em>different controls</em>
         </h2>
       </header>
-      <div class="prose">
+      <div class="pattern-intro">
         <p>
-          The inventory revealed similarities at different scales: individual
-          controls, pages, and the structure of whole products. Each gave us a
-          place to align without changing everything at once.
+          The first differences were small. One table filtered people by first
+          and last name; another used a single full-name field. Unless the work
+          called for that difference, people had to learn two ways to do the
+          same thing.
+        </p>
+        <p>
+          Agreeing on those details reduced the differences users had to keep
+          track of, and gave developers fewer variations to maintain.
         </p>
       </div>
-      <ol class="pattern-levels">
-        <li>
-          <span class="level-number" aria-hidden="true">01</span>
-          <h3>Elements</h3>
-          <p>
-            One table filtered by first and last name; another used a full-name
-            field. Where the work was the same, controls and display conventions
-            could be shared.
-          </p>
-          <p class="level-example">Names, fields, and controls</p>
-        </li>
-        <li>
-          <span class="level-number" aria-hidden="true">02</span>
-          <h3>Pages</h3>
-          <p>
-            “Manage Users” and “List of Employees” both listed users. Different
-            views of the same records could share a page while preserving the
-            tasks people needed to do.
-          </p>
-          <p class="level-example">Related views of the same records</p>
-        </li>
-        <li>
-          <span class="level-number" aria-hidden="true">03</span>
-          <h3>Structure</h3>
-          <p>
-            Appointments and sites had different page hierarchies, but both
-            involved finding records and acting on them. A common structure
-            could carry across products.
-          </p>
-          <a class="level-example" href="#evidence-title"
-            >Compare the screens below ↓</a
-          >
-        </li>
-      </ol>
+      <UscisSourceGallery
+        :images="[
+          {
+            ...images.nameFilters,
+            caption:
+              'The original comparison: separate first/last-name fields above, a single name field below.',
+          },
+        ]"
+      />
+      <p class="pattern-conclusion">
+        This was the smallest level of convergence: consistent controls and
+        display conventions where the underlying task was the same.
+      </p>
+    </section>
+
+    <section
+      id="page-patterns"
+      class="chapter patterns"
+      aria-labelledby="pages-title"
+    >
+      <header class="chapter-heading">
+        <p class="eyebrow">Level 2 · Page patterns</p>
+        <h2 id="pages-title">
+          Different views,<br /><em>the same records</em>
+        </h2>
+      </header>
+      <div class="pattern-intro">
+        <p>
+          At the page level, “Manage Users” and “List of Employees” overlapped:
+          both listed users of the application. Different requests had produced
+          separate views of the same underlying records.
+        </p>
+        <p>
+          The question was which differences supported a real task, and which
+          had simply accumulated. Related views could share a page pattern while
+          keeping the fields, permissions, and actions people needed.
+        </p>
+      </div>
+      <UscisSourceGallery
+        :images="[
+          { ...images.users, caption: 'Manage Users: the employee list' },
+          {
+            ...images.employeeDetails,
+            caption: 'The employee list with a record expanded for editing',
+          },
+        ]"
+      />
+      <p class="pattern-conclusion">
+        These source captures show the list and an expanded employee record.
+        Listing, inspecting, and editing a user could be considered together,
+        rather than treating every view as an unrelated page.
+      </p>
     </section>
 
     <slot />
@@ -337,6 +365,7 @@
         <figure v-if="images.governance.src" class="governance-figure">
           <button
             type="button"
+            class="image-lightbox-trigger"
             aria-label="Enlarge design governance workflow"
             @click="inspectGovernance($event, images.governance)"
           >
@@ -567,39 +596,23 @@
   .patterns {
     border-bottom: 1px solid var(--color-ink);
   }
-  .pattern-levels {
+  .pattern-intro {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 36px;
-    margin: 45px 0 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+    margin-bottom: 45px;
   }
-  .pattern-levels li {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--color-primary);
-    padding-top: 18px;
+  .pattern-intro p,
+  .pattern-conclusion {
+    margin: 0;
+    font-size: clamp(18px, 1.65vw, 21px);
+    line-height: 1.65;
   }
-  .level-number {
-    color: var(--color-primary);
-    font: 400 60px/1 var(--font-bodoni);
-  }
-  .pattern-levels h3 {
-    margin: 20px 0 12px;
-    font: 500 24px var(--font-mono);
-  }
-  .pattern-levels p {
-    margin: 0 0 24px;
-    font-size: 17px;
-    line-height: 1.6;
-  }
-  .pattern-levels .level-example {
-    margin: auto 0 0;
-    padding-top: 16px;
-    color: var(--color-primary);
-    font: 12px/1.6 var(--font-mono);
-    text-underline-offset: 4px;
+  .pattern-conclusion {
+    max-width: 65ch;
+    margin: 40px 0 0 auto;
+    padding-left: 24px;
+    border-left: 2px solid var(--color-primary);
   }
   .governance {
     border-top: 1px solid var(--color-ink);
@@ -771,9 +784,9 @@
     .research-counts dd {
       font-size: 44px;
     }
-    .pattern-levels {
+    .pattern-intro {
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 20px;
     }
     .inventory-example {
       grid-template-columns: 1fr;

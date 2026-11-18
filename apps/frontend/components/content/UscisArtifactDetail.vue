@@ -219,7 +219,7 @@
   <div class="inspection" :class="[treatment, { paired }]">
     <div class="composition" :style="{ aspectRatio: `900 / ${canvasHeight}` }">
       <button
-        class="screen"
+        class="screen image-lightbox-trigger"
         type="button"
         :style="{
           left: `${screen.x / 9}%`,
@@ -305,7 +305,7 @@
         v-for="(detail, index) in callouts"
         :key="detail.label"
         type="button"
-        class="detail-trigger"
+        class="detail-trigger image-lightbox-trigger"
         :aria-label="`Enlarge ${detail.label}: ${caption}`"
         :style="{
           left: `${detail.x / 9}%`,

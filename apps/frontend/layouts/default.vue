@@ -210,9 +210,11 @@
       }
       // Lightbox semantics take precedence over the generic link/button hand.
       :deep(.image-lightbox-trigger),
+      :deep(.image-lightbox-trigger *),
       :deep(.has-lightbox),
       :deep(.has-lightbox img),
       :deep(button.mega-gallery-trigger),
+      :deep(button.mega-gallery-trigger *),
       :deep(.raw-image-lightbox-trigger),
       :deep(.raw-image-lightbox-trigger img) {
         cursor:
