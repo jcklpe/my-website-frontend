@@ -1,12 +1,15 @@
 {
-  "general": {
-    "title": "My Website CMS",
-    "description": ""
-  },
-  "footer": {
-    "heading": "Bottom line, still up front.",
-    "body": "A small footer for global links, contact paths, and project context.",
-    "links": [
+  "doc": {
+    "schema": "content-graph/0.1",
+    "id": "settings-site",
+    "kind": "settings",
+    "slug": "site-settings",
+    "title": "Site Settings",
+    "siteTitle": "My Website CMS",
+    "siteDescription": "",
+    "footerHeading": "Bottom line, still up front.",
+    "footerBody": "A small footer for global links, contact paths, and project context.",
+    "footerLinks": [
       {
         "label": "About",
         "url": "/about"
@@ -28,6 +31,9 @@
         "url": "/about#now"
       }
     ],
-    "note": null
-  }
+    "footerNote": null,
+    "children": []
+  },
+  "nodes": {},
+  "assets": {}
 }

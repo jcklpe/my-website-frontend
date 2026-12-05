@@ -1914,6 +1914,7 @@
       "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "grid",
         "columns": 2
       },
       "children": [
@@ -1984,6 +1985,7 @@
       "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "grid",
         "columns": 2
       },
       "children": [

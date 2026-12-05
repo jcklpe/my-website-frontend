@@ -9,7 +9,64 @@
     "date": "2026-05-15T15:30:06",
     "displayHeading": "I ask why a lot and make things. ",
     "displayDescription": "Who is Aslan French? This page will explain that. He's a design technologist and researcher living in Austin, Texas. ",
-    "nowContent": "<p class=\"\" data-v-fabb861f=\"\">Updated June 2026 from Austin, Texas.</p>\n<p class=\"\" data-v-fabb861f=\"\">I’m preparing to start the MSIS program at UT Austin this fall. My attention is mostly on civic technology, public-interest systems, service design, and how AI tools can help people make sense of complex work without flattening it.</p>\n<p class=\"\" data-v-fabb861f=\"\">Right now I’m rebuilding this website and portfolio, organizing Open Austin work, and developing a few essays around technology, design, aesthetics, and institutional life.</p>\n<p class=\"\" data-v-fabb861f=\"\">I’m especially interested in public-sector design systems, civic tech infrastructure, AI-assisted knowledge work, agentic service design workflows, and the messy practical work of making organizations more legible.</p>\n<p class=\"\" data-v-fabb861f=\"\">I’m selectively open to conversations around internships, campus work, civic tech, public-interest technology, and thoughtful collaboration in Austin.</p>\n<p class=\"\" data-v-fabb861f=\"\">This section is written in the spirit of&nbsp;<a href=\"https://nownownow.com/about\" data-type=\"link\" data-id=\"https://nownownow.com/about\">Derek Sivers’ /now page idea</a>.</p>\n",
+    "nowBlocks": [
+      {
+        "type": "paragraph",
+        "inline": [
+          {
+            "text": "Updated June 2026 from Austin, Texas."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "inline": [
+          {
+            "text": "I’m preparing to start the MSIS program at UT Austin this fall. My attention is mostly on civic technology, public-interest systems, service design, and how AI tools can help people make sense of complex work without flattening it."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "inline": [
+          {
+            "text": "Right now I’m rebuilding this website and portfolio, organizing Open Austin work, and developing a few essays around technology, design, aesthetics, and institutional life."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "inline": [
+          {
+            "text": "I’m especially interested in public-sector design systems, civic tech infrastructure, AI-assisted knowledge work, agentic service design workflows, and the messy practical work of making organizations more legible."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "inline": [
+          {
+            "text": "I’m selectively open to conversations around internships, campus work, civic tech, public-interest technology, and thoughtful collaboration in Austin."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "inline": [
+          {
+            "text": "This section is written in the spirit of "
+          },
+          {
+            "text": "Derek Sivers’ /now page idea",
+            "href": "https://nownownow.com/about"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "nowContent": "<p>Updated June 2026 from Austin, Texas.</p>\n<p>I’m preparing to start the MSIS program at UT Austin this fall. My attention is mostly on civic technology, public-interest systems, service design, and how AI tools can help people make sense of complex work without flattening it.</p>\n<p>Right now I’m rebuilding this website and portfolio, organizing Open Austin work, and developing a few essays around technology, design, aesthetics, and institutional life.</p>\n<p>I’m especially interested in public-sector design systems, civic tech infrastructure, AI-assisted knowledge work, agentic service design workflows, and the messy practical work of making organizations more legible.</p>\n<p>I’m selectively open to conversations around internships, campus work, civic tech, public-interest technology, and thoughtful collaboration in Austin.</p>\n<p>This section is written in the spirit of&nbsp;<a href=\"https://nownownow.com/about\">Derek Sivers’ /now page idea</a>.</p>",
     "children": [
       "p-im-aslan-french-a",
       "p-professionally-i-mostly-work",

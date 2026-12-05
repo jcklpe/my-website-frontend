@@ -27,27 +27,27 @@
       "heading-the-challenge",
       "p-there-were-a-number",
       "p-the-difficulty-of-this",
-      "megaGallery-gallery",
+      "gallery-gallery",
       "heading-the-message",
       "p-what-came-through-the",
       "p-that-second-part-matters",
       "p-the-visual-design-drew",
-      "megaGallery-gallery-2",
+      "gallery-gallery-2",
       "p-inspirational-quotes-from-leaders",
-      "megaGallery-gallery-3",
+      "gallery-gallery-3",
       "p-the-typography-used-in",
-      "megaGallery-gallery-4",
+      "gallery-gallery-4",
       "p-the-websites-of-blue-collar",
-      "megaGallery-gallery-5",
+      "gallery-gallery-5",
       "p-and-in-the-vein",
-      "megaGallery-gallery-6",
+      "gallery-gallery-6",
       "p-job-corps-isnt-just",
       "p-this-visual-design-is",
       "p-this-brings-us-to",
       "p-we-had-a-lot",
       "heading-the-proposal",
       "p-my-redesign-proposal-reorganized",
-      "megaGallery-gallery-7",
+      "gallery-gallery-7",
       "p-you-can-also-see",
       "heading-design-in-code",
       "p-i-prototyped-the-first",
@@ -186,11 +186,12 @@
         }
       ]
     },
-    "megaGallery-gallery": {
-      "id": "megaGallery-gallery",
-      "type": "megaGallery",
+    "gallery-gallery": {
+      "id": "gallery-gallery",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 4
       },
       "children": [
@@ -203,19 +204,19 @@
       "id": "image-untitled-3-5png",
       "type": "image",
       "asset": "img-3-untitled-3-5",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery"
     },
     "image-untitled-4-5png": {
       "id": "image-untitled-4-5png",
       "type": "image",
       "asset": "img-4-untitled-4-5",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery"
     },
     "image-untitled-5-5png": {
       "id": "image-untitled-5-5png",
       "type": "image",
       "asset": "img-5-untitled-5-5",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery"
     },
     "heading-the-message": {
       "id": "heading-the-message",
@@ -254,11 +255,12 @@
         }
       ]
     },
-    "megaGallery-gallery-2": {
-      "id": "megaGallery-gallery-2",
-      "type": "megaGallery",
+    "gallery-gallery-2": {
+      "id": "gallery-gallery-2",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 4
       },
       "children": [
@@ -271,19 +273,19 @@
       "id": "image-untitled-6-5png",
       "type": "image",
       "asset": "img-6-untitled-6-5",
-      "parent": "megaGallery-gallery-2"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-7-5png": {
       "id": "image-untitled-7-5png",
       "type": "image",
       "asset": "img-7-untitled-7-5",
-      "parent": "megaGallery-gallery-2"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-8-5png": {
       "id": "image-untitled-8-5png",
       "type": "image",
       "asset": "img-8-untitled-8-5",
-      "parent": "megaGallery-gallery-2"
+      "parent": "gallery-gallery-2"
     },
     "p-inspirational-quotes-from-leaders": {
       "id": "p-inspirational-quotes-from-leaders",
@@ -294,11 +296,12 @@
         }
       ]
     },
-    "megaGallery-gallery-3": {
-      "id": "megaGallery-gallery-3",
-      "type": "megaGallery",
+    "gallery-gallery-3": {
+      "id": "gallery-gallery-3",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 4
       },
       "children": [
@@ -311,19 +314,19 @@
       "id": "image-untitled-9-5png",
       "type": "image",
       "asset": "img-9-untitled-9-5",
-      "parent": "megaGallery-gallery-3"
+      "parent": "gallery-gallery-3"
     },
     "image-untitled-10-5png": {
       "id": "image-untitled-10-5png",
       "type": "image",
       "asset": "img-10-untitled-10-5",
-      "parent": "megaGallery-gallery-3"
+      "parent": "gallery-gallery-3"
     },
     "image-untitled-11-5png": {
       "id": "image-untitled-11-5png",
       "type": "image",
       "asset": "img-11-untitled-11-5",
-      "parent": "megaGallery-gallery-3"
+      "parent": "gallery-gallery-3"
     },
     "p-the-typography-used-in": {
       "id": "p-the-typography-used-in",
@@ -334,11 +337,12 @@
         }
       ]
     },
-    "megaGallery-gallery-4": {
-      "id": "megaGallery-gallery-4",
-      "type": "megaGallery",
+    "gallery-gallery-4": {
+      "id": "gallery-gallery-4",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 4
       },
       "children": [
@@ -351,19 +355,19 @@
       "id": "image-untitled-12-5png",
       "type": "image",
       "asset": "img-12-untitled-12-5",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-4"
     },
     "image-untitled-13-4png": {
       "id": "image-untitled-13-4png",
       "type": "image",
       "asset": "img-13-untitled-13-4",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-4"
     },
     "image-untitled-14-3png": {
       "id": "image-untitled-14-3png",
       "type": "image",
       "asset": "img-14-untitled-14-3",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-4"
     },
     "p-the-websites-of-blue-collar": {
       "id": "p-the-websites-of-blue-collar",
@@ -374,11 +378,12 @@
         }
       ]
     },
-    "megaGallery-gallery-5": {
-      "id": "megaGallery-gallery-5",
-      "type": "megaGallery",
+    "gallery-gallery-5": {
+      "id": "gallery-gallery-5",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 4
       },
       "children": [
@@ -391,19 +396,19 @@
       "id": "image-untitled-15-3png",
       "type": "image",
       "asset": "img-15-untitled-15-3",
-      "parent": "megaGallery-gallery-5"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-16-3png": {
       "id": "image-untitled-16-3png",
       "type": "image",
       "asset": "img-16-untitled-16-3",
-      "parent": "megaGallery-gallery-5"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-17-3-150x150png": {
       "id": "image-untitled-17-3-150x150png",
       "type": "image",
       "asset": "img-17-untitled-17-3-150x150",
-      "parent": "megaGallery-gallery-5"
+      "parent": "gallery-gallery-5"
     },
     "p-and-in-the-vein": {
       "id": "p-and-in-the-vein",
@@ -414,11 +419,12 @@
         }
       ]
     },
-    "megaGallery-gallery-6": {
-      "id": "megaGallery-gallery-6",
-      "type": "megaGallery",
+    "gallery-gallery-6": {
+      "id": "gallery-gallery-6",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 4
       },
       "children": [
@@ -432,25 +438,25 @@
       "id": "image-untitled-20-3png",
       "type": "image",
       "asset": "img-18-untitled-20-3",
-      "parent": "megaGallery-gallery-6"
+      "parent": "gallery-gallery-6"
     },
     "image-untitled-21-3png": {
       "id": "image-untitled-21-3png",
       "type": "image",
       "asset": "img-19-untitled-21-3",
-      "parent": "megaGallery-gallery-6"
+      "parent": "gallery-gallery-6"
     },
     "image-untitled-22-3png": {
       "id": "image-untitled-22-3png",
       "type": "image",
       "asset": "img-20-untitled-22-3",
-      "parent": "megaGallery-gallery-6"
+      "parent": "gallery-gallery-6"
     },
     "image-untitled-23-3png": {
       "id": "image-untitled-23-3png",
       "type": "image",
       "asset": "img-21-untitled-23-3",
-      "parent": "megaGallery-gallery-6"
+      "parent": "gallery-gallery-6"
     },
     "p-job-corps-isnt-just": {
       "id": "p-job-corps-isnt-just",
@@ -516,11 +522,12 @@
         }
       ]
     },
-    "megaGallery-gallery-7": {
-      "id": "megaGallery-gallery-7",
-      "type": "megaGallery",
+    "gallery-gallery-7": {
+      "id": "gallery-gallery-7",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 4
       },
       "children": [
@@ -534,25 +541,25 @@
       "id": "image-untitled-24-3png",
       "type": "image",
       "asset": "img-22-untitled-24-3",
-      "parent": "megaGallery-gallery-7"
+      "parent": "gallery-gallery-7"
     },
     "image-untitled-25-3png": {
       "id": "image-untitled-25-3png",
       "type": "image",
       "asset": "img-23-untitled-25-3",
-      "parent": "megaGallery-gallery-7"
+      "parent": "gallery-gallery-7"
     },
     "image-untitled-26-3png": {
       "id": "image-untitled-26-3png",
       "type": "image",
       "asset": "img-24-untitled-26-3",
-      "parent": "megaGallery-gallery-7"
+      "parent": "gallery-gallery-7"
     },
     "image-untitled-27-3png": {
       "id": "image-untitled-27-3png",
       "type": "image",
       "asset": "img-25-untitled-27-3",
-      "parent": "megaGallery-gallery-7"
+      "parent": "gallery-gallery-7"
     },
     "p-you-can-also-see": {
       "id": "p-you-can-also-see",

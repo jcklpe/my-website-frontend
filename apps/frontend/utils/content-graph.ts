@@ -63,7 +63,7 @@ export interface GraphSelectedWork {
 export interface GraphDoc {
   schema: string;
   id: string;
-  kind: 'post' | 'case-study' | 'caseStudy' | 'page' | string;
+  kind: 'post' | 'case-study' | 'caseStudy' | 'page' | 'settings' | string;
   slug: string;
   title: string;
   uri?: string;
@@ -76,13 +76,27 @@ export interface GraphDoc {
   displayDescription?: string;
   seoDescription?: string;
   nowContent?: string;
+  nowBlocks?: Array<{ type?: string; inline?: Span[] }>;
   selectedWork?: GraphSelectedWork;
+  selectedWorkLayout?: string | null;
+  selectedWorkTextAlign?: string | null;
+  selectedWorkPractice?: string | null;
+  selectedWorkEngagementContext?: string | null;
+  selectedWorkPhotoTreatment?: string | null;
   aboutTagline?: string;
   quickLinks?: Array<{ label?: string | null; url?: string | null }>;
   employerTestimonials?: EmployerTestimonial[];
   testimonialsTexture?: TestimonialsTexture;
+  homepageTestimonialsTexture?: TestimonialsTexture;
   sideProjectsHeading?: string;
+  homepageSideProjectsHeading?: string;
   heroPortrait?: string;
+  siteTitle?: string | null;
+  siteDescription?: string | null;
+  footerHeading?: string | null;
+  footerBody?: string | null;
+  footerLinks?: SiteLink[];
+  footerNote?: string | null;
   children: string[];
   [key: string]: unknown;
 }
@@ -94,6 +108,7 @@ export interface ContentGraph {
 }
 
 export interface SiteSettingsFile {
+  doc?: GraphDoc;
   general?: {
     title?: string | null;
     description?: string | null;
@@ -230,45 +245,66 @@ export function buildFeaturedMediaFromAsset(
   };
 }
 
+export function renderSpansToHtml(
+  spans: Span[] = [],
+  assets: Record<string, GraphAsset> = {},
+): string {
+  return spans
+    .map((span) => {
+      if (span.type === 'footnoteRef') {
+        return `<sup data-fn="${escapeHtml(span.note)}" class="fn"><a href="#${escapeHtml(span.note)}" id="${escapeHtml(span.note)}-link">${escapeHtml(span.label)}</a></sup>`;
+      }
+
+      if (span.type === 'inlineImage') {
+        const asset = assets[span.asset];
+        return asset
+          ? `<img src="${escapeHtml(toFrontendMediaUrl(asset.src))}" alt="${escapeHtml(asset.alt ?? '')}">`
+          : '';
+      }
+
+      let html = escapeHtml(span.text).replace(/\n/g, '<br>');
+
+      for (const mark of span.marks ?? []) {
+        if (mark.startsWith('highlight')) {
+          const className = mark.split(':')[1];
+          const classAttr =
+            className && className !== 'default'
+              ? ` class="${escapeHtml(className)}"`
+              : '';
+          html = `<mark${classAttr}>${html}</mark>`;
+        } else if (MARK_TAGS[mark]) {
+          html = `<${MARK_TAGS[mark]}>${html}</${MARK_TAGS[mark]}>`;
+        }
+      }
+
+      return span.href
+        ? `<a href="${escapeHtml(span.href)}">${html}</a>`
+        : html;
+    })
+    .join('');
+}
+
+function normalizeImageWidthPx(raw: unknown): string | null {
+  if (typeof raw === 'number' && Number.isFinite(raw) && raw > 0) {
+    return `${Math.round(raw)}px`;
+  }
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (/^\d+(?:\.\d+)?%$/.test(trimmed)) {
+    const pct = Number.parseFloat(trimmed);
+    return `${Math.round((pct / 100) * 680)}px`;
+  }
+  if (/^\d+(?:\.\d+)?$/.test(trimmed)) {
+    return `${Math.round(Number.parseFloat(trimmed))}px`;
+  }
+  return trimmed;
+}
+
 export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
   const { nodes, assets } = graph;
   const blocks: GutenbergBlock[] = [];
-
-  function inlineHtml(spans: Span[] = []): string {
-    return spans
-      .map((span) => {
-        if (span.type === 'footnoteRef') {
-          return `<sup data-fn="${escapeHtml(span.note)}" class="fn"><a href="#${escapeHtml(span.note)}" id="${escapeHtml(span.note)}-link">${escapeHtml(span.label)}</a></sup>`;
-        }
-
-        if (span.type === 'inlineImage') {
-          const asset = assets[span.asset];
-          return asset
-            ? `<img src="${escapeHtml(toFrontendMediaUrl(asset.src))}" alt="${escapeHtml(asset.alt ?? '')}">`
-            : '';
-        }
-
-        let html = escapeHtml(span.text).replace(/\n/g, '<br>');
-
-        for (const mark of span.marks ?? []) {
-          if (mark.startsWith('highlight')) {
-            const className = mark.split(':')[1];
-            const classAttr =
-              className && className !== 'default'
-                ? ` class="${escapeHtml(className)}"`
-                : '';
-            html = `<mark${classAttr}>${html}</mark>`;
-          } else if (MARK_TAGS[mark]) {
-            html = `<${MARK_TAGS[mark]}>${html}</${MARK_TAGS[mark]}>`;
-          }
-        }
-
-        return span.href
-          ? `<a href="${escapeHtml(span.href)}">${html}</a>`
-          : html;
-      })
-      .join('');
-  }
+  const inlineHtml = (spans: Span[] = []) => renderSpansToHtml(spans, assets);
 
   const align = (node: GraphNode) =>
     typeof node.style?.align === 'string' && node.style.align
@@ -306,10 +342,7 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
     const asset = assets[node.asset as string];
     if (!asset) return '';
 
-    const widthPx =
-      typeof node.style?.width === 'string' && node.style.width
-        ? node.style.width
-        : null;
+    const widthPx = normalizeImageWidthPx(node.style?.width);
     const resizedClass = widthPx ? 'is-resized' : '';
     const size = node.style?.sizeSlug ? `size-${node.style.sizeSlug}` : '';
     let img = renderImgTag(asset, { inGallery, widthPx });
@@ -366,6 +399,10 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
         return imageHtml(node, nodes[node.parent ?? '']?.type === 'gallery');
 
       case 'gallery': {
+        if (node.style?.layout === 'masonry') {
+          const columns = Number(node.style?.columns ?? 3);
+          return `<div class="${classes('wp-block-my-website-mega-gallery', align(node), className)}" data-columns="${columns}">\n${childHtml(node)}\n</div>`;
+        }
         const columns = node.style?.columns
           ? `columns-${node.style.columns}`
           : 'columns-default';
@@ -481,7 +518,7 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
       }
 
       case 'separator':
-        return `<hr class="${classes('wp-block-separator', 'has-alpha-channel-opacity', className)}"/>`;
+        return `<hr class="${classes('wp-block-separator', 'has-alpha-channel-opacity', align(node), className)}"/>`;
 
       case 'footnotes': {
         const notes = (node.notes as { id: string; inline: Span[] }[]) ?? [];
@@ -501,8 +538,12 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
   function visit(id: string, parentClientId: string | null) {
     const node = nodes[id];
     if (!node) return;
+    const blockName =
+      node.type === 'gallery' && node.style?.layout === 'masonry'
+        ? 'my-website/mega-gallery'
+        : (BLOCK_NAMES[node.type] ?? String(node.blockName ?? 'core/html'));
     blocks.push({
-      name: BLOCK_NAMES[node.type] ?? String(node.blockName ?? 'core/html'),
+      name: blockName,
       clientId: node.id,
       parentClientId,
       attributes: {

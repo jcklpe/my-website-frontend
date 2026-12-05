@@ -31,19 +31,19 @@
       "p-initial-meetingi-met-with",
       "gallery-gallery",
       "p-researchi-set-up-a",
-      "megaGallery-gallery",
+      "gallery-gallery-2",
       "p-logo-sketchesrather-than-go",
-      "megaGallery-gallery-2",
+      "gallery-gallery-3",
       "p-testingi-then-took-these",
-      "megaGallery-gallery-3",
+      "gallery-gallery-4",
       "p-iterationonce-i-had-taken",
-      "megaGallery-gallery-4",
+      "gallery-gallery-5",
       "p-finalizing-the-bw-and",
       "image-untitled-36-3png",
       "p-color-and-type-palettesnow",
-      "gallery-gallery-2",
+      "gallery-gallery-6",
       "p-final-color-illustration-of",
-      "gallery-gallery-3",
+      "gallery-gallery-7",
       "p-brand-identity-packageas-part",
       "image-untitled-41-3png",
       "p-while-i-enjoyed-my"
@@ -195,6 +195,7 @@
       "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "grid",
         "columns": 2
       },
       "children": [
@@ -236,11 +237,12 @@
         }
       ]
     },
-    "megaGallery-gallery": {
-      "id": "megaGallery-gallery",
-      "type": "megaGallery",
+    "gallery-gallery-2": {
+      "id": "gallery-gallery-2",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 5
       },
       "children": [
@@ -261,67 +263,67 @@
       "id": "image-untitled-5-6png",
       "type": "image",
       "asset": "img-6-untitled-5-6",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-6-6png": {
       "id": "image-untitled-6-6png",
       "type": "image",
       "asset": "img-7-untitled-6-6",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-7-6png": {
       "id": "image-untitled-7-6png",
       "type": "image",
       "asset": "img-8-untitled-7-6",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-8-6png": {
       "id": "image-untitled-8-6png",
       "type": "image",
       "asset": "img-9-untitled-8-6",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-9-6png": {
       "id": "image-untitled-9-6png",
       "type": "image",
       "asset": "img-10-untitled-9-6",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-10-6png": {
       "id": "image-untitled-10-6png",
       "type": "image",
       "asset": "img-11-untitled-10-6",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-11-6png": {
       "id": "image-untitled-11-6png",
       "type": "image",
       "asset": "img-12-untitled-11-6",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-12-6png": {
       "id": "image-untitled-12-6png",
       "type": "image",
       "asset": "img-13-untitled-12-6",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-13-5png": {
       "id": "image-untitled-13-5png",
       "type": "image",
       "asset": "img-14-untitled-13-5",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-14-4png": {
       "id": "image-untitled-14-4png",
       "type": "image",
       "asset": "img-15-untitled-14-4",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-15-4png": {
       "id": "image-untitled-15-4png",
       "type": "image",
       "asset": "img-16-untitled-15-4",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "p-logo-sketchesrather-than-go": {
       "id": "p-logo-sketchesrather-than-go",
@@ -338,11 +340,12 @@
         }
       ]
     },
-    "megaGallery-gallery-2": {
-      "id": "megaGallery-gallery-2",
-      "type": "megaGallery",
+    "gallery-gallery-3": {
+      "id": "gallery-gallery-3",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 4
       },
       "children": [
@@ -357,31 +360,31 @@
       "id": "image-untitled-16-4png",
       "type": "image",
       "asset": "img-17-untitled-16-4",
-      "parent": "megaGallery-gallery-2"
+      "parent": "gallery-gallery-3"
     },
     "image-untitled-17-4png": {
       "id": "image-untitled-17-4png",
       "type": "image",
       "asset": "img-18-untitled-17-4",
-      "parent": "megaGallery-gallery-2"
+      "parent": "gallery-gallery-3"
     },
     "image-untitled-18-4png": {
       "id": "image-untitled-18-4png",
       "type": "image",
       "asset": "img-19-untitled-18-4",
-      "parent": "megaGallery-gallery-2"
+      "parent": "gallery-gallery-3"
     },
     "image-untitled-19-4png": {
       "id": "image-untitled-19-4png",
       "type": "image",
       "asset": "img-20-untitled-19-4",
-      "parent": "megaGallery-gallery-2"
+      "parent": "gallery-gallery-3"
     },
     "image-untitled-20-4png": {
       "id": "image-untitled-20-4png",
       "type": "image",
       "asset": "img-21-untitled-20-4",
-      "parent": "megaGallery-gallery-2"
+      "parent": "gallery-gallery-3"
     },
     "p-testingi-then-took-these": {
       "id": "p-testingi-then-took-these",
@@ -398,11 +401,12 @@
         }
       ]
     },
-    "megaGallery-gallery-3": {
-      "id": "megaGallery-gallery-3",
-      "type": "megaGallery",
+    "gallery-gallery-4": {
+      "id": "gallery-gallery-4",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 4
       },
       "children": [
@@ -416,25 +420,25 @@
       "id": "image-untitled-21-4png",
       "type": "image",
       "asset": "img-22-untitled-21-4",
-      "parent": "megaGallery-gallery-3"
+      "parent": "gallery-gallery-4"
     },
     "image-untitled-22-4png": {
       "id": "image-untitled-22-4png",
       "type": "image",
       "asset": "img-23-untitled-22-4",
-      "parent": "megaGallery-gallery-3"
+      "parent": "gallery-gallery-4"
     },
     "image-untitled-23-4png": {
       "id": "image-untitled-23-4png",
       "type": "image",
       "asset": "img-24-untitled-23-4",
-      "parent": "megaGallery-gallery-3"
+      "parent": "gallery-gallery-4"
     },
     "image-untitled-24-4png": {
       "id": "image-untitled-24-4png",
       "type": "image",
       "asset": "img-25-untitled-24-4",
-      "parent": "megaGallery-gallery-3"
+      "parent": "gallery-gallery-4"
     },
     "p-iterationonce-i-had-taken": {
       "id": "p-iterationonce-i-had-taken",
@@ -451,11 +455,12 @@
         }
       ]
     },
-    "megaGallery-gallery-4": {
-      "id": "megaGallery-gallery-4",
-      "type": "megaGallery",
+    "gallery-gallery-5": {
+      "id": "gallery-gallery-5",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 5
       },
       "children": [
@@ -476,67 +481,67 @@
       "id": "image-untitled-25-4png",
       "type": "image",
       "asset": "img-26-untitled-25-4",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-26-4png": {
       "id": "image-untitled-26-4png",
       "type": "image",
       "asset": "img-27-untitled-26-4",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-27-4png": {
       "id": "image-untitled-27-4png",
       "type": "image",
       "asset": "img-28-untitled-27-4",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-28-4png": {
       "id": "image-untitled-28-4png",
       "type": "image",
       "asset": "img-29-untitled-28-4",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-29-3png": {
       "id": "image-untitled-29-3png",
       "type": "image",
       "asset": "img-30-untitled-29-3",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-30-3png": {
       "id": "image-untitled-30-3png",
       "type": "image",
       "asset": "img-31-untitled-30-3",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-31-3png": {
       "id": "image-untitled-31-3png",
       "type": "image",
       "asset": "img-32-untitled-31-3",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-32-3png": {
       "id": "image-untitled-32-3png",
       "type": "image",
       "asset": "img-33-untitled-32-3",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-33-3png": {
       "id": "image-untitled-33-3png",
       "type": "image",
       "asset": "img-34-untitled-33-3",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-34-3png": {
       "id": "image-untitled-34-3png",
       "type": "image",
       "asset": "img-35-untitled-34-3",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-5"
     },
     "image-untitled-35-3png": {
       "id": "image-untitled-35-3png",
       "type": "image",
       "asset": "img-36-untitled-35-3",
-      "parent": "megaGallery-gallery-4"
+      "parent": "gallery-gallery-5"
     },
     "p-finalizing-the-bw-and": {
       "id": "p-finalizing-the-bw-and",
@@ -573,11 +578,12 @@
         }
       ]
     },
-    "gallery-gallery-2": {
-      "id": "gallery-gallery-2",
+    "gallery-gallery-6": {
+      "id": "gallery-gallery-6",
       "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "grid",
         "columns": 2
       },
       "children": [
@@ -589,13 +595,13 @@
       "id": "image-untitled-37-3png",
       "type": "image",
       "asset": "img-38-untitled-37-3",
-      "parent": "gallery-gallery-2"
+      "parent": "gallery-gallery-6"
     },
     "image-untitled-38-3png": {
       "id": "image-untitled-38-3png",
       "type": "image",
       "asset": "img-39-untitled-38-3",
-      "parent": "gallery-gallery-2"
+      "parent": "gallery-gallery-6"
     },
     "p-final-color-illustration-of": {
       "id": "p-final-color-illustration-of",
@@ -612,11 +618,12 @@
         }
       ]
     },
-    "gallery-gallery-3": {
-      "id": "gallery-gallery-3",
+    "gallery-gallery-7": {
+      "id": "gallery-gallery-7",
       "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "grid",
         "columns": 2
       },
       "children": [
@@ -628,13 +635,13 @@
       "id": "image-untitled-39-3png",
       "type": "image",
       "asset": "img-40-untitled-39-3",
-      "parent": "gallery-gallery-3"
+      "parent": "gallery-gallery-7"
     },
     "image-untitled-40-3png": {
       "id": "image-untitled-40-3png",
       "type": "image",
       "asset": "img-41-untitled-40-3",
-      "parent": "gallery-gallery-3"
+      "parent": "gallery-gallery-7"
     },
     "p-brand-identity-packageas-part": {
       "id": "p-brand-identity-packageas-part",

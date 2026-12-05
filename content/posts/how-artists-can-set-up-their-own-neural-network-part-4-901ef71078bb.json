@@ -871,6 +871,7 @@
         }
       ],
       "style": {
+        "layout": "grid",
         "isCropped": true
       },
       "children": [
@@ -929,6 +930,7 @@
       "id": "gallery-gallery-2",
       "type": "gallery",
       "style": {
+        "layout": "grid",
         "columns": 4,
         "isCropped": true
       },

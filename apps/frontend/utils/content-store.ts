@@ -14,6 +14,7 @@ import {
   buildFeaturedMediaFromAsset,
   compileContentGraph,
   formatAssetSrcSet,
+  renderSpansToHtml,
   toFrontendMediaUrl,
   type ContentGraph,
   type SiteSettingsFile,
@@ -242,13 +243,14 @@ function toWordPressCaseStudyShell(graph: ContentGraph): WordPressCaseStudy {
     excerpt: decodeHtmlEntities(stripHtmlTags(graph.doc.excerpt)),
     featuredMedia,
     selectedWorkLayout:
-      (sw.layout as WordPressCaseStudy['selectedWorkLayout']) ?? null,
+      ((sw.layout ?? graph.doc.selectedWorkLayout) as WordPressCaseStudy['selectedWorkLayout']) ?? null,
     selectedWorkTextAlign:
-      (sw.textAlign as WordPressCaseStudy['selectedWorkTextAlign']) ?? null,
-    selectedWorkPractice: sw.practice ?? null,
-    selectedWorkEngagementContext: sw.engagementContext ?? null,
+      ((sw.textAlign ?? graph.doc.selectedWorkTextAlign) as WordPressCaseStudy['selectedWorkTextAlign']) ?? null,
+    selectedWorkPractice: sw.practice ?? graph.doc.selectedWorkPractice ?? null,
+    selectedWorkEngagementContext:
+      sw.engagementContext ?? graph.doc.selectedWorkEngagementContext ?? null,
     selectedWorkPhotoTreatment:
-      (sw.photoTreatment as WordPressCaseStudy['selectedWorkPhotoTreatment']) ??
+      ((sw.photoTreatment ?? graph.doc.selectedWorkPhotoTreatment) as WordPressCaseStudy['selectedWorkPhotoTreatment']) ??
       null,
     blocks: [],
   };
@@ -275,7 +277,8 @@ export async function queryHomePageContentFromContent(): Promise<HomePageContent
     }))
     .filter((item) => Boolean(item.quote) && Boolean(item.name));
 
-  const rawTexture = doc?.testimonialsTexture;
+  const rawTexture =
+    doc?.testimonialsTexture ?? doc?.homepageTestimonialsTexture;
   const testimonialsTexture: TestimonialsTexture =
     rawTexture && VALID_TEXTURES.has(rawTexture) ? rawTexture : 'dots';
 
@@ -299,8 +302,9 @@ export async function queryHomePageContentFromContent(): Promise<HomePageContent
     employerTestimonials,
     testimonialsTexture,
     sideProjectsHeading:
-      stripHtmlTags(doc?.sideProjectsHeading) ||
-      'Experiments, prototypes, and smaller builds.',
+      stripHtmlTags(
+        doc?.sideProjectsHeading ?? doc?.homepageSideProjectsHeading,
+      ) || 'Experiments, prototypes, and smaller builds.',
     heroPortrait: heroAsset ? toFrontendMediaUrl(heroAsset.src) : null,
     heroPortraitSrcSet: heroAsset ? formatAssetSrcSet(heroAsset) || null : null,
     heroPortraitAlt: heroAsset ? stripHtmlTags(heroAsset.alt) || null : null,
@@ -343,6 +347,17 @@ export async function queryWordPressPageByUriFromContent(
   const graph = await loader();
   const blocks = await compileAndHighlightBlocks(graph);
 
+  const rawNowHtml =
+    Array.isArray(graph.doc.nowBlocks) && graph.doc.nowBlocks.length
+      ? graph.doc.nowBlocks
+          .filter((block) => (block.inline?.length ?? 0) > 0)
+          .map(
+            (block) =>
+              `<p>${renderSpansToHtml(block.inline ?? [], graph.assets)}</p>`,
+          )
+          .join('\n')
+      : graph.doc.nowContent;
+
   return {
     id: graph.doc.id,
     slug: graph.doc.slug,
@@ -352,7 +367,7 @@ export async function queryWordPressPageByUriFromContent(
     displayDescription: stripHtmlTags(graph.doc.displayDescription),
     seoDescription: stripHtmlTags(graph.doc.seoDescription),
     nowContent: await normalizeInlineCodeHtml(
-      normalizeHtmlInternalLinks(graph.doc.nowContent),
+      normalizeHtmlInternalLinks(rawNowHtml),
     ),
     blocks,
   };
@@ -365,16 +380,19 @@ export async function queryFooterSettingsFromContent(): Promise<FooterSettings> 
           'content/site-settings.json',
         )
       : Object.values(siteSettingsModules)[0];
+  const doc = settings?.doc;
   const footer = settings?.footer;
-  const links = normalizeSiteLinks(footer?.links);
+  const links = normalizeSiteLinks(doc?.footerLinks ?? footer?.links);
 
   return {
-    heading: stripHtmlTags(footer?.heading) || 'Bottom line, still up front.',
+    heading:
+      stripHtmlTags(doc?.footerHeading ?? footer?.heading) ||
+      'Bottom line, still up front.',
     body:
-      stripHtmlTags(footer?.body) ||
+      stripHtmlTags(doc?.footerBody ?? footer?.body) ||
       'A small footer for global links, contact paths, and project context.',
     links,
-    note: stripHtmlTags(footer?.note),
+    note: stripHtmlTags(doc?.footerNote ?? footer?.note),
   };
 }
 

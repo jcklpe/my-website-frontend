@@ -43,9 +43,9 @@
       "p-once-we-had-buy",
       "image-untitled-6-4png",
       "p-along-the-way-i",
-      "megaGallery-gallery",
+      "gallery-gallery-2",
       "p-theres-not-much-of",
-      "megaGallery-gallery-2",
+      "gallery-gallery-3",
       "p-as-for-me-ive"
     ]
   },
@@ -170,6 +170,7 @@
       "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "grid",
         "columns": 2
       },
       "children": [
@@ -339,11 +340,12 @@
         }
       ]
     },
-    "megaGallery-gallery": {
-      "id": "megaGallery-gallery",
-      "type": "megaGallery",
+    "gallery-gallery-2": {
+      "id": "gallery-gallery-2",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 4
       },
       "children": [
@@ -356,19 +358,19 @@
       "id": "image-untitled-7-4png",
       "type": "image",
       "asset": "img-10-untitled-7-4",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-8-4png": {
       "id": "image-untitled-8-4png",
       "type": "image",
       "asset": "img-11-untitled-8-4",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "image-untitled-9-4png": {
       "id": "image-untitled-9-4png",
       "type": "image",
       "asset": "img-12-untitled-9-4",
-      "parent": "megaGallery-gallery"
+      "parent": "gallery-gallery-2"
     },
     "p-theres-not-much-of": {
       "id": "p-theres-not-much-of",
@@ -379,11 +381,12 @@
         }
       ]
     },
-    "megaGallery-gallery-2": {
-      "id": "megaGallery-gallery-2",
-      "type": "megaGallery",
+    "gallery-gallery-3": {
+      "id": "gallery-gallery-3",
+      "type": "gallery",
       "style": {
         "align": "wide",
+        "layout": "masonry",
         "columns": 4
       },
       "children": [
@@ -396,19 +399,19 @@
       "id": "image-untitled-10-4png",
       "type": "image",
       "asset": "img-13-untitled-10-4",
-      "parent": "megaGallery-gallery-2"
+      "parent": "gallery-gallery-3"
     },
     "image-untitled-11-4png": {
       "id": "image-untitled-11-4png",
       "type": "image",
       "asset": "img-14-untitled-11-4",
-      "parent": "megaGallery-gallery-2"
+      "parent": "gallery-gallery-3"
     },
     "image-untitled-12-4png": {
       "id": "image-untitled-12-4png",
       "type": "image",
       "asset": "img-15-untitled-12-4",
-      "parent": "megaGallery-gallery-2"
+      "parent": "gallery-gallery-3"
     },
     "p-as-for-me-ive": {
       "id": "p-as-for-me-ive",

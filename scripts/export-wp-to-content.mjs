@@ -958,6 +958,7 @@ function makeDocContext(docSlug) {
           const colsCls = classes.find((c) => /^columns-\d+$/.test(c));
           const style = {
             ...(alignCls ? { align: alignCls.replace(/^align/, '') } : {}),
+            layout: 'grid',
             ...(colsCls ? { columns: Number(colsCls.split('-')[1]) } : {}),
             ...(classes.includes('is-cropped') ? { isCropped: true } : {}),
           };
@@ -973,7 +974,7 @@ function makeDocContext(docSlug) {
             id,
             type: 'gallery',
             ...(caption?.length ? { caption } : {}),
-            ...(Object.keys(style).length ? { style } : {}),
+            style,
             ...(parentId ? { parent: parentId } : {}),
             children,
           };
@@ -994,13 +995,14 @@ function makeDocContext(docSlug) {
           const colsAttr = div?.getAttribute('data-columns');
           const style = {
             ...(alignCls ? { align: alignCls.replace(/^align/, '') } : {}),
+            layout: 'masonry',
             columns: colsAttr ? Number(colsAttr) : 3,
           };
-          const id = allocNodeId('megaGallery', 'gallery');
+          const id = allocNodeId('gallery', 'gallery');
           const children = [];
           nodes[id] = {
             id,
-            type: 'megaGallery',
+            type: 'gallery',
             style,
             ...(parentId ? { parent: parentId } : {}),
             children,
@@ -1265,7 +1267,7 @@ function makeDocContext(docSlug) {
     return rootIds;
   }
 
-  return { nodes, assets, registerAsset, convertEditorBlocks };
+  return { nodes, assets, registerAsset, convertEditorBlocks, extractInlineSpans };
 }
 
 function cleanExcerptText(rawExcerpt) {
@@ -1414,25 +1416,37 @@ async function main() {
   await mkdir(path.join(contentRoot, 'pages'), { recursive: true });
   await mkdir(mediaRoot, { recursive: true });
 
-  // Site settings (non-content-graph metadata)
+  // Site settings as a validated content-graph/0.1 document
+  const general = globalData.generalSettings ?? {};
   const footer = globalData.footerSettings ?? {};
+  const siteSettingsPath = path.join(contentRoot, 'site-settings.json');
   const siteSettings = {
-    general: globalData.generalSettings ?? {},
-    footer: {
-      heading: footer.heading ?? null,
-      body: footer.body ?? null,
-      links: (footer.links ?? []).map((link) => ({
+    doc: {
+      schema: SCHEMA,
+      id: 'settings-site',
+      kind: 'settings',
+      slug: 'site-settings',
+      title: 'Site Settings',
+      siteTitle: general.title ?? null,
+      siteDescription: general.description ?? null,
+      footerHeading: footer.heading ?? null,
+      footerBody: footer.body ?? null,
+      footerLinks: (footer.links ?? []).map((link) => ({
         label: link.label ?? null,
         url: normalizeHref(link.url ?? ''),
       })),
-      note: footer.note ?? null,
+      footerNote: footer.note ?? null,
+      children: [],
     },
+    nodes: {},
+    assets: {},
   };
   await writeFile(
-    path.join(contentRoot, 'site-settings.json'),
+    siteSettingsPath,
     `${JSON.stringify(siteSettings, null, 2)}\n`,
     'utf8',
   );
+  validateWithTailless(siteSettingsPath);
 
   const writtenFiles = [];
 
@@ -1520,6 +1534,40 @@ async function main() {
         )
       : undefined;
     const children = await ctx.convertEditorBlocks(page.editorBlocks);
+    let nowBlocks;
+    let cleanNowContent;
+    if (page.nowContent) {
+      const normalizedHtml = await normalizeRichHtmlUrls(page.nowContent);
+      const dom = new JSDOM(`<body>${normalizedHtml}</body>`);
+      const paragraphs = [...dom.window.document.body.querySelectorAll('p')];
+      if (paragraphs.length) {
+        nowBlocks = [];
+        for (const p of paragraphs) {
+          const inline = await ctx.extractInlineSpans(p);
+          if (inline.length) nowBlocks.push({ type: 'paragraph', inline });
+        }
+        cleanNowContent = paragraphs
+          .map((p) => {
+            p.removeAttribute('class');
+            for (const el of p.querySelectorAll('*')) {
+              for (const attr of [...el.attributes]) {
+                if (
+                  attr.name.startsWith('data-v-') ||
+                  attr.name === 'data-type' ||
+                  attr.name === 'data-id'
+                ) {
+                  el.removeAttribute(attr.name);
+                }
+              }
+            }
+            return `<p>${p.innerHTML.replace(/\u00a0/g, ' ')}</p>`;
+          })
+          .join('\n');
+      } else {
+        cleanNowContent = normalizedHtml;
+      }
+    }
+
     const doc = {
       schema: SCHEMA,
       id: `page-${page.slug}`,
@@ -1533,9 +1581,8 @@ async function main() {
         ? { displayDescription: page.displayDescription }
         : {}),
       ...(page.seoDescription ? { seoDescription: page.seoDescription } : {}),
-      ...(page.nowContent
-        ? { nowContent: await normalizeRichHtmlUrls(page.nowContent) }
-        : {}),
+      ...(nowBlocks?.length ? { nowBlocks } : {}),
+      ...(cleanNowContent ? { nowContent: cleanNowContent } : {}),
       ...(featuredId ? { featured: featuredId } : {}),
       children,
     };
