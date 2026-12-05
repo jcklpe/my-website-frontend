@@ -70,14 +70,13 @@ function signalExitCode(signal) {
 }
 
 console.log(`
-Generating static output from the public CMS.
-Make sure the public CMS is running before using this command.
+Generating static output from content/.
 `);
 
 try {
-  await runCommand('Generating public static output', 'corepack', [
+  await runCommand('Generating static output', 'corepack', [
     'pnpm',
-    'generate:static:public',
+    'static:generate:content',
   ]);
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);

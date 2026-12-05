@@ -1,11 +1,57 @@
-import { pathToFileURL } from 'node:url';
+import { readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(scriptDir, '../../..');
+const contentRoot = path.join(repoRoot, 'content');
 
 const fixedRoutes = ['/', '/about', '/now', '/side-projects', '/writing'];
 
 const defaultWordPressGraphqlUrl = 'http://127.0.0.1:8080/graphql';
 const defaultDevWordPressGraphqlUrl = 'http://127.0.0.1:8081/graphql';
 
+async function listSlugsFromContentDir(subDir) {
+  const dirPath = path.join(contentRoot, subDir);
+  const entries = await readdir(dirPath, { withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
+    .map((entry) => entry.name.replace(/\.json$/i, ''))
+    .sort();
+}
+
 export async function discoverStaticRoutes(options = {}) {
+  const source =
+    options.source ??
+    (process.env.NUXT_CONTENT_SOURCE === 'wordpress' ? 'wordpress' : 'content');
+
+  if (source !== 'wordpress') {
+    const [postSlugs, caseStudySlugs] = await Promise.all([
+      listSlugsFromContentDir('posts'),
+      listSlugsFromContentDir('case-studies'),
+    ]);
+
+    const routes = new Set(fixedRoutes);
+
+    for (const slug of postSlugs) {
+      routes.add(`/writing/${slug}`);
+    }
+
+    for (const slug of caseStudySlugs) {
+      routes.add(`/case-studies/${slug}`);
+    }
+
+    const sortedRoutes = [...routes];
+
+    if (options.log) {
+      console.log(
+        `Discovered ${sortedRoutes.length} static routes from content/ (${postSlugs.length} posts, ${caseStudySlugs.length} case studies).`,
+      );
+    }
+
+    return sortedRoutes;
+  }
+
   const endpoint = options.endpoint ?? defaultGraphqlEndpoint();
 
   try {

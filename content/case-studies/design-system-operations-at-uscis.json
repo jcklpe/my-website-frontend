@@ -1,0 +1,2447 @@
+{
+  "doc": {
+    "schema": "content-graph/0.1",
+    "id": "case-study-design-system-operations-at-uscis",
+    "kind": "case-study",
+    "slug": "design-system-operations-at-uscis",
+    "title": "Design System Operations at USCIS",
+    "date": "2026-05-29T18:45:23",
+    "excerpt": "This case study documents a multi-year effort to reconcile three independently evolving appointment-scheduling systems at USCIS. The work is presented using a slide-based synthesis paired with written commentary.",
+    "featured": "featured-1-aslan-french-wpa-poster-stat",
+    "selectedWork": {
+      "layout": "banner",
+      "textAlign": "auto",
+      "practice": "Design systems · Design operations",
+      "engagementContext": "Cross-product alignment for federal appointment services",
+      "photoTreatment": "auto"
+    },
+    "children": [
+      "p-this-case-study-documents",
+      "group-project-context",
+      "group-impact-panel",
+      "p-these-outcomes-reflected-the",
+      "image-diagram-showing-infopass-adjudications",
+      "p-the-issues-outlined-here",
+      "p-the-absence-of-a",
+      "p-importantly-these-problems-were",
+      "group-problem-solution",
+      "p-the-most-durable-outcome",
+      "p-by-treating-abstraction-iteration",
+      "p-in-that-sense-the",
+      "heading-starting-small",
+      "p-rather-than-attempting-a",
+      "p-infopass-was-the-least",
+      "group-process-panel",
+      "p-this-was-a-recurring",
+      "heading-step-1-gumshoe-research",
+      "p-the-first-step-was",
+      "group-research-panel",
+      "p-this-meant-learning",
+      "list-bullet-5",
+      "p-because-ux-research-was",
+      "heading-step-2-nouns-and",
+      "p-the-second-phase-was",
+      "p-by-describing-the-product",
+      "group-entity-map",
+      "p-in-practice-this-documentation",
+      "heading-the-solution-converging-on",
+      "image-diagram-with-blue-arrows",
+      "p-convergence-here-was-not",
+      "heading-level-1-convergence-elemental",
+      "p-there-are-many-levels",
+      "image-comparison-of-two-table",
+      "p-simplifying-by-standardizing-display",
+      "heading-level-2-convergence-page",
+      "p-a-level-up-we",
+      "gallery-gallery",
+      "p-we-have-a-manage",
+      "p-in-several-cases-separate",
+      "p-by-reframing-these-views",
+      "heading-level-3-convergence-structural",
+      "p-at-the-highest-level",
+      "gallery-gallery-2",
+      "p-once-this-was-acknowledged",
+      "image-uscis-records-management-page-showing",
+      "p-the-resulting-solution-replaced",
+      "p-by-separating-concerns-page-level",
+      "p-applying-these-patterns-to",
+      "image-uscis-appointment-management-page-showin",
+      "p-similar-to-infopass-a",
+      "p-in-this-context-the",
+      "p-we-see-here-a",
+      "image-uscis-records-table-in",
+      "p-and-here-with-the",
+      "image-uscis-records-table-with",
+      "p-this-change-had-three",
+      "list-bullet-9",
+      "p-taken-together-this-reduced",
+      "heading-the-big-idea-why",
+      "p-design-systems-are-often",
+      "p-what-this-work-ultimately",
+      "columns-columns-7",
+      "image-diagram-showing-a-design-system",
+      "p-crucially-standards-emerged-from",
+      "p-convergence-was-not-treated",
+      "p-with-this-structure-in"
+    ]
+  },
+  "nodes": {
+    "p-this-case-study-documents": {
+      "id": "p-this-case-study-documents",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "This case study documents a multi-year effort to reconcile three independently evolving appointment-scheduling systems at USCIS. The work is presented using a slide-based synthesis paired with written commentary. "
+        }
+      ]
+    },
+    "group-project-context": {
+      "id": "group-project-context",
+      "type": "group",
+      "style": {
+        "className": "project-context"
+      },
+      "children": [
+        "group-project-overview",
+        "p-at-the-outset-this",
+        "p-each-system-had-its",
+        "p-the-result-was-not",
+        "p-this-context-mattered-because"
+      ]
+    },
+    "group-project-overview": {
+      "id": "group-project-overview",
+      "type": "group",
+      "style": {
+        "className": "is-style-project-overview"
+      },
+      "parent": "group-project-context",
+      "children": [
+        "p-backstory",
+        "p-organization-united-states-citizenship",
+        "p-role-senior-ux-designer",
+        "p-objective-consolidate-multiple-appointme",
+        "group-project-marks"
+      ]
+    },
+    "p-backstory": {
+      "id": "p-backstory",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Backstory",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "panel-title"
+      },
+      "parent": "group-project-overview"
+    },
+    "p-organization-united-states-citizenship": {
+      "id": "p-organization-united-states-citizenship",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Organization",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " United States Citizenship and Immigration Services (USCIS)"
+        }
+      ],
+      "parent": "group-project-overview"
+    },
+    "p-role-senior-ux-designer": {
+      "id": "p-role-senior-ux-designer",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Role",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " Senior UX Designer"
+        }
+      ],
+      "parent": "group-project-overview"
+    },
+    "p-objective-consolidate-multiple-appointme": {
+      "id": "p-objective-consolidate-multiple-appointme",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Objective",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " Consolidate multiple appointment scheduling tools into a unified, user-friendly platform that meets organizational and user needs."
+        }
+      ],
+      "parent": "group-project-overview"
+    },
+    "group-project-marks": {
+      "id": "group-project-marks",
+      "type": "group",
+      "style": {
+        "className": "project-marks"
+      },
+      "parent": "group-project-overview",
+      "children": [
+        "image-us-department-of-homeland",
+        "image-us-citizenship-and-immigration",
+        "image-bdso-biometrics-devsecops"
+      ]
+    },
+    "image-us-department-of-homeland": {
+      "id": "image-us-department-of-homeland",
+      "type": "image",
+      "asset": "img-2-uscis-backstory-dhs",
+      "parent": "group-project-marks"
+    },
+    "image-us-citizenship-and-immigration": {
+      "id": "image-us-citizenship-and-immigration",
+      "type": "image",
+      "asset": "img-3-uscis-backstory-uscis",
+      "parent": "group-project-marks"
+    },
+    "image-bdso-biometrics-devsecops": {
+      "id": "image-bdso-biometrics-devsecops",
+      "type": "image",
+      "asset": "img-4-uscis-backstory-bdso",
+      "parent": "group-project-marks"
+    },
+    "p-at-the-outset-this": {
+      "id": "p-at-the-outset-this",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "At the outset, this was not framed as a “design system project” in the abstract. It was a practical attempt to reconcile three appointment-scheduling products that had evolved independently, organizationally, technically, and politically."
+        }
+      ],
+      "parent": "group-project-context"
+    },
+    "p-each-system-had-its": {
+      "id": "p-each-system-had-its",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Each system had its own contract, stakeholders, and operating assumptions. None had benefited from sustained design involvement, and over time each accumulated UI and workflow decisions that were locally rational responses to immediate needs."
+        }
+      ],
+      "parent": "group-project-context"
+    },
+    "p-the-result-was-not": {
+      "id": "p-the-result-was-not",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "The result was not just surface-level inconsistency for users, but a deeper fragmentation in how teams understood the scope and structure of their products. Decisions made sense within individual contexts, yet there was no shared framework for reasoning across them."
+        }
+      ],
+      "parent": "group-project-context"
+    },
+    "p-this-context-mattered-because": {
+      "id": "p-this-context-mattered-because",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "This context mattered because consolidation could not be approached as a single unifying act. Progress depended on methods that allowed alignment to emerge incrementally, respected existing responsibilities, and created neutral ground for shared understanding. The solution space was therefore as much organizational as it was visual."
+        }
+      ],
+      "parent": "group-project-context"
+    },
+    "group-impact-panel": {
+      "id": "group-impact-panel",
+      "type": "group",
+      "style": {
+        "align": "wide",
+        "className": "is-style-impact-panel"
+      },
+      "children": [
+        "columns-columns"
+      ]
+    },
+    "columns-columns": {
+      "id": "columns-columns",
+      "type": "columns",
+      "style": {
+        "className": "is-layout-flex"
+      },
+      "parent": "group-impact-panel",
+      "children": [
+        "column-col",
+        "column-col-2"
+      ]
+    },
+    "column-col": {
+      "id": "column-col",
+      "type": "column",
+      "style": {
+        "className": "impact-copy"
+      },
+      "parent": "columns-columns",
+      "children": [
+        "heading-impact",
+        "list-bullet"
+      ]
+    },
+    "heading-impact": {
+      "id": "heading-impact",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Impact"
+        }
+      ],
+      "parent": "column-col"
+    },
+    "list-bullet": {
+      "id": "list-bullet",
+      "type": "list",
+      "ordered": false,
+      "parent": "column-col",
+      "children": [
+        "listItem-increased-stakeholder-buy-in-and",
+        "listItem-reduced-page-number-by",
+        "listItem-reduced-average-user-task",
+        "listItem-established-first-ever",
+        "listItem-reduced-onboarding-complexity-for",
+        "listItem-achieved-79-adoption-of"
+      ]
+    },
+    "listItem-increased-stakeholder-buy-in-and": {
+      "id": "listItem-increased-stakeholder-buy-in-and",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Increased stakeholder buy-in and collaboration"
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "listItem-reduced-page-number-by": {
+      "id": "listItem-reduced-page-number-by",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Reduced page number by "
+        },
+        {
+          "text": "64%",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "listItem-reduced-average-user-task": {
+      "id": "listItem-reduced-average-user-task",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Reduced average user task completion time by "
+        },
+        {
+          "text": "~20%",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "listItem-established-first-ever": {
+      "id": "listItem-established-first-ever",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Established first-ever:\n\n"
+        }
+      ],
+      "parent": "list-bullet",
+      "children": [
+        "list-bullet-2"
+      ]
+    },
+    "list-bullet-2": {
+      "id": "list-bullet-2",
+      "type": "list",
+      "ordered": false,
+      "parent": "listItem-established-first-ever",
+      "children": [
+        "listItem-cross-product-design-system-governance",
+        "listItem-cross-contract-research-repo"
+      ]
+    },
+    "listItem-cross-product-design-system-governance": {
+      "id": "listItem-cross-product-design-system-governance",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "cross-product design system governance process"
+        }
+      ],
+      "parent": "list-bullet-2"
+    },
+    "listItem-cross-contract-research-repo": {
+      "id": "listItem-cross-contract-research-repo",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "cross-contract research repo"
+        }
+      ],
+      "parent": "list-bullet-2"
+    },
+    "listItem-reduced-onboarding-complexity-for": {
+      "id": "listItem-reduced-onboarding-complexity-for",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Reduced onboarding complexity for designers and developers."
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "listItem-achieved-79-adoption-of": {
+      "id": "listItem-achieved-79-adoption-of",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Achieved "
+        },
+        {
+          "text": "79% adoption ",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": "of design system components across 3 applications"
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "column-col-2": {
+      "id": "column-col-2",
+      "type": "column",
+      "style": {
+        "className": "impact-art"
+      },
+      "parent": "columns-columns",
+      "children": [
+        "image-abstract-blue-graphic-with"
+      ]
+    },
+    "image-abstract-blue-graphic-with": {
+      "id": "image-abstract-blue-graphic-with",
+      "type": "image",
+      "asset": "img-5-583cf039-c913-45f9-919e-6fcf",
+      "parent": "column-col-2"
+    },
+    "p-these-outcomes-reflected-the": {
+      "id": "p-these-outcomes-reflected-the",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "These outcomes reflected the cumulative effect of many small, deliberate decisions rather than a single moment of redesign. Reductions in page count, improvements in task completion time, and increased adoption emerged from sustained alignment across teams, particularly around shared abstractions, consistent patterns, and clearer decision-making processes. Equally important were qualitative shifts: faster onboarding, clearer communication, and a common framework for evaluating future change."
+        }
+      ]
+    },
+    "image-diagram-showing-infopass-adjudications": {
+      "id": "image-diagram-showing-infopass-adjudications",
+      "type": "image",
+      "asset": "img-6-image-6"
+    },
+    "p-the-issues-outlined-here": {
+      "id": "p-the-issues-outlined-here",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "The issues outlined here, inconsistent UI, ad-hoc hierarchy, and competing stakeholder priorities, were tightly coupled."
+        }
+      ]
+    },
+    "p-the-absence-of-a": {
+      "id": "p-the-absence-of-a",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "The absence of a design strategy didn’t just produce messy interfaces, it created an environment where new functionality could only be expressed by adding pages, duplicating views, or creating bespoke exceptions. Over time, this led to deep navigation trees and redundant surfaces that obscured how the system actually worked."
+        }
+      ]
+    },
+    "p-importantly-these-problems-were": {
+      "id": "p-importantly-these-problems-were",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Importantly, these problems were not caused by negligence or bad intent. They were an emergent result of product owners operating under pressure, without shared abstractions or a neutral framework for reasoning about change. Any durable solution had to address that root condition."
+        }
+      ]
+    },
+    "group-problem-solution": {
+      "id": "group-problem-solution",
+      "type": "group",
+      "style": {
+        "align": "wide",
+        "className": "is-style-problem-solution"
+      },
+      "children": [
+        "heading-problems-solved",
+        "columns-columns-2"
+      ]
+    },
+    "heading-problems-solved": {
+      "id": "heading-problems-solved",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Problems solved"
+        }
+      ],
+      "parent": "group-problem-solution"
+    },
+    "columns-columns-2": {
+      "id": "columns-columns-2",
+      "type": "columns",
+      "style": {
+        "className": "is-layout-flex"
+      },
+      "parent": "group-problem-solution",
+      "children": [
+        "column-col-3",
+        "column-col-4",
+        "column-col-5"
+      ]
+    },
+    "column-col-3": {
+      "id": "column-col-3",
+      "type": "column",
+      "parent": "columns-columns-2",
+      "children": [
+        "p-inconsistent-ui-design",
+        "p-fragmented-styling-and-interactions",
+        "group-solution"
+      ]
+    },
+    "p-inconsistent-ui-design": {
+      "id": "p-inconsistent-ui-design",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Inconsistent UI design",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "problem-label"
+      },
+      "parent": "column-col-3"
+    },
+    "p-fragmented-styling-and-interactions": {
+      "id": "p-fragmented-styling-and-interactions",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Fragmented styling and interactions confused users and slowed down development."
+        }
+      ],
+      "parent": "column-col-3"
+    },
+    "group-solution": {
+      "id": "group-solution",
+      "type": "group",
+      "style": {
+        "className": "solution"
+      },
+      "parent": "column-col-3",
+      "children": [
+        "p-shared-design-system",
+        "p-standardized-components-improved-consist"
+      ]
+    },
+    "p-shared-design-system": {
+      "id": "p-shared-design-system",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Shared design system",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "solution-label"
+      },
+      "parent": "group-solution"
+    },
+    "p-standardized-components-improved-consist": {
+      "id": "p-standardized-components-improved-consist",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Standardized components improved consistency, speed, and cross-team alignment."
+        }
+      ],
+      "parent": "group-solution"
+    },
+    "column-col-4": {
+      "id": "column-col-4",
+      "type": "column",
+      "parent": "columns-columns-2",
+      "children": [
+        "p-ad-hoc-design-sprawl",
+        "p-redundant-pages-emerged-from",
+        "group-solution-2"
+      ]
+    },
+    "p-ad-hoc-design-sprawl": {
+      "id": "p-ad-hoc-design-sprawl",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Ad-hoc design sprawl",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "problem-label"
+      },
+      "parent": "column-col-4"
+    },
+    "p-redundant-pages-emerged-from": {
+      "id": "p-redundant-pages-emerged-from",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Redundant pages emerged from reactive, non-strategic feature expansion."
+        }
+      ],
+      "parent": "column-col-4"
+    },
+    "group-solution-2": {
+      "id": "group-solution-2",
+      "type": "group",
+      "style": {
+        "className": "solution"
+      },
+      "parent": "column-col-4",
+      "children": [
+        "p-abstract-design-modeling",
+        "p-nounverb-mapping-clarified-features"
+      ]
+    },
+    "p-abstract-design-modeling": {
+      "id": "p-abstract-design-modeling",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Abstract design modeling",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "solution-label"
+      },
+      "parent": "group-solution-2"
+    },
+    "p-nounverb-mapping-clarified-features": {
+      "id": "p-nounverb-mapping-clarified-features",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Noun/verb mapping clarified features and enabled UI consolidation."
+        }
+      ],
+      "parent": "group-solution-2"
+    },
+    "column-col-5": {
+      "id": "column-col-5",
+      "type": "column",
+      "parent": "columns-columns-2",
+      "children": [
+        "p-disparate-priorities",
+        "p-competing-visions-made-convergence",
+        "group-solution-3"
+      ]
+    },
+    "p-disparate-priorities": {
+      "id": "p-disparate-priorities",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Disparate priorities",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "problem-label"
+      },
+      "parent": "column-col-5"
+    },
+    "p-competing-visions-made-convergence": {
+      "id": "p-competing-visions-made-convergence",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Competing visions made convergence difficult across teams and products."
+        }
+      ],
+      "parent": "column-col-5"
+    },
+    "group-solution-3": {
+      "id": "group-solution-3",
+      "type": "group",
+      "style": {
+        "className": "solution"
+      },
+      "parent": "column-col-5",
+      "children": [
+        "p-iterative-consensus-through-structure",
+        "p-design-governance-turned-subjective"
+      ]
+    },
+    "p-iterative-consensus-through-structure": {
+      "id": "p-iterative-consensus-through-structure",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Iterative consensus through structure",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "solution-label"
+      },
+      "parent": "group-solution-3"
+    },
+    "p-design-governance-turned-subjective": {
+      "id": "p-design-governance-turned-subjective",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Design governance turned subjective debates into structured collaboration."
+        }
+      ],
+      "parent": "group-solution-3"
+    },
+    "p-the-most-durable-outcome": {
+      "id": "p-the-most-durable-outcome",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "The most durable outcome of this work was not a cleaner interface, but a more resilient way of building software inside a complex institution."
+        }
+      ]
+    },
+    "p-by-treating-abstraction-iteration": {
+      "id": "p-by-treating-abstraction-iteration",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "By treating abstraction, iteration, and governance as design problems rather than administrative overhead, teams were able to coordinate without sacrificing autonomy. Alignment emerged gradually, disagreements became easier to resolve, and the system could evolve without repeatedly revisiting foundational decisions."
+        }
+      ]
+    },
+    "p-in-that-sense-the": {
+      "id": "p-in-that-sense-the",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "In that sense, the design system was not the product of the work, it was the condition that allowed the work to continue."
+        }
+      ]
+    },
+    "heading-starting-small": {
+      "id": "heading-starting-small",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Starting Small"
+        }
+      ]
+    },
+    "p-rather-than-attempting-a": {
+      "id": "p-rather-than-attempting-a",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Rather than attempting a sweeping redesign across all products, I deliberately started small."
+        }
+      ]
+    },
+    "p-infopass-was-the-least": {
+      "id": "p-infopass-was-the-least",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "InfoPass was the least complex of the three systems and had a product owner who was open to experimentation. This made it an ideal environment to test an approach that emphasized research, abstraction, and incremental convergence, without placing other teams at risk."
+        }
+      ]
+    },
+    "group-process-panel": {
+      "id": "group-process-panel",
+      "type": "group",
+      "style": {
+        "align": "wide",
+        "className": "is-style-process-panel"
+      },
+      "children": [
+        "p-infopass",
+        "p-the-simplest-application-with",
+        "columns-columns-3"
+      ]
+    },
+    "p-infopass": {
+      "id": "p-infopass",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "InfoPass",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "panel-title"
+      },
+      "parent": "group-process-panel"
+    },
+    "p-the-simplest-application-with": {
+      "id": "p-the-simplest-application-with",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "The simplest application with most open product owner"
+        }
+      ],
+      "parent": "group-process-panel"
+    },
+    "columns-columns-3": {
+      "id": "columns-columns-3",
+      "type": "columns",
+      "style": {
+        "className": "is-layout-flex"
+      },
+      "parent": "group-process-panel",
+      "children": [
+        "column-col-6",
+        "column-col-7",
+        "column-col-8"
+      ]
+    },
+    "column-col-6": {
+      "id": "column-col-6",
+      "type": "column",
+      "parent": "columns-columns-3",
+      "children": [
+        "p-01",
+        "p-gumshoe-research",
+        "p-conducted-25-user-interviews"
+      ]
+    },
+    "p-01": {
+      "id": "p-01",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "01"
+        }
+      ],
+      "style": {
+        "className": "step-number"
+      },
+      "parent": "column-col-6"
+    },
+    "p-gumshoe-research": {
+      "id": "p-gumshoe-research",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Gumshoe research",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "step-label"
+      },
+      "parent": "column-col-6"
+    },
+    "p-conducted-25-user-interviews": {
+      "id": "p-conducted-25-user-interviews",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Conducted 25 user interviews to gather feedback on the history of the products, workflows, and pain points."
+        }
+      ],
+      "parent": "column-col-6"
+    },
+    "column-col-7": {
+      "id": "column-col-7",
+      "type": "column",
+      "parent": "columns-columns-3",
+      "children": [
+        "p-02",
+        "p-nouns-and-verb-inventory",
+        "p-abstract-description-of-product"
+      ]
+    },
+    "p-02": {
+      "id": "p-02",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "02"
+        }
+      ],
+      "style": {
+        "className": "step-number"
+      },
+      "parent": "column-col-7"
+    },
+    "p-nouns-and-verb-inventory": {
+      "id": "p-nouns-and-verb-inventory",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Nouns and Verb Inventory",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "step-label"
+      },
+      "parent": "column-col-7"
+    },
+    "p-abstract-description-of-product": {
+      "id": "p-abstract-description-of-product",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Abstract description of product features and use cases"
+        }
+      ],
+      "parent": "column-col-7"
+    },
+    "column-col-8": {
+      "id": "column-col-8",
+      "type": "column",
+      "parent": "columns-columns-3",
+      "children": [
+        "p-03",
+        "p-converge-on-patterns",
+        "p-find-places-of-common"
+      ]
+    },
+    "p-03": {
+      "id": "p-03",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "03"
+        }
+      ],
+      "style": {
+        "className": "step-number"
+      },
+      "parent": "column-col-8"
+    },
+    "p-converge-on-patterns": {
+      "id": "p-converge-on-patterns",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Converge on patterns",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "step-label"
+      },
+      "parent": "column-col-8"
+    },
+    "p-find-places-of-common": {
+      "id": "p-find-places-of-common",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Find places of common functionality and define reusable standards"
+        }
+      ],
+      "parent": "column-col-8"
+    },
+    "p-this-was-a-recurring": {
+      "id": "p-this-was-a-recurring",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "This was a recurring pattern throughout the project: reduce stakes where possible, demonstrate value locally, and let adoption grow through credibility rather than mandate."
+        }
+      ]
+    },
+    "heading-step-1-gumshoe-research": {
+      "id": "heading-step-1-gumshoe-research",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Step 1: Gumshoe Research"
+        }
+      ]
+    },
+    "p-the-first-step-was": {
+      "id": "p-the-first-step-was",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "The first step was what I call “gumshoe research”, because the goal was not only to identify usability issues, but to understand how the system functioned as a whole."
+        }
+      ]
+    },
+    "group-research-panel": {
+      "id": "group-research-panel",
+      "type": "group",
+      "style": {
+        "align": "wide",
+        "className": "is-style-research-panel"
+      },
+      "children": [
+        "p-gumshoe-research-2",
+        "columns-columns-4"
+      ]
+    },
+    "p-gumshoe-research-2": {
+      "id": "p-gumshoe-research-2",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Gumshoe Research",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "panel-title"
+      },
+      "parent": "group-research-panel"
+    },
+    "columns-columns-4": {
+      "id": "columns-columns-4",
+      "type": "columns",
+      "style": {
+        "className": "is-layout-flex"
+      },
+      "parent": "group-research-panel",
+      "children": [
+        "column-col-9",
+        "column-col-10"
+      ]
+    },
+    "column-col-9": {
+      "id": "column-col-9",
+      "type": "column",
+      "parent": "columns-columns-4",
+      "children": [
+        "image-uscis-gumshoe-illustrationpng"
+      ]
+    },
+    "image-uscis-gumshoe-illustrationpng": {
+      "id": "image-uscis-gumshoe-illustrationpng",
+      "type": "image",
+      "asset": "img-7-uscis-gumshoe-illustration",
+      "parent": "column-col-9"
+    },
+    "column-col-10": {
+      "id": "column-col-10",
+      "type": "column",
+      "parent": "columns-columns-4",
+      "children": [
+        "list-bullet-3",
+        "list-bullet-4",
+        "p-pay-attention-to-what"
+      ]
+    },
+    "list-bullet-3": {
+      "id": "list-bullet-3",
+      "type": "list",
+      "ordered": false,
+      "style": {
+        "className": "research-metrics"
+      },
+      "parent": "column-col-10",
+      "children": [
+        "listItem-25-interviews",
+        "listItem-4-different-departments",
+        "listItem-6-different-user-role",
+        "listItem-12-critical-usability-issues"
+      ]
+    },
+    "listItem-25-interviews": {
+      "id": "listItem-25-interviews",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "25",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " interviews"
+        }
+      ],
+      "parent": "list-bullet-3"
+    },
+    "listItem-4-different-departments": {
+      "id": "listItem-4-different-departments",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "4",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " different departments"
+        }
+      ],
+      "parent": "list-bullet-3"
+    },
+    "listItem-6-different-user-role": {
+      "id": "listItem-6-different-user-role",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "6",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " different user role types"
+        }
+      ],
+      "parent": "list-bullet-3"
+    },
+    "listItem-12-critical-usability-issues": {
+      "id": "listItem-12-critical-usability-issues",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "12",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " critical usability issues"
+        }
+      ],
+      "parent": "list-bullet-3"
+    },
+    "list-bullet-4": {
+      "id": "list-bullet-4",
+      "type": "list",
+      "ordered": false,
+      "parent": "column-col-10",
+      "children": [
+        "listItem-established-first-ever-cross-contract-ux",
+        "listItem-established-first-ever-ux-research",
+        "listItem-built-domain-knowledge-and"
+      ]
+    },
+    "listItem-established-first-ever-cross-contract-ux": {
+      "id": "listItem-established-first-ever-cross-contract-ux",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Established first-ever cross-contract UX research repo"
+        }
+      ],
+      "parent": "list-bullet-4"
+    },
+    "listItem-established-first-ever-ux-research": {
+      "id": "listItem-established-first-ever-ux-research",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Established first-ever UX research operations practice"
+        }
+      ],
+      "parent": "list-bullet-4"
+    },
+    "listItem-built-domain-knowledge-and": {
+      "id": "listItem-built-domain-knowledge-and",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Built domain knowledge and user empathy"
+        }
+      ],
+      "parent": "list-bullet-4"
+    },
+    "p-pay-attention-to-what": {
+      "id": "p-pay-attention-to-what",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "“Pay attention to what users do, not what they say.” – Jakob Nielsen"
+        }
+      ],
+      "style": {
+        "className": "research-quote"
+      },
+      "parent": "column-col-10"
+    },
+    "p-this-meant-learning": {
+      "id": "p-this-meant-learning",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "This meant learning:"
+        }
+      ]
+    },
+    "list-bullet-5": {
+      "id": "list-bullet-5",
+      "type": "list",
+      "ordered": false,
+      "children": [
+        "listItem-how-work-moved-between",
+        "listItem-why-certain-forms-or",
+        "listItem-where-handoffs-broke-down",
+        "listItem-which-constraints-were-technical"
+      ]
+    },
+    "listItem-how-work-moved-between": {
+      "id": "listItem-how-work-moved-between",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "How work moved between departments"
+        }
+      ],
+      "parent": "list-bullet-5"
+    },
+    "listItem-why-certain-forms-or": {
+      "id": "listItem-why-certain-forms-or",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Why certain forms or fields existed"
+        }
+      ],
+      "parent": "list-bullet-5"
+    },
+    "listItem-where-handoffs-broke-down": {
+      "id": "listItem-where-handoffs-broke-down",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Where handoffs broke down"
+        }
+      ],
+      "parent": "list-bullet-5"
+    },
+    "listItem-which-constraints-were-technical": {
+      "id": "listItem-which-constraints-were-technical",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Which constraints were technical versus institutional"
+        }
+      ],
+      "parent": "list-bullet-5"
+    },
+    "p-because-ux-research-was": {
+      "id": "p-because-ux-research-was",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Because UX research was still relatively new in this context, much of the value came simply from making the system legible, to myself, to stakeholders, and eventually to other teams. Making this research visible and reusable across contracts helped establish trust and reduced duplication of effort."
+        }
+      ]
+    },
+    "heading-step-2-nouns-and": {
+      "id": "heading-step-2-nouns-and",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Step 2: Nouns and Verbs Inventory"
+        }
+      ]
+    },
+    "p-the-second-phase-was": {
+      "id": "p-the-second-phase-was",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "The second phase was what I call the Nouns and Verbs inventory exercise. "
+        }
+      ]
+    },
+    "p-by-describing-the-product": {
+      "id": "p-by-describing-the-product",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "By describing the product in terms of entities (nouns) and operations (verbs), we were able to reason about functionality without prematurely arguing about screens or layouts. This abstraction made overlaps obvious and disagreements less personal, because conversations shifted from “my page” to “this operation on this kind of object.”"
+        }
+      ]
+    },
+    "group-entity-map": {
+      "id": "group-entity-map",
+      "type": "group",
+      "style": {
+        "align": "wide",
+        "className": "is-style-entity-map"
+      },
+      "children": [
+        "p-nouns-and-verbs-inventory",
+        "columns-columns-5"
+      ]
+    },
+    "p-nouns-and-verbs-inventory": {
+      "id": "p-nouns-and-verbs-inventory",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Nouns and Verbs Inventory",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "panel-title"
+      },
+      "parent": "group-entity-map"
+    },
+    "columns-columns-5": {
+      "id": "columns-columns-5",
+      "type": "columns",
+      "style": {
+        "className": "is-layout-flex"
+      },
+      "parent": "group-entity-map",
+      "children": [
+        "column-col-11",
+        "column-col-14"
+      ]
+    },
+    "column-col-11": {
+      "id": "column-col-11",
+      "type": "column",
+      "parent": "columns-columns-5",
+      "children": [
+        "p-nouns",
+        "columns-columns-6"
+      ]
+    },
+    "p-nouns": {
+      "id": "p-nouns",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Nouns",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "panel-label"
+      },
+      "parent": "column-col-11"
+    },
+    "columns-columns-6": {
+      "id": "columns-columns-6",
+      "type": "columns",
+      "style": {
+        "className": "is-layout-flex"
+      },
+      "parent": "column-col-11",
+      "children": [
+        "column-col-12",
+        "column-col-13"
+      ]
+    },
+    "column-col-12": {
+      "id": "column-col-12",
+      "type": "column",
+      "parent": "columns-columns-6",
+      "children": [
+        "group-entity-card"
+      ]
+    },
+    "group-entity-card": {
+      "id": "group-entity-card",
+      "type": "group",
+      "style": {
+        "className": "entity-card entity-primary"
+      },
+      "parent": "column-col-12",
+      "children": [
+        "p-investigator",
+        "list-bullet-6"
+      ]
+    },
+    "p-investigator": {
+      "id": "p-investigator",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Investigator:",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "panel-label"
+      },
+      "parent": "group-entity-card"
+    },
+    "list-bullet-6": {
+      "id": "list-bullet-6",
+      "type": "list",
+      "ordered": false,
+      "parent": "group-entity-card",
+      "children": [
+        "listItem-name",
+        "listItem-email-address",
+        "listItem-phone-number",
+        "listItem-role-eg-admin-case",
+        "listItem-office-location"
+      ]
+    },
+    "listItem-name": {
+      "id": "listItem-name",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Name"
+        }
+      ],
+      "parent": "list-bullet-6"
+    },
+    "listItem-email-address": {
+      "id": "listItem-email-address",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Email address"
+        }
+      ],
+      "parent": "list-bullet-6"
+    },
+    "listItem-phone-number": {
+      "id": "listItem-phone-number",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Phone number"
+        }
+      ],
+      "parent": "list-bullet-6"
+    },
+    "listItem-role-eg-admin-case": {
+      "id": "listItem-role-eg-admin-case",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Role (e.g. Admin, Case Worker)"
+        }
+      ],
+      "parent": "list-bullet-6"
+    },
+    "listItem-office-location": {
+      "id": "listItem-office-location",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Office location"
+        }
+      ],
+      "parent": "list-bullet-6"
+    },
+    "column-col-13": {
+      "id": "column-col-13",
+      "type": "column",
+      "parent": "columns-columns-6",
+      "children": [
+        "group-entity-card-2"
+      ]
+    },
+    "group-entity-card-2": {
+      "id": "group-entity-card-2",
+      "type": "group",
+      "style": {
+        "className": "entity-card"
+      },
+      "parent": "column-col-13",
+      "children": [
+        "p-case",
+        "list-bullet-7"
+      ]
+    },
+    "p-case": {
+      "id": "p-case",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Case:",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "panel-label"
+      },
+      "parent": "group-entity-card-2"
+    },
+    "list-bullet-7": {
+      "id": "list-bullet-7",
+      "type": "list",
+      "ordered": false,
+      "parent": "group-entity-card-2",
+      "children": [
+        "listItem-case-number",
+        "listItem-date-opened",
+        "listItem-status-open-assigned-resolved",
+        "listItem-assigned-investigator",
+        "listItem-subject-of-investigation-linked",
+        "listItem-description"
+      ]
+    },
+    "listItem-case-number": {
+      "id": "listItem-case-number",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Case number"
+        }
+      ],
+      "parent": "list-bullet-7"
+    },
+    "listItem-date-opened": {
+      "id": "listItem-date-opened",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Date opened"
+        }
+      ],
+      "parent": "list-bullet-7"
+    },
+    "listItem-status-open-assigned-resolved": {
+      "id": "listItem-status-open-assigned-resolved",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Status (open, assigned, resolved, closed)"
+        }
+      ],
+      "parent": "list-bullet-7"
+    },
+    "listItem-assigned-investigator": {
+      "id": "listItem-assigned-investigator",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Assigned investigator"
+        }
+      ],
+      "parent": "list-bullet-7"
+    },
+    "listItem-subject-of-investigation-linked": {
+      "id": "listItem-subject-of-investigation-linked",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Subject of investigation (linked User)"
+        }
+      ],
+      "parent": "list-bullet-7"
+    },
+    "listItem-description": {
+      "id": "listItem-description",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Description"
+        }
+      ],
+      "parent": "list-bullet-7"
+    },
+    "column-col-14": {
+      "id": "column-col-14",
+      "type": "column",
+      "style": {
+        "className": "entity-actions"
+      },
+      "parent": "columns-columns-5",
+      "children": [
+        "p-verbs",
+        "list-bullet-8"
+      ]
+    },
+    "p-verbs": {
+      "id": "p-verbs",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Verbs",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "style": {
+        "className": "panel-label"
+      },
+      "parent": "column-col-14"
+    },
+    "list-bullet-8": {
+      "id": "list-bullet-8",
+      "type": "list",
+      "ordered": false,
+      "parent": "column-col-14",
+      "children": [
+        "listItem-view-case-details",
+        "listItem-view-investigator-details",
+        "listItem-create-new-case",
+        "listItem-create-new-investigator",
+        "listItem-edit-investigator",
+        "listItem-edit-case",
+        "listItem-assign-case-to-investigator",
+        "listItem-update-case-status",
+        "listItem-change-investigator-role"
+      ]
+    },
+    "listItem-view-case-details": {
+      "id": "listItem-view-case-details",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "View "
+        },
+        {
+          "text": "case",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " details"
+        }
+      ],
+      "parent": "list-bullet-8"
+    },
+    "listItem-view-investigator-details": {
+      "id": "listItem-view-investigator-details",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "View "
+        },
+        {
+          "text": "investigator",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " details"
+        }
+      ],
+      "parent": "list-bullet-8"
+    },
+    "listItem-create-new-case": {
+      "id": "listItem-create-new-case",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Create new "
+        },
+        {
+          "text": "case",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "parent": "list-bullet-8"
+    },
+    "listItem-create-new-investigator": {
+      "id": "listItem-create-new-investigator",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Create new "
+        },
+        {
+          "text": "investigator",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "parent": "list-bullet-8"
+    },
+    "listItem-edit-investigator": {
+      "id": "listItem-edit-investigator",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Edit "
+        },
+        {
+          "text": "investigator",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "parent": "list-bullet-8"
+    },
+    "listItem-edit-case": {
+      "id": "listItem-edit-case",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Edit "
+        },
+        {
+          "text": "case",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "parent": "list-bullet-8"
+    },
+    "listItem-assign-case-to-investigator": {
+      "id": "listItem-assign-case-to-investigator",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Assign "
+        },
+        {
+          "text": "case",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " to "
+        },
+        {
+          "text": "investigator",
+          "marks": [
+            "strong"
+          ]
+        }
+      ],
+      "parent": "list-bullet-8"
+    },
+    "listItem-update-case-status": {
+      "id": "listItem-update-case-status",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Update "
+        },
+        {
+          "text": "case",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " status"
+        }
+      ],
+      "parent": "list-bullet-8"
+    },
+    "listItem-change-investigator-role": {
+      "id": "listItem-change-investigator-role",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Change "
+        },
+        {
+          "text": "investigator",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " role"
+        }
+      ],
+      "parent": "list-bullet-8"
+    },
+    "p-in-practice-this-documentation": {
+      "id": "p-in-practice-this-documentation",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "In practice, this documentation acted as a shared reference point across design, development, and product. It also created a bridge between research findings and UI decisions, ensuring that consolidation was grounded in real workflows rather than aesthetic preference."
+        }
+      ]
+    },
+    "heading-the-solution-converging-on": {
+      "id": "heading-the-solution-converging-on",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "The Solution: Converging on Patterns"
+        }
+      ]
+    },
+    "image-diagram-with-blue-arrows": {
+      "id": "image-diagram-with-blue-arrows",
+      "type": "image",
+      "asset": "img-8-image13-1",
+      "style": {
+        "align": "full"
+      }
+    },
+    "p-convergence-here-was-not": {
+      "id": "p-convergence-here-was-not",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Convergence here was not about enforcing consistency for its own sake. It was a way of making shared intent visible across teams that had been solving similar problems in isolation. By identifying where products already overlapped, in data structures, operations, and workflows, it became possible to align incrementally, without requiring full agreement up front. Over time, this approach created enough shared structure for coordination to emerge alongside ongoing product work."
+        }
+      ]
+    },
+    "heading-level-1-convergence-elemental": {
+      "id": "heading-level-1-convergence-elemental",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Level 1 Convergence: Elemental "
+        }
+      ]
+    },
+    "p-there-are-many-levels": {
+      "id": "p-there-are-many-levels",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "There are many levels of convergence. At the lowest level we have things like these two tables here. One filters by last name and first name, the other by “full name”. this is small and could be justified but it also increases cognitive load if there isn’t a good reason for the divergence. "
+        }
+      ]
+    },
+    "image-comparison-of-two-table": {
+      "id": "image-comparison-of-two-table",
+      "type": "image",
+      "asset": "img-9-image17-1"
+    },
+    "p-simplifying-by-standardizing-display": {
+      "id": "p-simplifying-by-standardizing-display",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Simplifying by standardizing display patterns reduces confusion, and reduces dev effort and streamlines maintenance."
+        }
+      ]
+    },
+    "heading-level-2-convergence-page": {
+      "id": "heading-level-2-convergence-page",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Level 2 Convergence: Page"
+        }
+      ]
+    },
+    "p-a-level-up-we": {
+      "id": "p-a-level-up-we",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "A level up we can see another form of convergence at the page level. "
+        }
+      ]
+    },
+    "gallery-gallery": {
+      "id": "gallery-gallery",
+      "type": "gallery",
+      "style": {
+        "align": "wide",
+        "columns": 2
+      },
+      "children": [
+        "image-uscis-manage-users-page",
+        "image-uscis-interface-showing-form"
+      ]
+    },
+    "image-uscis-manage-users-page": {
+      "id": "image-uscis-manage-users-page",
+      "type": "image",
+      "asset": "img-10-image19-1",
+      "parent": "gallery-gallery"
+    },
+    "image-uscis-interface-showing-form": {
+      "id": "image-uscis-interface-showing-form",
+      "type": "image",
+      "asset": "img-11-image21-1",
+      "parent": "gallery-gallery"
+    },
+    "p-we-have-a-manage": {
+      "id": "p-we-have-a-manage",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "We have a “Manage Users” page and “List of Employees” page. Both pages list all Users of the app, so why two pages?"
+        }
+      ]
+    },
+    "p-in-several-cases-separate": {
+      "id": "p-in-several-cases-separate",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": " In several cases, separate pages existed primarily because different stakeholders had requested slightly different views of the same underlying data. Without a design framework to unify these requests, the only available solution had been duplication."
+        }
+      ]
+    },
+    "p-by-reframing-these-views": {
+      "id": "p-by-reframing-these-views",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "By reframing these views as role-based variations on a single pattern, we were able to consolidate functionality without removing capability, preserving flexibility while dramatically simplifying the information architecture."
+        }
+      ]
+    },
+    "heading-level-3-convergence-structural": {
+      "id": "heading-level-3-convergence-structural",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Level 3 Convergence: Structural"
+        }
+      ]
+    },
+    "p-at-the-highest-level": {
+      "id": "p-at-the-highest-level",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "At the highest level of abstraction, most of these interfaces were doing the same thing: querying records, displaying results, and enabling operations on those records. Here we can see two pages, “Manage Appointments” and “Manage Sites” with very different internal page hierarchies, and filtering and record operation patterns. "
+        }
+      ]
+    },
+    "gallery-gallery-2": {
+      "id": "gallery-gallery-2",
+      "type": "gallery",
+      "style": {
+        "align": "wide",
+        "columns": 2
+      },
+      "children": [
+        "image-uscis-manage-appointments-page",
+        "image-uscis-manage-sites-page"
+      ]
+    },
+    "image-uscis-manage-appointments-page": {
+      "id": "image-uscis-manage-appointments-page",
+      "type": "image",
+      "asset": "img-12-image22-1",
+      "parent": "gallery-gallery-2"
+    },
+    "image-uscis-manage-sites-page": {
+      "id": "image-uscis-manage-sites-page",
+      "type": "image",
+      "asset": "img-13-image20-1",
+      "parent": "gallery-gallery-2"
+    },
+    "p-once-this-was-acknowledged": {
+      "id": "p-once-this-was-acknowledged",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Once this was acknowledged explicitly, it became possible to design a consistent grammar for how records are browsed, filtered, and acted upon, regardless of domain. This insight laid the groundwork for scalable patterns that could extend beyond the initial products."
+        }
+      ]
+    },
+    "image-uscis-records-management-page-showing": {
+      "id": "image-uscis-records-management-page-showing",
+      "type": "image",
+      "asset": "img-14-image14-1"
+    },
+    "p-the-resulting-solution-replaced": {
+      "id": "p-the-resulting-solution-replaced",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "The resulting solution replaced deep, nested navigation with a single, flexible record-management pattern."
+        }
+      ]
+    },
+    "p-by-separating-concerns-page-level": {
+      "id": "p-by-separating-concerns-page-level",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "By separating concerns, page-level actions, bulk actions, and record-level actions, and giving users control over filters and visible columns, the interface became both simpler and more powerful. Importantly, this approach reduced the need for future bespoke pages, allowing new use cases to be expressed through configuration rather than new development."
+        }
+      ]
+    },
+    "p-applying-these-patterns-to": {
+      "id": "p-applying-these-patterns-to",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Applying these patterns to Adjudications highlights just how much complexity had accumulated over time. Examine this old Adjudications page which has 5 layers of page hierarchy. "
+        }
+      ]
+    },
+    "image-uscis-appointment-management-page-showin": {
+      "id": "image-uscis-appointment-management-page-showin",
+      "type": "image",
+      "asset": "img-15-image16-1"
+    },
+    "p-similar-to-infopass-a": {
+      "id": "p-similar-to-infopass-a",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Similar to InfoPass a lot of this page hierarchy was because of unstrategic page expansions to suit use cases as they cropped up. One page would have specific fields or filters, and other pages would have different fields or filters. Getting rid of these would be bad! Users depended on these specific workflows. So how could we accommodate existing User behavior while also making the workflows still workable?"
+        }
+      ]
+    },
+    "p-in-this-context-the": {
+      "id": "p-in-this-context-the",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "In this context, the challenge was not eliminating functionality, but making it transparent. The introduction of quick filter presets allowed existing workflows to remain intact while clearly communicating how different views related to one another. Users could now see, and control, the differences between pages that had previously felt opaque."
+        }
+      ]
+    },
+    "p-we-see-here-a": {
+      "id": "p-we-see-here-a",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "We see here a neutral view."
+        }
+      ]
+    },
+    "image-uscis-records-table-in": {
+      "id": "image-uscis-records-table-in",
+      "type": "image",
+      "asset": "img-16-image11-1"
+    },
+    "p-and-here-with-the": {
+      "id": "p-and-here-with-the",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "And here with the quick filter selected, we get the same functionality as the old pages but transparently see its relationship to the filter controls on the side:"
+        }
+      ]
+    },
+    "image-uscis-records-table-with": {
+      "id": "image-uscis-records-table-with",
+      "type": "image",
+      "asset": "img-17-image12-1"
+    },
+    "p-this-change-had-three": {
+      "id": "p-this-change-had-three",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "This change had three important effects."
+        }
+      ]
+    },
+    "list-bullet-9": {
+      "id": "list-bullet-9",
+      "type": "list",
+      "ordered": false,
+      "children": [
+        "listItem-first-it-made-the",
+        "listItem-second-it-established-an",
+        "listItem-third-it-shifted-control"
+      ]
+    },
+    "listItem-first-it-made-the": {
+      "id": "listItem-first-it-made-the",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "First, it made the system’s behavior visible, reducing confusion about why different views existed."
+        }
+      ],
+      "parent": "list-bullet-9"
+    },
+    "listItem-second-it-established-an": {
+      "id": "listItem-second-it-established-an",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Second, it established an extensible pattern for future needs, lowering the cost of change."
+        }
+      ],
+      "parent": "list-bullet-9"
+    },
+    "listItem-third-it-shifted-control": {
+      "id": "listItem-third-it-shifted-control",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Third, it shifted control toward users, allowing them to adapt the interface to temporary or evolving workflows without requiring new development."
+        }
+      ],
+      "parent": "list-bullet-9"
+    },
+    "p-taken-together-this-reduced": {
+      "id": "p-taken-together-this-reduced",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Taken together, this reduced both user frustration and long-term maintenance burden."
+        }
+      ]
+    },
+    "heading-the-big-idea-why": {
+      "id": "heading-the-big-idea-why",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "The Big Idea (why all this works)"
+        }
+      ]
+    },
+    "p-design-systems-are-often": {
+      "id": "p-design-systems-are-often",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Design systems are often thought of as UI kits or component libraries, but more fundamentally they function as social contracts between and within product teams about how work gets done. The goal here wasn’t to deliver a set of assets, but to facilitate decision-making in a way that was agile, flexible, strategic, and resilient over time."
+        }
+      ]
+    },
+    "p-what-this-work-ultimately": {
+      "id": "p-what-this-work-ultimately",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "What this work ultimately enabled was a shared language for "
+        },
+        {
+          "text": "people",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " to interface. Once interactions were described in terms of records, actions, states, and roles, design discussions shifted away from preference and toward intent. That shared language made coordination possible, and it required a governance model that could support incremental alignment rather than enforce uniformity."
+        }
+      ]
+    },
+    "columns-columns-7": {
+      "id": "columns-columns-7",
+      "type": "columns",
+      "style": {
+        "className": "is-layout-flex"
+      },
+      "children": [
+        "column-col-15",
+        "column-col-16"
+      ]
+    },
+    "column-col-15": {
+      "id": "column-col-15",
+      "type": "column",
+      "parent": "columns-columns-7",
+      "children": [
+        "p-rather-than-enforcing-standards"
+      ]
+    },
+    "p-rather-than-enforcing-standards": {
+      "id": "p-rather-than-enforcing-standards",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Rather than enforcing standards top-down, the system was designed to be opt-in and incremental. Products didn’t need to align all at once. The goal was not uniformity, but coordination: creating enough shared structure that teams could act independently without pulling the system apart over time."
+        }
+      ],
+      "parent": "column-col-15"
+    },
+    "column-col-16": {
+      "id": "column-col-16",
+      "type": "column",
+      "parent": "columns-columns-7",
+      "children": [
+        "image-diagram-of-a-federated"
+      ]
+    },
+    "image-diagram-of-a-federated": {
+      "id": "image-diagram-of-a-federated",
+      "type": "image",
+      "asset": "img-18-image-2-2",
+      "caption": [
+        {
+          "text": "Image credit: zeroheight",
+          "href": "https://help.zeroheight.com/hc/en-us/articles/36474270188699-Design-system-governance-models-and-which-is-right-for-your-organization"
+        }
+      ],
+      "parent": "column-col-16"
+    },
+    "image-diagram-showing-a-design-system": {
+      "id": "image-diagram-showing-a-design-system",
+      "type": "image",
+      "asset": "img-19-image23-1",
+      "caption": [
+        {
+          "text": "My open source template for design system governance can be found here. ",
+          "href": "https://github.com/jcklpe/design-ops-hackpack"
+        }
+      ]
+    },
+    "p-crucially-standards-emerged-from": {
+      "id": "p-crucially-standards-emerged-from",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Crucially, standards emerged from product work and were then socialized outward, not imposed top-down."
+        }
+      ]
+    },
+    "p-convergence-was-not-treated": {
+      "id": "p-convergence-was-not-treated",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Convergence was not treated as a single moment of standardization, but as an ongoing process of identifying common ground across products and expressing it at increasing levels of abstraction."
+        }
+      ]
+    },
+    "p-with-this-structure-in": {
+      "id": "p-with-this-structure-in",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "With this structure in place, the question shifted from "
+        },
+        {
+          "text": "whether",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " alignment was possible to "
+        },
+        {
+          "text": "how",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " it would emerge in practice."
+        }
+      ]
+    }
+  },
+  "assets": {
+    "featured-1-aslan-french-wpa-poster-stat": {
+      "id": "featured-1-aslan-french-wpa-poster-stat",
+      "src": "media/2026/05/Aslan_French_wpa_poster_statue_of_libertys_torch_I_lift_my_li_4761521a-fac4-4c02-960c-b08be591baf6_0.png",
+      "alt": "Stylized halftone image of the Statue of Liberty torch.",
+      "mimeType": "image/png",
+      "width": 1536,
+      "height": 768,
+      "sizes": [
+        {
+          "name": "medium",
+          "src": "media/2026/05/Aslan_French_wpa_poster_statue_of_libertys_torch_I_lift_my_li_4761521a-fac4-4c02-960c-b08be591baf6_0-300x150.png",
+          "width": 300,
+          "height": 150,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "large",
+          "src": "media/2026/05/Aslan_French_wpa_poster_statue_of_libertys_torch_I_lift_my_li_4761521a-fac4-4c02-960c-b08be591baf6_0-1024x512.png",
+          "width": 1024,
+          "height": 512,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "thumbnail",
+          "src": "media/2026/05/Aslan_French_wpa_poster_statue_of_libertys_torch_I_lift_my_li_4761521a-fac4-4c02-960c-b08be591baf6_0-150x150.png",
+          "width": 150,
+          "height": 150,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "medium_large",
+          "src": "media/2026/05/Aslan_French_wpa_poster_statue_of_libertys_torch_I_lift_my_li_4761521a-fac4-4c02-960c-b08be591baf6_0-768x384.png",
+          "width": 768,
+          "height": 384,
+          "mimeType": "image/png"
+        }
+      ]
+    },
+    "img-2-uscis-backstory-dhs": {
+      "id": "img-2-uscis-backstory-dhs",
+      "src": "media/2026/10/uscis-backstory-dhs.png",
+      "alt": "U.S. Department of Homeland Security",
+      "wpAttachmentId": 1040
+    },
+    "img-3-uscis-backstory-uscis": {
+      "id": "img-3-uscis-backstory-uscis",
+      "src": "media/2026/10/uscis-backstory-uscis.png",
+      "alt": "U.S. Citizenship and Immigration Services",
+      "wpAttachmentId": 1041
+    },
+    "img-4-uscis-backstory-bdso": {
+      "id": "img-4-uscis-backstory-bdso",
+      "src": "media/2026/10/uscis-backstory-bdso.png",
+      "alt": "BDSO — Biometrics DevSecOps",
+      "wpAttachmentId": 1042
+    },
+    "img-5-583cf039-c913-45f9-919e-6fcf": {
+      "id": "img-5-583cf039-c913-45f9-919e-6fcf",
+      "src": "media/2026/05/583cf039-c913-45f9-919e-6fcfd5750119-1.png",
+      "alt": "Abstract blue graphic with flowing wave shapes.",
+      "wpAttachmentId": 404
+    },
+    "img-6-image-6": {
+      "id": "img-6-image-6",
+      "src": "media/2026/05/image-6.png",
+      "alt": "Diagram showing InfoPass, Adjudications, and Biometrics appointment systems converging.",
+      "wpAttachmentId": 405
+    },
+    "img-7-uscis-gumshoe-illustration": {
+      "id": "img-7-uscis-gumshoe-illustration",
+      "src": "media/2026/10/uscis-gumshoe-illustration.png",
+      "alt": "",
+      "wpAttachmentId": 1043
+    },
+    "img-8-image13-1": {
+      "id": "img-8-image13-1",
+      "src": "media/2026/05/image13-1.jpg",
+      "alt": "Diagram with blue arrows illustrating convergence between interface patterns.",
+      "wpAttachmentId": 409
+    },
+    "img-9-image17-1": {
+      "id": "img-9-image17-1",
+      "src": "media/2026/05/image17-1.png",
+      "alt": "Comparison of two table interfaces with different name filters.",
+      "wpAttachmentId": 410
+    },
+    "img-10-image19-1": {
+      "id": "img-10-image19-1",
+      "src": "media/2026/05/image19-1.png",
+      "alt": "USCIS Manage Users page showing a user table and filters.",
+      "wpAttachmentId": 411
+    },
+    "img-11-image21-1": {
+      "id": "img-11-image21-1",
+      "src": "media/2026/05/image21-1.png",
+      "alt": "USCIS interface showing form fields and controls for managing records.",
+      "wpAttachmentId": 412
+    },
+    "img-12-image22-1": {
+      "id": "img-12-image22-1",
+      "src": "media/2026/05/image22-1.png",
+      "alt": "USCIS Manage Appointments page with filters and an appointment table.",
+      "wpAttachmentId": 413
+    },
+    "img-13-image20-1": {
+      "id": "img-13-image20-1",
+      "src": "media/2026/05/image20-1.png",
+      "alt": "USCIS Manage Sites page with site information fields and controls.",
+      "wpAttachmentId": 414
+    },
+    "img-14-image14-1": {
+      "id": "img-14-image14-1",
+      "src": "media/2026/05/image14-1.png",
+      "alt": "USCIS records-management page showing records and filter controls.",
+      "wpAttachmentId": 415
+    },
+    "img-15-image16-1": {
+      "id": "img-15-image16-1",
+      "src": "media/2026/05/image16-1.jpg",
+      "alt": "USCIS appointment-management page showing a multi-level navigation hierarchy.",
+      "wpAttachmentId": 416
+    },
+    "img-16-image11-1": {
+      "id": "img-16-image11-1",
+      "src": "media/2026/05/image11-1.png",
+      "alt": "USCIS records table in a neutral filter view.",
+      "wpAttachmentId": 417
+    },
+    "img-17-image12-1": {
+      "id": "img-17-image12-1",
+      "src": "media/2026/05/image12-1.png",
+      "alt": "USCIS records table with a quick filter selected.",
+      "wpAttachmentId": 418
+    },
+    "img-18-image-2-2": {
+      "id": "img-18-image-2-2",
+      "src": "media/2026/05/image-2-2.png",
+      "alt": "Diagram of a federated model with a central system connected to multiple users.",
+      "wpAttachmentId": 419
+    },
+    "img-19-image23-1": {
+      "id": "img-19-image23-1",
+      "src": "media/2026/05/image23-1.png",
+      "alt": "Diagram showing a design-system governance structure and workflow.",
+      "wpAttachmentId": 420
+    }
+  }
+}

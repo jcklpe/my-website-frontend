@@ -1,0 +1,747 @@
+{
+  "doc": {
+    "schema": "content-graph/0.1",
+    "id": "page-side-projects",
+    "kind": "page",
+    "slug": "side-projects",
+    "title": "Side Projects",
+    "uri": "/side-projects/",
+    "date": "2026-05-15T16:18:00",
+    "children": [
+      "heading-neural-network-stuff",
+      "image-digital-portrait-of-a",
+      "p-ive-been-using-neural",
+      "list-bullet",
+      "p-check-out-my-instagram",
+      "image-digital-artwork-of-pale",
+      "p-art-exhibits-ive-been",
+      "heading-art-exhibits",
+      "list-bullet-2",
+      "p-messing-with-neural-networks",
+      "heading-enzo-lang-a-designer",
+      "image-colorful-enzo-wordmark-on",
+      "p-code-is-the-ultimate",
+      "p-httpsgithubcomjcklpeenzo-lang",
+      "list-bullet-3",
+      "heading-community-organizing",
+      "columns-columns",
+      "heading-3d-art-sculpting-photogrammetry",
+      "p-back-when-i-was",
+      "p-httpssketchfabcomjcklpe",
+      "heading-endless-portfolio-websites",
+      "list-bullet-4",
+      "heading-running-the-cloud-out",
+      "columns-columns-2"
+    ]
+  },
+  "nodes": {
+    "heading-neural-network-stuff": {
+      "id": "heading-neural-network-stuff",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Neural Network Stuff"
+        }
+      ]
+    },
+    "image-digital-portrait-of-a": {
+      "id": "image-digital-portrait-of-a",
+      "type": "image",
+      "asset": "img-1-image-7",
+      "style": {
+        "align": "right"
+      }
+    },
+    "p-ive-been-using-neural": {
+      "id": "p-ive-been-using-neural",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "I’ve been using neural networks (also known as “AI” these days) to make art since 2015. Some links of note:"
+        }
+      ]
+    },
+    "list-bullet": {
+      "id": "list-bullet",
+      "type": "list",
+      "ordered": false,
+      "children": [
+        "listItem-how-artists-can-use",
+        "listItem-how-artists-can-set",
+        "listItem-neural-network-art-resource",
+        "listItem-an-ai-art-ethos",
+        "listItem-what-is-latent-space",
+        "listItem-maps-of-the-world",
+        "listItem-talk-for-eff-austin-meetup"
+      ]
+    },
+    "listItem-how-artists-can-use": {
+      "id": "listItem-how-artists-can-use",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "How Artists Can Use Neural Networks to Make Art",
+          "href": "https://medium.com/art-marketing/how-artists-can-use-neural-networks-to-make-art-714cdab53953"
+        },
+        {
+          "text": " - 2017"
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "listItem-how-artists-can-set": {
+      "id": "listItem-how-artists-can-set",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "How Artists can Set Up Their Own Neural Network",
+          "href": "https://medium.com/hackernoon/how-artists-can-set-up-their-own-neural-network-part-1-installation-5dddac1ca331"
+        },
+        {
+          "text": " (4 part series) - 2018"
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "listItem-neural-network-art-resource": {
+      "id": "listItem-neural-network-art-resource",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Neural Network Art Resource list ",
+          "href": "https://workflowy.com/s/aslan-frenchs-neural/8YpqRXAx9uAERR3s#/a9a1859b81ff"
+        },
+        {
+          "text": "- 2022"
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "listItem-an-ai-art-ethos": {
+      "id": "listItem-an-ai-art-ethos",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "An AI Art Ethos",
+          "href": "https://aslanfrench.medium.com/an-ai-art-ethos-114c507d3b13"
+        },
+        {
+          "text": " - 2023"
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "listItem-what-is-latent-space": {
+      "id": "listItem-what-is-latent-space",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "What is Latent Space for Artists",
+          "href": "https://aslanfrench.medium.com/what-is-latent-space-for-artists-e7d16d39db8d"
+        },
+        {
+          "text": " - 2023"
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "listItem-maps-of-the-world": {
+      "id": "listItem-maps-of-the-world",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Maps of the World in it’s Becoming - Visual Essay",
+          "href": "https://aslanfrench.medium.com/maps-of-the-world-in-its-becoming-visual-essay-3b0f5b2faf4d"
+        },
+        {
+          "text": " - 2023"
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "listItem-talk-for-eff-austin-meetup": {
+      "id": "listItem-talk-for-eff-austin-meetup",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Talk for EFF-Austin meetup: "
+        },
+        {
+          "text": "Generative AI's Historical Context: From Dadaists To Algorists And Beyond",
+          "href": "https://www.youtube.com/watch?v=EgfZutCtacg"
+        },
+        {
+          "text": " - 2024"
+        }
+      ],
+      "parent": "list-bullet"
+    },
+    "p-check-out-my-instagram": {
+      "id": "p-check-out-my-instagram",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Check out my Instagram",
+          "href": "https://www.instagram.com/jcklpe_/"
+        },
+        {
+          "text": " to see some of my experiments."
+        }
+      ]
+    },
+    "image-digital-artwork-of-pale": {
+      "id": "image-digital-artwork-of-pale",
+      "type": "image",
+      "asset": "img-2-image-1-3",
+      "style": {
+        "align": "wide"
+      }
+    },
+    "p-art-exhibits-ive-been": {
+      "id": "p-art-exhibits-ive-been",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Art exhibits I’ve been in: "
+        }
+      ]
+    },
+    "heading-art-exhibits": {
+      "id": "heading-art-exhibits",
+      "type": "heading",
+      "level": 3,
+      "inline": [
+        {
+          "text": "Art Exhibits"
+        }
+      ]
+    },
+    "list-bullet-2": {
+      "id": "list-bullet-2",
+      "type": "list",
+      "ordered": false,
+      "children": [
+        "listItem-he110-w0r1d-member-of",
+        "listItem-summer-2022-exhibit-hosted",
+        "listItem-starry-heights-hosted-by",
+        "listItem-portal-fishing-hosted-by",
+        "listItem-what-is-your-voice",
+        "listItem-salon-show-ii-hosted",
+        "listItem-sxsalon-hosted-by-eff-austin",
+        "listItem-eff-austin-interactive-spring-2026"
+      ]
+    },
+    "listItem-he110-w0r1d-member-of": {
+      "id": "listItem-he110-w0r1d-member-of",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "He110, W0r1d!",
+          "href": "https://www.instagram.com/p/Bgh3pevDubn/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+        },
+        {
+          "text": " member of vurv: Spring 2018"
+        }
+      ],
+      "parent": "list-bullet-2"
+    },
+    "listItem-summer-2022-exhibit-hosted": {
+      "id": "listItem-summer-2022-exhibit-hosted",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Summer 2022 Exhibit",
+          "href": "https://www.instagram.com/p/Chu8YdWJw67/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+        },
+        {
+          "text": " hosted by dadageek: Summer 2022"
+        }
+      ],
+      "parent": "list-bullet-2"
+    },
+    "listItem-starry-heights-hosted-by": {
+      "id": "listItem-starry-heights-hosted-by",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Starry Heights ",
+          "href": "https://www.instagram.com/p/Csoy6JRpS9T/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+        },
+        {
+          "text": "hosted by Art Island: Fall 2022"
+        }
+      ],
+      "parent": "list-bullet-2"
+    },
+    "listItem-portal-fishing-hosted-by": {
+      "id": "listItem-portal-fishing-hosted-by",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Portal Fishing",
+          "href": "https://www.instagram.com/reel/CzWWMQ7u5do/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+        },
+        {
+          "text": " hosted by Favored Channels: Fall 2023"
+        }
+      ],
+      "parent": "list-bullet-2"
+    },
+    "listItem-what-is-your-voice": {
+      "id": "listItem-what-is-your-voice",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "What is your voice? ",
+          "href": "https://voxveniae.churchcenter.com/registrations/events/2166436"
+        },
+        {
+          "text": "hosted by Vesper: Spring 2024"
+        }
+      ],
+      "parent": "list-bullet-2"
+    },
+    "listItem-salon-show-ii-hosted": {
+      "id": "listItem-salon-show-ii-hosted",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Salon Show II",
+          "href": "https://www.instagram.com/p/C4GhpO3J0g_/?utm_source=ig_web_copy_link"
+        },
+        {
+          "text": " hosted by Highland Collective: Spring 2024"
+        }
+      ],
+      "parent": "list-bullet-2"
+    },
+    "listItem-sxsalon-hosted-by-eff-austin": {
+      "id": "listItem-sxsalon-hosted-by-eff-austin",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "SXSalon",
+          "href": "https://www.grotto101.com/effaustinsxsalon2025/"
+        },
+        {
+          "text": " hosted by EFF-Austin: Spring 2025"
+        }
+      ],
+      "parent": "list-bullet-2"
+    },
+    "listItem-eff-austin-interactive-spring-2026": {
+      "id": "listItem-eff-austin-interactive-spring-2026",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "EFF-Austin Interactive",
+          "href": "https://www.instagram.com/p/DVhhVIQkaDA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+        },
+        {
+          "text": " Spring 2026"
+        }
+      ],
+      "parent": "list-bullet-2"
+    },
+    "p-messing-with-neural-networks": {
+      "id": "p-messing-with-neural-networks",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Messing with neural networks is also how I first dipped my toes into Linux and open source."
+        }
+      ]
+    },
+    "heading-enzo-lang-a-designer": {
+      "id": "heading-enzo-lang-a-designer",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Enzo Lang: a designer makes a programming language"
+        }
+      ]
+    },
+    "image-colorful-enzo-wordmark-on": {
+      "id": "image-colorful-enzo-wordmark-on",
+      "type": "image",
+      "asset": "img-3-image-2-3"
+    },
+    "p-code-is-the-ultimate": {
+      "id": "p-code-is-the-ultimate",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Code is the ultimate user interface. It is the final user interface on which all other user interfaces are built. So I think it’s interesting to explore this space as a designer. When learning to program, I would often have ideas on how I thought the syntax design could be improved. Originally I had no intention of implementing it but now I have!"
+        }
+      ]
+    },
+    "p-httpsgithubcomjcklpeenzo-lang": {
+      "id": "p-httpsgithubcomjcklpeenzo-lang",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "https://github.com/jcklpe/enzo-lang",
+          "href": "https://github.com/jcklpe/enzo-lang"
+        }
+      ]
+    },
+    "list-bullet-3": {
+      "id": "list-bullet-3",
+      "type": "list",
+      "ordered": false,
+      "children": [
+        "listItem-part-1-a-ux",
+        "listItem-part-2-design-principles"
+      ]
+    },
+    "listItem-part-1-a-ux": {
+      "id": "listItem-part-1-a-ux",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Part 1: A UX designer designs a programming language",
+          "href": "https://medium.com/design-bootcamp/a-ux-designer-designs-a-programming-language-ff7c7cf44dd4"
+        }
+      ],
+      "parent": "list-bullet-3"
+    },
+    "listItem-part-2-design-principles": {
+      "id": "listItem-part-2-design-principles",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "Part 2: Design Principles for Enzo",
+          "href": "https://medium.com/design-bootcamp/design-principles-for-enzo-a4f9af10cd03"
+        }
+      ],
+      "parent": "list-bullet-3"
+    },
+    "heading-community-organizing": {
+      "id": "heading-community-organizing",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Community Organizing"
+        }
+      ]
+    },
+    "columns-columns": {
+      "id": "columns-columns",
+      "type": "columns",
+      "style": {
+        "className": "is-layout-flex"
+      },
+      "children": [
+        "column-col",
+        "column-col-2"
+      ]
+    },
+    "column-col": {
+      "id": "column-col",
+      "type": "column",
+      "parent": "columns-columns",
+      "children": [
+        "p-i-began-my-civic",
+        "image-red-graphic-reading-common"
+      ]
+    },
+    "p-i-began-my-civic": {
+      "id": "p-i-began-my-civic",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "I began my civic tech journey with Open Austin as a volunteer in 2015, and I’m thrilled to now serve on the board. Over the past decade, I’ve contributed to various community tech organizations in Austin, including "
+        },
+        {
+          "text": "co.lab Makerspace",
+          "href": "https://makezine.com/article/maker-news/makerspace-spotlight-co-lab-community-makers-in-austin-texas/"
+        },
+        {
+          "text": ", t"
+        },
+        {
+          "text": "he art collective Vurv",
+          "href": "https://vurv.co/"
+        },
+        {
+          "text": ", the"
+        },
+        {
+          "text": " Federal Interagency Research-Ops working group",
+          "href": "https://cfpb.github.io/Interagency-Research-Ops/"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "Open Source Design",
+          "href": "https://opensourcedesign.net/"
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "Austin Hack 4 Change",
+          "href": "https://www.instagram.com/atxhack4change/"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "parent": "column-col"
+    },
+    "image-red-graphic-reading-common": {
+      "id": "image-red-graphic-reading-common",
+      "type": "image",
+      "asset": "img-4-image-3-2",
+      "parent": "column-col"
+    },
+    "column-col-2": {
+      "id": "column-col-2",
+      "type": "column",
+      "parent": "columns-columns",
+      "children": [
+        "image-open-austin-graphic-with",
+        "p-ive-run-tech-operations"
+      ]
+    },
+    "image-open-austin-graphic-with": {
+      "id": "image-open-austin-graphic-with",
+      "type": "image",
+      "asset": "img-5-image-4-1",
+      "parent": "column-col-2"
+    },
+    "p-ive-run-tech-operations": {
+      "id": "p-ive-run-tech-operations",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "I’ve run tech operations for several of these orgs, doing things like designing brand and marketing materials, standing up and maintaining self-hosted infrastructure such as Discourse, Wordpress ("
+        },
+        {
+          "text": "see the non-profit general use Wordpress theme I created here",
+          "href": "https://github.com/jcklpe/common-wp-theme"
+        },
+        {
+          "text": "), or Nextcloud servers. "
+        }
+      ],
+      "parent": "column-col-2"
+    },
+    "heading-3d-art-sculpting-photogrammetry": {
+      "id": "heading-3d-art-sculpting-photogrammetry",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "3D Art, Sculpting, Photogrammetry, and Virtual Reality"
+        }
+      ]
+    },
+    "p-back-when-i-was": {
+      "id": "p-back-when-i-was",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Back when I was still thinking the future of UX was going to be a lot more VR heavy I also spent a year learning 3D art on the side. You can see the work I did for that at my sketchfab here:"
+        }
+      ]
+    },
+    "p-httpssketchfabcomjcklpe": {
+      "id": "p-httpssketchfabcomjcklpe",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "https://sketchfab.com/jcklpe",
+          "href": "https://sketchfab.com/jcklpe"
+        }
+      ]
+    },
+    "heading-endless-portfolio-websites": {
+      "id": "heading-endless-portfolio-websites",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Endless Portfolio Websites"
+        }
+      ]
+    },
+    "list-bullet-4": {
+      "id": "list-bullet-4",
+      "type": "list",
+      "ordered": false,
+      "children": [
+        "listItem-2026-portfolio-vue-frontend",
+        "listItem-2020-portfolio-built-with",
+        "listItem-2018-portfolio-wordpress-with",
+        "listItem-2017-portfolio-wordpress-httpsgithubcomj",
+        "listItem-2014-portfolio-my-first"
+      ]
+    },
+    "listItem-2026-portfolio-vue-frontend": {
+      "id": "listItem-2026-portfolio-vue-frontend",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "2026 portfolio, vue frontend, headless wordpress, nuxt, ssr in dev, static site generation in production, cross app design system: "
+        },
+        {
+          "text": "https://github.com/jcklpe/my-website",
+          "href": "https://github.com/jcklpe/my-website"
+        }
+      ],
+      "parent": "list-bullet-4"
+    },
+    "listItem-2020-portfolio-built-with": {
+      "id": "listItem-2020-portfolio-built-with",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "2020 portfolio, built with React + Frontity framework, hooking into the Headless Wordpress REST API: "
+        },
+        {
+          "text": "https://github.com/jcklpe/desert-jackalope",
+          "href": "https://github.com/jcklpe/desert-jackalope"
+        }
+      ],
+      "parent": "list-bullet-4"
+    },
+    "listItem-2018-portfolio-wordpress-with": {
+      "id": "listItem-2018-portfolio-wordpress-with",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "2018 portfolio, Wordpress with webpack: "
+        },
+        {
+          "text": "https://github.com/jcklpe/JackalopePro",
+          "href": "https://github.com/jcklpe/JackalopePro"
+        }
+      ],
+      "parent": "list-bullet-4"
+    },
+    "listItem-2017-portfolio-wordpress-httpsgithubcomj": {
+      "id": "listItem-2017-portfolio-wordpress-httpsgithubcomj",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "2017 portfolio, Wordpress: "
+        },
+        {
+          "text": "https://github.com/jcklpe/Jackalope",
+          "href": "https://github.com/jcklpe/Jackalope"
+        }
+      ],
+      "parent": "list-bullet-4"
+    },
+    "listItem-2014-portfolio-my-first": {
+      "id": "listItem-2014-portfolio-my-first",
+      "type": "listItem",
+      "inline": [
+        {
+          "text": "2014 portfolio, my first: "
+        },
+        {
+          "text": "https://github.com/jcklpe/jack-a-lope.net",
+          "href": "https://github.com/jcklpe/jack-a-lope.net"
+        }
+      ],
+      "parent": "list-bullet-4"
+    },
+    "heading-running-the-cloud-out": {
+      "id": "heading-running-the-cloud-out",
+      "type": "heading",
+      "level": 2,
+      "inline": [
+        {
+          "text": "Running “the Cloud” out of my closet"
+        }
+      ]
+    },
+    "columns-columns-2": {
+      "id": "columns-columns-2",
+      "type": "columns",
+      "style": {
+        "className": "is-layout-flex"
+      },
+      "children": [
+        "column-col-3",
+        "column-col-4"
+      ]
+    },
+    "column-col-3": {
+      "id": "column-col-3",
+      "type": "column",
+      "parent": "columns-columns-2",
+      "children": [
+        "p-from-2018-2022-i-ran"
+      ]
+    },
+    "p-from-2018-2022-i-ran": {
+      "id": "p-from-2018-2022-i-ran",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "From 2018-2022 I ran my own Nextcloud server out of my closet. Nextcloud is an open source groupware and cloud document service (similar to Google Suite, or Microsoft 365). This project taught me a ton about Linux, Bash, and how provisioning web apps worked. "
+        }
+      ],
+      "parent": "column-col-3"
+    },
+    "column-col-4": {
+      "id": "column-col-4",
+      "type": "column",
+      "parent": "columns-columns-2",
+      "children": [
+        "image-blue-interface-mockup-showing"
+      ]
+    },
+    "image-blue-interface-mockup-showing": {
+      "id": "image-blue-interface-mockup-showing",
+      "type": "image",
+      "asset": "img-6-image-5-1",
+      "parent": "column-col-4"
+    }
+  },
+  "assets": {
+    "img-1-image-7": {
+      "id": "img-1-image-7",
+      "src": "media/2026/05/image-7.png",
+      "alt": "Digital portrait of a person with one hand against their face.",
+      "wpAttachmentId": 555
+    },
+    "img-2-image-1-3": {
+      "id": "img-2-image-1-3",
+      "src": "media/2026/05/image-1-3.png",
+      "alt": "Digital artwork of pale flowers against a dark background.",
+      "wpAttachmentId": 556
+    },
+    "img-3-image-2-3": {
+      "id": "img-3-image-2-3",
+      "src": "media/2026/05/image-2-3.png",
+      "alt": "Colorful ENZO wordmark on a dark background.",
+      "wpAttachmentId": 557
+    },
+    "img-4-image-3-2": {
+      "id": "img-4-image-3-2",
+      "src": "media/2026/05/image-3-2.png",
+      "alt": "Red graphic reading Common WP, a WordPress theme for good causes.",
+      "wpAttachmentId": 558
+    },
+    "img-5-image-4-1": {
+      "id": "img-5-image-4-1",
+      "src": "media/2026/05/image-4-1.png",
+      "alt": "Open Austin graphic with the words ‘All are welcome!’",
+      "wpAttachmentId": 559
+    },
+    "img-6-image-5-1": {
+      "id": "img-6-image-5-1",
+      "src": "media/2026/05/image-5-1.png",
+      "alt": "Blue interface mockup showing a dashboard of cards and lists.",
+      "wpAttachmentId": 560
+    }
+  }
+}

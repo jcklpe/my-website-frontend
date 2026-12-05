@@ -1,0 +1,276 @@
+{
+  "doc": {
+    "schema": "content-graph/0.1",
+    "id": "post-skonk-works-e879e84fec25",
+    "kind": "post",
+    "slug": "skonk-works-e879e84fec25",
+    "title": "Skonk Works",
+    "date": "2018-11-29T20:35:23",
+    "author": "Aslan French",
+    "excerpt": "Rebuilding my creative workflow around a personal cloud server, containers, backups, and automation, and what that experiment taught me about the tools artists use.",
+    "canonicalUrl": "https://aslanfrench.medium.com/skonk-works-e879e84fec25",
+    "featured": "featured-1-medium-0-hq0rtzphon7dmmte",
+    "children": [
+      "p-whew-its-been-a",
+      "p-sorry-about-that-theres",
+      "p-let-me-tell-you",
+      "image-medium-0-gm3jooeli-bpjyfujpg",
+      "quote-skunk-works-is-an",
+      "quote-wikipedia",
+      "p-so-i-got-a",
+      "p-i-turned-my-desktop",
+      "p-ive-got-a-nye",
+      "p-part-3-of-the",
+      "p-oh-yeah-and-i",
+      "p-originally-published-at-jackalopetech"
+    ]
+  },
+  "nodes": {
+    "p-whew-its-been-a": {
+      "id": "p-whew-its-been-a",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Whew… it’s been a while huh?"
+        }
+      ]
+    },
+    "p-sorry-about-that-theres": {
+      "id": "p-sorry-about-that-theres",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Sorry about that. There’s a number of things that have kept me from keeping up with this web log, most importantly completing "
+        },
+        {
+          "text": "my neural network tutorial series",
+          "href": "/writing/how-artists-can-set-up-their-own-neural-network-part-1-installation-5dddac1ca331"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    "p-let-me-tell-you": {
+      "id": "p-let-me-tell-you",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Let me tell you about Skonk Works."
+        }
+      ]
+    },
+    "image-medium-0-gm3jooeli-bpjyfujpg": {
+      "id": "image-medium-0-gm3jooeli-bpjyfujpg",
+      "type": "image",
+      "asset": "img-2-medium-0-gm3jooeli-bpjyfu"
+    },
+    "quote-skunk-works-is-an": {
+      "id": "quote-skunk-works-is-an",
+      "type": "quote",
+      "children": [
+        "p-skunk-works-is-an"
+      ]
+    },
+    "p-skunk-works-is-an": {
+      "id": "p-skunk-works-is-an",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Skunk Works",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " is an official pseudonym for Lockheed Martin’s "
+        },
+        {
+          "text": "Advanced Development Programs",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " ("
+        },
+        {
+          "text": "ADP",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": "), formerly called "
+        },
+        {
+          "text": "Lockheed Advanced Development Projects.",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " It is responsible for a number of aircraft designs, including the U-2, the Lockheed SR-71 Blackbird, the Lockheed F-117 Nighthawk, Lockheed Martin F-22 Raptor, and the Lockheed Martin F-35 Lightning II, which are used in the air forces of several countries. Its name was taken from the moonshine factory in the comic strip "
+        },
+        {
+          "text": "Li’l Abner",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": ". The designation “skunk works” or “skunkworks” is widely used in business, engineering, and technical fields to describe a group within an organization given a high degree of autonomy and unhampered by bureaucracy, with the task of working on advanced or secret projects."
+        }
+      ],
+      "parent": "quote-skunk-works-is-an"
+    },
+    "quote-wikipedia": {
+      "id": "quote-wikipedia",
+      "type": "quote",
+      "children": [
+        "p-wikipedia"
+      ]
+    },
+    "p-wikipedia": {
+      "id": "p-wikipedia",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "wikipedia",
+          "href": "https://en.wikipedia.org/wiki/Skunk_Works"
+        }
+      ],
+      "parent": "quote-wikipedia"
+    },
+    "p-so-i-got-a": {
+      "id": "p-so-i-got-a",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "So I got a new laptop, and I decided to take that as a chance to radically experiment with my work pipeline."
+        }
+      ]
+    },
+    "p-i-turned-my-desktop": {
+      "id": "p-i-turned-my-desktop",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "I turned my desktop into a dedicated personal cloud server using "
+        },
+        {
+          "text": "Nextcloud",
+          "href": "https://nextcloud.com/"
+        },
+        {
+          "text": ". I built a system that containerized, backed up, and synced all my digital devices. I learned a bunch about how I could automate my work. Containerization and automation is pretty normal for developers, but I’m also an artist and designer. I had to figure out some funny tricks. Setting up a server I dove deep into back-end and learned a ton about operating systems, and by extension Desktop shell UI, and Command Line Interface shells. I rethought my entire relationship with my computer work pipeline and I think I came away with some good insights."
+        }
+      ]
+    },
+    "p-ive-got-a-nye": {
+      "id": "p-ive-got-a-nye",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "I’ve got a NYE resolution to write 12 articles this year so I’ve got to make up some ground. I’ve been learning so fast I haven’t had time to digest all this new information into coherent writings. Thankfully I’m bursting with rough drafts, and I’ll be going into more detail on all these things I’ve been exploring very soon."
+        }
+      ]
+    },
+    "p-part-3-of-the": {
+      "id": "p-part-3-of-the",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Part 3 of the tutorial is in the works and should be out sometime early next week."
+        }
+      ]
+    },
+    "p-oh-yeah-and-i": {
+      "id": "p-oh-yeah-and-i",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Oh yeah and I finished my gig at Travis County ("
+        },
+        {
+          "text": "new case study up",
+          "href": "/case-studies/design-operations-at-travis-county"
+        },
+        {
+          "text": " too) so if you know anybody looking for a creative technologist, ux design/developer type, give me a holler!"
+        }
+      ]
+    },
+    "p-originally-published-at-jackalopetech": {
+      "id": "p-originally-published-at-jackalopetech",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "Originally published at ",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": "Jackalope.tech",
+          "marks": [
+            "em"
+          ],
+          "href": "https://www.jackalope.tech/skonk-works/"
+        },
+        {
+          "text": ".",
+          "marks": [
+            "em"
+          ]
+        }
+      ]
+    }
+  },
+  "assets": {
+    "featured-1-medium-0-hq0rtzphon7dmmte": {
+      "id": "featured-1-medium-0-hq0rtzphon7dmmte",
+      "src": "media/2018/11/medium-0_HQ0rTZPHON7dmmTE.png",
+      "alt": "",
+      "mimeType": "image/png",
+      "width": 1510,
+      "height": 1198,
+      "sizes": [
+        {
+          "name": "medium",
+          "src": "media/2018/11/medium-0_HQ0rTZPHON7dmmTE-300x238.png",
+          "width": 300,
+          "height": 238,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "large",
+          "src": "media/2018/11/medium-0_HQ0rTZPHON7dmmTE-1024x812.png",
+          "width": 1024,
+          "height": 812,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "thumbnail",
+          "src": "media/2018/11/medium-0_HQ0rTZPHON7dmmTE-150x150.png",
+          "width": 150,
+          "height": 150,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "medium_large",
+          "src": "media/2018/11/medium-0_HQ0rTZPHON7dmmTE-768x609.png",
+          "width": 768,
+          "height": 609,
+          "mimeType": "image/png"
+        }
+      ]
+    },
+    "img-2-medium-0-gm3jooeli-bpjyfu": {
+      "id": "img-2-medium-0-gm3jooeli-bpjyfu",
+      "src": "media/2018/11/medium-0_gm3jOoeli-BPjYfu.jpg",
+      "alt": "",
+      "wpAttachmentId": 813
+    }
+  }
+}

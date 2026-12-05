@@ -15,6 +15,7 @@
     "start:phone": "node scripts/start-all.mjs --phone",
     "start:static:preview": "corepack pnpm static:preview",
     "setup:docker-env": "node scripts/ensure-docker-env.mjs",
+    "export:wp": "node scripts/export-wp-to-content.mjs",
     "backup:cms:public": "node scripts/cms-backup.mjs --env=public",
     "backup:cms:qa": "node scripts/cms-backup.mjs --env=qa",
     "list:backups:cms:public": "node scripts/cms-backup-list.mjs --env=public",

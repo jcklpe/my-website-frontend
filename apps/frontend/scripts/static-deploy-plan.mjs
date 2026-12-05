@@ -24,6 +24,7 @@ const localAssetPrefixes = [
   '/downloads/',
   '/fonts/',
   '/images/',
+  '/media/',
   '/temp-editorial-images/',
 ];
 
@@ -33,7 +34,7 @@ const defaultConfig = {
   STATIC_OUTPUT_DIR: 'apps/frontend/.output/public',
   STATIC_PUBLIC_SITE_URL: 'http://my-website.localhost',
   STATIC_MEDIA_SOURCE_BASE_URL: 'http://cms.my-website.localhost',
-  STATIC_MEDIA_LOCAL_ROOT: 'apps/cms/wp-content/uploads',
+  STATIC_MEDIA_LOCAL_ROOT: 'content/media',
   STATIC_MEDIA_BASE_URL: '',
   STATIC_MEDIA_STORAGE_PREFIX: 'media',
 };
@@ -393,9 +394,7 @@ async function analyzeSeoOutput({ files, outputDir, config }) {
   }
 
   const llmsUrls = llms
-    ? [...llms.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map(
-        (match) => match[1],
-      )
+    ? [...llms.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map((match) => match[1])
     : [];
 
   if (llms && !llmsUrls.length) {
@@ -502,14 +501,26 @@ async function buildMediaPlan({ config, uploadReferences }) {
 
   for (const reference of uploadReferences) {
     const relativeUploadPath = getUploadRelativePath(reference.url);
-    const localPath = safeResolve(localRoot, relativeUploadPath);
+    const candidatePaths = [
+      safeResolve(localRoot, relativeUploadPath),
+      safeResolve(path.join(repoRoot, 'content/media'), relativeUploadPath),
+    ].filter(Boolean);
+    let localPath = candidatePaths[0] ?? null;
+    let localFile = null;
+    for (const candidate of candidatePaths) {
+      const candidateStat = await getLocalFile(candidate);
+      if (candidateStat) {
+        localPath = candidate;
+        localFile = candidateStat;
+        break;
+      }
+    }
     const destinationPath = [storagePrefix, relativeUploadPath]
       .filter(Boolean)
       .join('/');
     const publicUrl = publicBaseUrl
       ? joinUrlPath(publicBaseUrl, relativeUploadPath)
       : '';
-    const localFile = localPath ? await getLocalFile(localPath) : null;
 
     items.push({
       ...reference,
@@ -565,10 +576,7 @@ function findLocalAssetReferences(content) {
   const normalizedContent = normalizeEscapedUrlText(content);
   const references = new Set();
   const patterns = [
-    /\b(?:href|src)=["']([^"']+)["']/g,
-    /\burl\(["']?([^"')]+)["']?\)/g,
-    /\bimport\(["']([^"']+)["']\)/g,
-    /["'](\/(?:_nuxt\/|apple-touch-icon|favicon|fonts\/|images\/|temp-editorial-images\/)[^"']*)["']/g,
+    /(?:^|["'(\s,])(\/(?:_nuxt\/|apple-touch-icon|favicon|downloads\/|fonts\/|images\/|media\/|temp-editorial-images\/)[^"'\s,)<>&\\]+)/g,
   ];
 
   for (const pattern of patterns) {

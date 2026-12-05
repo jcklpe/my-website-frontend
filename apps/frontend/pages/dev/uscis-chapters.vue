@@ -18,7 +18,7 @@
     async () => (await getCaseStudyBlocks(slug)) ?? [],
   );
 
-  const cms = 'http://cms.my-website.localhost/wp-content/uploads';
+  const cms = '/media';
 
   type Chapter = {
     id: string;

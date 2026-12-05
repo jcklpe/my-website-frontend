@@ -1,0 +1,33 @@
+{
+  "general": {
+    "title": "My Website CMS",
+    "description": ""
+  },
+  "footer": {
+    "heading": "Bottom line, still up front.",
+    "body": "A small footer for global links, contact paths, and project context.",
+    "links": [
+      {
+        "label": "About",
+        "url": "/about"
+      },
+      {
+        "label": "Case Studies",
+        "url": "/#selected-work"
+      },
+      {
+        "label": "Side Projects",
+        "url": "/side-projects"
+      },
+      {
+        "label": "Writing",
+        "url": "/writing"
+      },
+      {
+        "label": "Now",
+        "url": "/about#now"
+      }
+    ],
+    "note": null
+  }
+}

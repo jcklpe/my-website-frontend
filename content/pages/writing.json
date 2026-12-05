@@ -1,0 +1,27 @@
+{
+  "doc": {
+    "schema": "content-graph/0.1",
+    "id": "page-writing",
+    "kind": "page",
+    "slug": "writing",
+    "title": "Writing",
+    "uri": "/writing/",
+    "date": "2026-05-15T16:18:16",
+    "seoDescription": "Essays by Aslan French on design, socio-technical research, and creative technology.",
+    "children": [
+      "p-this-is-the-writing"
+    ]
+  },
+  "nodes": {
+    "p-this-is-the-writing": {
+      "id": "p-this-is-the-writing",
+      "type": "paragraph",
+      "inline": [
+        {
+          "text": "This is the writing page. This part should probably not be visible. "
+        }
+      ]
+    }
+  },
+  "assets": {}
+}

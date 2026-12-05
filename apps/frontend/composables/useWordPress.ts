@@ -25,6 +25,28 @@ import type {
   WordPressSlugRoutesResponse,
 } from '~/types/wordpress';
 import { decodeHtmlEntities } from '~/utils/block-html';
+import {
+  queryFooterSettingsFromContent,
+  queryHomePageContentFromContent,
+  queryPageSeoDescriptionFromContent,
+  queryWordPressCaseStudiesFromContent,
+  queryWordPressCaseStudyBlocksBySlugFromContent,
+  queryWordPressCaseStudyBySlugFromContent,
+  queryWordPressCaseStudyShellBySlugFromContent,
+  queryWordPressPageByUriFromContent,
+  queryWordPressPostBlocksBySlugFromContent,
+  queryWordPressPostBySlugFromContent,
+  queryWordPressPostShellBySlugFromContent,
+  queryWordPressPostsPageFromContent,
+} from '~/utils/content-store';
+
+function useContentGraphSource(): boolean {
+  try {
+    return useRuntimeConfig().public.contentSource !== 'wordpress';
+  } catch {
+    return true;
+  }
+}
 
 const featuredImageFields = `
   featuredImage {
@@ -1040,6 +1062,9 @@ async function normalizePage(
 }
 
 export async function queryHomePageContent(): Promise<HomePageContent> {
+  if (useContentGraphSource()) {
+    return queryHomePageContentFromContent();
+  }
   const linkOptions = createBlockNormalizeOptions();
   const response =
     await wordpressFetch<WordPressHomePageResponse>(homePageQuery);
@@ -1105,6 +1130,9 @@ export async function queryHomePageContent(): Promise<HomePageContent> {
 }
 
 export async function queryPageSeoDescription(uri: string): Promise<string> {
+  if (useContentGraphSource()) {
+    return queryPageSeoDescriptionFromContent(uri);
+  }
   const query = `
     query GetPageSeoDescription($uri: ID!) {
       nodeByUri(uri: $uri) {
@@ -1125,6 +1153,9 @@ export async function queryPageSeoDescription(uri: string): Promise<string> {
 }
 
 export async function queryWordPressPageByUri(uri: string) {
+  if (useContentGraphSource()) {
+    return queryWordPressPageByUriFromContent(uri);
+  }
   const { response, blockOptions } =
     await wordpressFetchWithBlockOptions<WordPressPageByUriResponse>(
       pageByUriQuery,
@@ -1144,6 +1175,9 @@ export async function queryWordPressPageByUri(uri: string) {
 }
 
 export async function queryFooterSettings(): Promise<FooterSettings> {
+  if (useContentGraphSource()) {
+    return queryFooterSettingsFromContent();
+  }
   const linkOptions = createBlockNormalizeOptions();
   const response =
     await wordpressFetch<WordPressFooterSettingsResponse>(footerSettingsQuery);
@@ -1174,6 +1208,9 @@ export async function queryWordPressPostsPage(
   first = 12,
   after?: string | null,
 ): Promise<WordPressPostsPage> {
+  if (useContentGraphSource()) {
+    return queryWordPressPostsPageFromContent(first, after);
+  }
   const response = await wordpressFetch<WordPressPostsResponse>(postsQuery, {
     first,
     after,
@@ -1221,6 +1258,9 @@ export async function queryWordPressPosts(first = 12) {
 }
 
 export async function queryWordPressCaseStudies(first = 12) {
+  if (useContentGraphSource()) {
+    return queryWordPressCaseStudiesFromContent(first);
+  }
   const response = await wordpressFetch<WordPressCaseStudiesResponse>(
     caseStudiesQuery,
     {
@@ -1232,6 +1272,9 @@ export async function queryWordPressCaseStudies(first = 12) {
 }
 
 export async function queryWordPressPostBySlug(slug: string) {
+  if (useContentGraphSource()) {
+    return queryWordPressPostBySlugFromContent(slug);
+  }
   const { response, blockOptions } =
     await wordpressFetchWithBlockOptions<WordPressSinglePostResponse>(
       postBySlugQuery,
@@ -1256,6 +1299,9 @@ export async function queryWordPressPostBySlug(slug: string) {
 }
 
 export async function queryWordPressPostShellBySlug(slug: string) {
+  if (useContentGraphSource()) {
+    return queryWordPressPostShellBySlugFromContent(slug);
+  }
   const response = await wordpressFetch<WordPressSinglePostResponse>(
     postShellBySlugQuery,
     { slug },
@@ -1272,6 +1318,9 @@ export async function queryWordPressPostShellBySlug(slug: string) {
 }
 
 export async function queryWordPressPostBlocksBySlug(slug: string) {
+  if (useContentGraphSource()) {
+    return queryWordPressPostBlocksBySlugFromContent(slug);
+  }
   const { response, blockOptions } =
     await wordpressFetchWithBlockOptions<WordPressSinglePostResponse>(
       postBlocksBySlugQuery,
@@ -1293,6 +1342,9 @@ export async function queryWordPressPostBlocksBySlug(slug: string) {
 }
 
 export async function queryWordPressCaseStudyBySlug(slug: string) {
+  if (useContentGraphSource()) {
+    return queryWordPressCaseStudyBySlugFromContent(slug);
+  }
   const { response, blockOptions } =
     await wordpressFetchWithBlockOptions<WordPressSingleCaseStudyResponse>(
       caseStudyBySlugQuery,
@@ -1317,6 +1369,9 @@ export async function queryWordPressCaseStudyBySlug(slug: string) {
 }
 
 export async function queryWordPressCaseStudyShellBySlug(slug: string) {
+  if (useContentGraphSource()) {
+    return queryWordPressCaseStudyShellBySlugFromContent(slug);
+  }
   const response = await wordpressFetch<WordPressSingleCaseStudyResponse>(
     caseStudyShellBySlugQuery,
     { slug },
@@ -1333,6 +1388,9 @@ export async function queryWordPressCaseStudyShellBySlug(slug: string) {
 }
 
 export async function queryWordPressCaseStudyBlocksBySlug(slug: string) {
+  if (useContentGraphSource()) {
+    return queryWordPressCaseStudyBlocksBySlugFromContent(slug);
+  }
   const { response, blockOptions } =
     await wordpressFetchWithBlockOptions<WordPressSingleCaseStudyResponse>(
       caseStudyBlocksBySlugQuery,

@@ -55,6 +55,7 @@ const localAssetPrefixes = [
   '/favicon',
   '/downloads/',
   '/fonts/',
+  '/media/',
   '/temp-editorial-images/',
 ];
 
@@ -63,7 +64,7 @@ const defaultConfig = {
   STATIC_DEPLOY_ENV: 'preview',
   STATIC_DEPLOY_FORCE: '0',
   STATIC_MEDIA_BASE_URL: '',
-  STATIC_MEDIA_LOCAL_ROOT: 'apps/cms/wp-content/uploads',
+  STATIC_MEDIA_LOCAL_ROOT: 'content/media',
   STATIC_MEDIA_SOURCE_BASE_URL: 'http://cms.my-website.localhost',
   STATIC_MEDIA_STORAGE_PREFIX: 'media',
   STATIC_OUTPUT_DIR: 'apps/frontend/.output/public',
@@ -223,10 +224,25 @@ async function main() {
   // risk real. Revisit as D4.
   pooledProgressLabel = 'static';
   pooledProgressEvery = 50;
+  let skippedStaticMedia = 0;
 
   await runPooled(deployFiles, UPLOAD_CONCURRENCY, async (file) => {
+    if (
+      file.relativePath.startsWith('media/') &&
+      (await isAlreadyUploaded(file, remoteIndex))
+    ) {
+      skippedStaticMedia += 1;
+      return;
+    }
+
     await uploadWithRetry(file, deployTarget, config);
   });
+
+  if (skippedStaticMedia) {
+    console.log(
+      `Skipped ${skippedStaticMedia} unchanged static media file(s).`,
+    );
+  }
 
   console.log('');
   console.log('Bunny upload complete.');
@@ -540,9 +556,12 @@ async function verifyRepresentativeStaticCacheClasses({
 async function verifyRepresentativeMedia({ outputDir, publicBaseUrl }) {
   const html = await readFile(path.join(outputDir, 'index.html'), 'utf8');
   const mediaBaseUrl = `${publicBaseUrl}/media/`;
-  const mediaUrl = findUrlMatches(html).find((url) =>
-    url.startsWith(mediaBaseUrl),
+  const relativeMediaPath = [...findLocalAssetReferences(html)].find((asset) =>
+    asset.startsWith('/media/'),
   );
+  const mediaUrl =
+    findUrlMatches(html).find((url) => url.startsWith(mediaBaseUrl)) ??
+    (relativeMediaPath ? `${publicBaseUrl}${relativeMediaPath}` : '');
 
   if (!mediaUrl) {
     throw new Error(
@@ -887,14 +906,26 @@ async function buildMediaPlan(files, { config, outputDir }) {
 
   for (const reference of references.values()) {
     const relativeUploadPath = reference.relativeUploadPath;
-    const localPath = safeResolve(localRoot, relativeUploadPath);
+    const candidatePaths = [
+      safeResolve(localRoot, relativeUploadPath),
+      safeResolve(path.join(repoRoot, 'content/media'), relativeUploadPath),
+    ].filter(Boolean);
+    let localPath = candidatePaths[0] ?? null;
+    let localFile = null;
+    for (const candidate of candidatePaths) {
+      const candidateStat = await getLocalFile(candidate);
+      if (candidateStat) {
+        localPath = candidate;
+        localFile = candidateStat;
+        break;
+      }
+    }
     const destinationPath = [storagePrefix, relativeUploadPath]
       .filter(Boolean)
       .join('/');
     const publicUrl = publicBaseUrl
       ? joinUrlPath(publicBaseUrl, relativeUploadPath)
       : '';
-    const localFile = localPath ? await getLocalFile(localPath) : null;
 
     items.push({
       destinationPath,
@@ -1520,10 +1551,7 @@ function findLocalAssetReferences(content) {
   const normalizedContent = normalizeEscapedUrlText(content);
   const references = new Set();
   const patterns = [
-    /\b(?:href|src)=["']([^"']+)["']/g,
-    /\burl\(["']?([^"')]+)["']?\)/g,
-    /\bimport\(["']([^"']+)["']\)/g,
-    /["'](\/(?:_nuxt\/|apple-touch-icon|favicon|fonts\/|temp-editorial-images\/)[^"']*)["']/g,
+    /(?:^|["'(\s,])(\/(?:_nuxt\/|apple-touch-icon|favicon|downloads\/|fonts\/|media\/|temp-editorial-images\/)[^"'\s,)<>&\\]+)/g,
   ];
 
   for (const pattern of patterns) {

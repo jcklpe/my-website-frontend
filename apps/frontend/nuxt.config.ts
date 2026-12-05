@@ -28,8 +28,11 @@ const publicQaWordPressGraphqlUrl =
   'http://qa.cms.my-website.localhost/graphql';
 const staticWordPressGraphqlUrl =
   staticCmsEnvironment === 'qa' ? qaWordpressGraphqlUrl : wordpressGraphqlUrl;
+const contentSource =
+  process.env.NUXT_CONTENT_SOURCE === 'wordpress' ? 'wordpress' : 'content';
 const staticPrerenderRoutes = shouldDiscoverStaticRoutes
   ? await discoverStaticRoutes({
+      source: contentSource,
       endpoint: staticWordPressGraphqlUrl,
       strict: true,
       log: true,
@@ -60,6 +63,7 @@ export default defineNuxtConfig({
       ? staticCmsEnvironment
       : '',
     public: {
+      contentSource,
       phonePreview,
       siteUrl: shouldDiscoverStaticRoutes
         ? staticDeployConfig.publicSiteUrl
@@ -92,6 +96,11 @@ export default defineNuxtConfig({
     },
   },
   vite: {
+    server: {
+      fs: {
+        allow: [rootDir],
+      },
+    },
     css: {
       preprocessorOptions: {
         scss: {

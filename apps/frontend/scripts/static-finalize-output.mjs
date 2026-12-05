@@ -19,6 +19,7 @@ const clientAssetsDir = path.join(
   '.nuxt-static/frontend/dist/client',
 );
 const publicAssetsDir = path.join(frontendDir, 'public');
+const contentMediaDir = path.join(repoRoot, 'content/media');
 
 const textExtensions = new Set(['.css', '.html', '.js', '.json']);
 const localAssetPrefixes = [
@@ -27,6 +28,7 @@ const localAssetPrefixes = [
   '/favicon',
   '/fonts/',
   '/images/',
+  '/media/',
   '/temp-editorial-images/',
 ];
 const llmsCoreDescriptions = new Map([
@@ -50,6 +52,13 @@ async function main() {
   const copiedPublicAssets = await copyDirectoryContents(
     publicAssetsDir,
     outputDir,
+    {
+      optional: true,
+    },
+  );
+  const copiedContentMedia = await copyDirectoryContents(
+    contentMediaDir,
+    path.join(outputDir, 'media'),
     {
       optional: true,
     },
@@ -79,6 +88,7 @@ async function main() {
   console.log('Static output finalized.');
   console.log(`Copied client assets: ${copiedClientAssets}`);
   console.log(`Copied public assets: ${copiedPublicAssets}`);
+  console.log(`Copied content media: ${copiedContentMedia}`);
   console.log(`Generated discovery files: ${discoveryFiles.join(', ')}`);
   console.log(`Output: ${path.relative(repoRoot, outputDir)}`);
 }
@@ -231,9 +241,7 @@ async function buildLlmsText(publicSiteUrl, routes) {
     route.startsWith('/case-studies/'),
   );
   const writing = routeEntries.filter(
-    ({ route }) =>
-      route.startsWith('/writing/') &&
-      route !== '/writing/',
+    ({ route }) => route.startsWith('/writing/') && route !== '/writing/',
   );
 
   return [
@@ -245,7 +253,7 @@ async function buildLlmsText(publicSiteUrl, routes) {
     '',
     'His professional practice crosses strategy and implementation: stakeholder facilitation, user research, UI and visual design, prototyping, frontend development, service design, organizational governance, and the design-system work that connects them. Much of the portfolio concerns civic technology and complex public-interest systems, where making an organization legible can be as important as making an interface usable.',
     '',
-    'The case studies document specific professional engagements and provide the strongest account of Aslan\'s roles, methods, and organizational contexts. The writing archive follows longer-running inquiries into design, artificial intelligence, virtual reality, generative art, and emerging technology; older essays reflect the technologies and arguments of their moment and may not represent his current position.',
+    "The case studies document specific professional engagements and provide the strongest account of Aslan's roles, methods, and organizational contexts. The writing archive follows longer-running inquiries into design, artificial intelligence, virtual reality, generative art, and emerging technology; older essays reflect the technologies and arguments of their moment and may not represent his current position.",
     '',
     'For the most current overview, begin with About and Now. Page titles, descriptions, and links below are generated during static publishing from the same rendered public route inventory used by the sitemap.',
     '',
@@ -327,7 +335,10 @@ function readHtmlAttribute(tag, name) {
 }
 
 function escapeMarkdownLabel(value) {
-  return value.replaceAll('\\', '\\\\').replaceAll('[', '\\[').replaceAll(']', '\\]');
+  return value
+    .replaceAll('\\', '\\\\')
+    .replaceAll('[', '\\[')
+    .replaceAll(']', '\\]');
 }
 
 function titleCaseRoute(route) {
@@ -364,7 +375,10 @@ function decodeHtmlText(value) {
 
       return Number.isFinite(number) ? String.fromCodePoint(number) : _;
     })
-    .replace(/&([a-z]+);/gi, (entity, name) => namedEntities.get(name) ?? entity)
+    .replace(
+      /&([a-z]+);/gi,
+      (entity, name) => namedEntities.get(name) ?? entity,
+    )
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -508,10 +522,7 @@ function findLocalAssetReferences(content) {
   const normalizedContent = normalizeEscapedUrlText(content);
   const references = new Set();
   const patterns = [
-    /\b(?:href|src)=["']([^"']+)["']/g,
-    /\burl\(["']?([^"')]+)["']?\)/g,
-    /\bimport\(["']([^"']+)["']\)/g,
-    /["'](\/(?:_nuxt\/|apple-touch-icon|favicon|fonts\/|images\/|temp-editorial-images\/)[^"']*)["']/g,
+    /(?:^|["'(\s,])(\/(?:_nuxt\/|apple-touch-icon|favicon|fonts\/|images\/|media\/|temp-editorial-images\/)[^"'\s,)<>&\\]+)/g,
   ];
 
   for (const pattern of patterns) {
