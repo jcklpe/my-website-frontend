@@ -16,7 +16,7 @@ The frontend build, SSR runtime, and static Bunny deployment already read from `
 
 ## To Do
 ### Phase 2: Teardown Docker & Remove CMS Folders From `my-website`
-- [ ] Verify backup integrity (`tar -tzf` checks + file counts) and preserve clean local copies of licensed hero font sources (`Bodoni-Z37.woff2`, `Edwardian-Script-ITC.woff2`) before removing `docker/`.
+- [ ] Verify backup integrity (`tar -tzf` checks + file counts) and verify local copies of licensed hero font sources (`Bodoni-Z37.woff2`, `Edwardian-Script-ITC.woff2`) remain in `apps/frontend/public/fonts/` (confirmed present and gitignored at `.gitignore:114`) before removing `docker/`.
 - [ ] Run `docker compose -f docker/compose.yaml -f docker/compose.dev.yaml -f docker/compose.cms-dev.yaml down -v` to stop and remove WordPress/MariaDB/Caddy containers and volumes.
 - [ ] Remove `apps/cms/`, `docker/`, `.backups/`, and WordPress-only root scripts (`cms-backup*.mjs`, `cms-restore.mjs`, `ensure-docker-env.mjs`, `export-wp-to-content.mjs`, `start-all.mjs`, root compose/WP scripts in `package.json`).
 
