@@ -170,6 +170,19 @@ function classes(...parts: unknown[]): string {
     .join(' ');
 }
 
+function hasClassToken(node: GraphNode | undefined, token: string): boolean {
+  const raw = node?.style?.className;
+  return typeof raw === 'string' && raw.split(/\s+/).includes(token);
+}
+
+function isHorizontalGroup(node: GraphNode | undefined): boolean {
+  return Boolean(
+    node?.type === 'group' &&
+      (hasClassToken(node, 'is-layout-flex') ||
+        hasClassToken(node, 'is-style-timeline')),
+  );
+}
+
 export function toFrontendMediaUrl(src: string | null | undefined): string {
   if (!src) return '';
   if (src.startsWith('media/')) return `/${src}`;
@@ -421,8 +434,19 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
         return `<div class="${classes('wp-block-my-website-mega-gallery', align(node), className)}" data-columns="${columns}">\n${childHtml(node)}\n</div>`;
       }
 
-      case 'group':
+      case 'group': {
+        if (isHorizontalGroup(node)) {
+          return `<div class="${classes('wp-block-columns', align(node), className, 'is-layout-flex')}">\n${childHtml(node)}\n</div>`;
+        }
+        if (isHorizontalGroup(node.parent ? nodes[node.parent] : undefined)) {
+          const width =
+            typeof node.style?.width === 'string' && node.style.width
+              ? ` style="flex-basis:${escapeHtml(node.style.width)}"`
+              : '';
+          return `<div class="${classes('wp-block-column', className, 'is-layout-flow')}"${width}>\n${childHtml(node)}\n</div>`;
+        }
         return `<div class="${classes('wp-block-group', align(node), className)}"><div class="wp-block-group__inner-container is-layout-flow">\n${childHtml(node)}\n</div></div>`;
+      }
 
       case 'columns':
         return `<div class="${classes('wp-block-columns', align(node), className, 'is-layout-flex')}">\n${childHtml(node)}\n</div>`;
@@ -541,7 +565,12 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
     const blockName =
       node.type === 'gallery' && node.style?.layout === 'masonry'
         ? 'my-website/mega-gallery'
-        : (BLOCK_NAMES[node.type] ?? String(node.blockName ?? 'core/html'));
+        : isHorizontalGroup(node)
+          ? 'core/columns'
+          : node.type === 'group' &&
+              isHorizontalGroup(node.parent ? nodes[node.parent] : undefined)
+            ? 'core/column'
+            : (BLOCK_NAMES[node.type] ?? String(node.blockName ?? 'core/html'));
     blocks.push({
       name: blockName,
       clientId: node.id,

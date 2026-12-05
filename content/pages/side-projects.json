@@ -24,14 +24,14 @@
       "p-httpsgithubcomjcklpeenzo-lang",
       "list-bullet-3",
       "heading-community-organizing",
-      "columns-columns",
+      "group-columns",
       "heading-3d-art-sculpting-photogrammetry",
       "p-back-when-i-was",
       "p-httpssketchfabcomjcklpe",
       "heading-endless-portfolio-websites",
       "list-bullet-4",
       "heading-running-the-cloud-out",
-      "columns-columns-2"
+      "group-columns-2"
     ]
   },
   "nodes": {
@@ -428,21 +428,21 @@
         }
       ]
     },
-    "columns-columns": {
-      "id": "columns-columns",
-      "type": "columns",
+    "group-columns": {
+      "id": "group-columns",
+      "type": "group",
       "style": {
         "className": "is-layout-flex"
       },
       "children": [
-        "column-col",
-        "column-col-2"
+        "group-col",
+        "group-col-2"
       ]
     },
-    "column-col": {
-      "id": "column-col",
-      "type": "column",
-      "parent": "columns-columns",
+    "group-col": {
+      "id": "group-col",
+      "type": "group",
+      "parent": "group-columns",
       "children": [
         "p-i-began-my-civic",
         "image-red-graphic-reading-common"
@@ -491,18 +491,18 @@
           "text": "."
         }
       ],
-      "parent": "column-col"
+      "parent": "group-col"
     },
     "image-red-graphic-reading-common": {
       "id": "image-red-graphic-reading-common",
       "type": "image",
       "asset": "img-4-image-3-2",
-      "parent": "column-col"
+      "parent": "group-col"
     },
-    "column-col-2": {
-      "id": "column-col-2",
-      "type": "column",
-      "parent": "columns-columns",
+    "group-col-2": {
+      "id": "group-col-2",
+      "type": "group",
+      "parent": "group-columns",
       "children": [
         "image-open-austin-graphic-with",
         "p-ive-run-tech-operations"
@@ -512,7 +512,7 @@
       "id": "image-open-austin-graphic-with",
       "type": "image",
       "asset": "img-5-image-4-1",
-      "parent": "column-col-2"
+      "parent": "group-col-2"
     },
     "p-ive-run-tech-operations": {
       "id": "p-ive-run-tech-operations",
@@ -529,7 +529,7 @@
           "text": "), or Nextcloud servers. "
         }
       ],
-      "parent": "column-col-2"
+      "parent": "group-col-2"
     },
     "heading-3d-art-sculpting-photogrammetry": {
       "id": "heading-3d-art-sculpting-photogrammetry",
@@ -662,21 +662,21 @@
         }
       ]
     },
-    "columns-columns-2": {
-      "id": "columns-columns-2",
-      "type": "columns",
+    "group-columns-2": {
+      "id": "group-columns-2",
+      "type": "group",
       "style": {
         "className": "is-layout-flex"
       },
       "children": [
-        "column-col-3",
-        "column-col-4"
+        "group-col-3",
+        "group-col-4"
       ]
     },
-    "column-col-3": {
-      "id": "column-col-3",
-      "type": "column",
-      "parent": "columns-columns-2",
+    "group-col-3": {
+      "id": "group-col-3",
+      "type": "group",
+      "parent": "group-columns-2",
       "children": [
         "p-from-2018-2022-i-ran"
       ]
@@ -689,12 +689,12 @@
           "text": "From 2018-2022 I ran my own Nextcloud server out of my closet. Nextcloud is an open source groupware and cloud document service (similar to Google Suite, or Microsoft 365). This project taught me a ton about Linux, Bash, and how provisioning web apps worked. "
         }
       ],
-      "parent": "column-col-3"
+      "parent": "group-col-3"
     },
-    "column-col-4": {
-      "id": "column-col-4",
-      "type": "column",
-      "parent": "columns-columns-2",
+    "group-col-4": {
+      "id": "group-col-4",
+      "type": "group",
+      "parent": "group-columns-2",
       "children": [
         "image-blue-interface-mockup-showing"
       ]
@@ -703,7 +703,7 @@
       "id": "image-blue-interface-mockup-showing",
       "type": "image",
       "asset": "img-6-image-5-1",
-      "parent": "column-col-4"
+      "parent": "group-col-4"
     }
   },
   "assets": {

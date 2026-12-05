@@ -1061,11 +1061,11 @@ function makeDocContext(docSlug) {
               ? { className: extraClasses.join(' ') }
               : {}),
           };
-          const id = allocNodeId('columns', 'columns');
+          const id = allocNodeId('group', 'columns');
           const children = [];
           nodes[id] = {
             id,
-            type: 'columns',
+            type: 'group',
             ...(Object.keys(style).length ? { style } : {}),
             ...(parentId ? { parent: parentId } : {}),
             children,
@@ -1091,11 +1091,11 @@ function makeDocContext(docSlug) {
             ...(flexBasis ? { width: flexBasis } : {}),
             ...(classes.length ? { className: classes.join(' ') } : {}),
           };
-          const id = allocNodeId('column', 'col');
+          const id = allocNodeId('group', 'col');
           const children = [];
           nodes[id] = {
             id,
-            type: 'column',
+            type: 'group',
             ...(Object.keys(style).length ? { style } : {}),
             ...(parentId ? { parent: parentId } : {}),
             children,

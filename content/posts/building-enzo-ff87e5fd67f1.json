@@ -207,7 +207,7 @@
       },
       "children": [
         "heading-interpreter-tools",
-        "columns-columns"
+        "group-columns"
       ]
     },
     "heading-interpreter-tools": {
@@ -221,22 +221,22 @@
       ],
       "parent": "group-editorial-panel"
     },
-    "columns-columns": {
-      "id": "columns-columns",
-      "type": "columns",
+    "group-columns": {
+      "id": "group-columns",
+      "type": "group",
       "style": {
         "className": "is-layout-flex"
       },
       "parent": "group-editorial-panel",
       "children": [
-        "column-col",
-        "column-col-2"
+        "group-col",
+        "group-col-2"
       ]
     },
-    "column-col": {
-      "id": "column-col",
-      "type": "column",
-      "parent": "columns-columns",
+    "group-col": {
+      "id": "group-col",
+      "type": "group",
+      "parent": "group-columns",
       "children": [
         "heading-interpreter",
         "p-a-toy-interpreter-running",
@@ -252,7 +252,7 @@
           "text": "Interpreter"
         }
       ],
-      "parent": "column-col"
+      "parent": "group-col"
     },
     "p-a-toy-interpreter-running": {
       "id": "p-a-toy-interpreter-running",
@@ -262,13 +262,13 @@
           "text": "A toy interpreter running in the Python runtime."
         }
       ],
-      "parent": "column-col"
+      "parent": "group-col"
     },
     "list-bullet": {
       "id": "list-bullet",
       "type": "list",
       "ordered": false,
-      "parent": "column-col",
+      "parent": "group-col",
       "children": [
         "listItem-a-custom-parser",
         "listItem-an-abstract-syntax-tree",
@@ -305,10 +305,10 @@
       ],
       "parent": "list-bullet"
     },
-    "column-col-2": {
-      "id": "column-col-2",
-      "type": "column",
-      "parent": "columns-columns",
+    "group-col-2": {
+      "id": "group-col-2",
+      "type": "group",
+      "parent": "group-columns",
       "children": [
         "heading-tools",
         "list-bullet-2"
@@ -323,13 +323,13 @@
           "text": "Tools"
         }
       ],
-      "parent": "column-col-2"
+      "parent": "group-col-2"
     },
     "list-bullet-2": {
       "id": "list-bullet-2",
       "type": "list",
       "ordered": false,
-      "parent": "column-col-2",
+      "parent": "group-col-2",
       "children": [
         "listItem-a-repl-cli",
         "listItem-a-file-runner",
@@ -524,7 +524,7 @@
       "children": [
         "heading-why-design-enzo",
         "p-primarily-as-a-learning",
-        "columns-columns-2"
+        "group-columns-2"
       ]
     },
     "heading-why-design-enzo": {
@@ -548,23 +548,23 @@
       ],
       "parent": "group-editorial-panel-2"
     },
-    "columns-columns-2": {
-      "id": "columns-columns-2",
-      "type": "columns",
+    "group-columns-2": {
+      "id": "group-columns-2",
+      "type": "group",
       "style": {
         "className": "is-style-timeline is-layout-flex"
       },
       "parent": "group-editorial-panel-2",
       "children": [
-        "column-col-3",
-        "column-col-4",
-        "column-col-5"
+        "group-col-3",
+        "group-col-4",
+        "group-col-5"
       ]
     },
-    "column-col-3": {
-      "id": "column-col-3",
-      "type": "column",
-      "parent": "columns-columns-2",
+    "group-col-3": {
+      "id": "group-col-3",
+      "type": "group",
+      "parent": "group-columns-2",
       "children": [
         "heading-2020-learning-code",
         "list-bullet-3"
@@ -579,13 +579,13 @@
           "text": "2020: learning code"
         }
       ],
-      "parent": "column-col-3"
+      "parent": "group-col-3"
     },
     "list-bullet-3": {
       "id": "list-bullet-3",
       "type": "list",
       "ordered": false,
-      "parent": "column-col-3",
+      "parent": "group-col-3",
       "children": [
         "listItem-started-learning-to-code",
         "listItem-started-the-doc-officially",
@@ -622,10 +622,10 @@
       ],
       "parent": "list-bullet-3"
     },
-    "column-col-4": {
-      "id": "column-col-4",
-      "type": "column",
-      "parent": "columns-columns-2",
+    "group-col-4": {
+      "id": "group-col-4",
+      "type": "group",
+      "parent": "group-columns-2",
       "children": [
         "heading-2025-generative-design",
         "list-bullet-4"
@@ -640,13 +640,13 @@
           "text": "2025: generative design"
         }
       ],
-      "parent": "column-col-4"
+      "parent": "group-col-4"
     },
     "list-bullet-4": {
       "id": "list-bullet-4",
       "type": "list",
       "ordered": false,
-      "parent": "column-col-4",
+      "parent": "group-col-4",
       "children": [
         "listItem-started-learning-programming-again",
         "listItem-used-the-language-doc"
@@ -672,10 +672,10 @@
       ],
       "parent": "list-bullet-4"
     },
-    "column-col-5": {
-      "id": "column-col-5",
-      "type": "column",
-      "parent": "columns-columns-2",
+    "group-col-5": {
+      "id": "group-col-5",
+      "type": "group",
+      "parent": "group-columns-2",
       "children": [
         "heading-implement-it",
         "list-bullet-5"
@@ -690,13 +690,13 @@
           "text": "Implement it?"
         }
       ],
-      "parent": "column-col-5"
+      "parent": "group-col-5"
     },
     "list-bullet-5": {
       "id": "list-bullet-5",
       "type": "list",
       "ordered": false,
-      "parent": "column-col-5",
+      "parent": "group-col-5",
       "children": [
         "listItem-maybe-i-can-implement",
         "listItem-an-evolving-process-of"
