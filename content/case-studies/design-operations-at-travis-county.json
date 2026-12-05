@@ -2,7 +2,7 @@
   "doc": {
     "schema": "content-graph/0.1",
     "id": "case-study-design-operations-at-travis-county",
-    "kind": "case-study",
+    "kind": "caseStudy",
     "slug": "design-operations-at-travis-county",
     "title": "Design Operations at Travis County",
     "date": "2026-05-29T18:44:23",

@@ -2,7 +2,7 @@
   "doc": {
     "schema": "content-graph/0.1",
     "id": "case-study-branding-for-deep-dimension-vr",
-    "kind": "case-study",
+    "kind": "caseStudy",
     "slug": "branding-for-deep-dimension-vr",
     "title": "Branding for Deep Dimension VR",
     "date": "2026-05-29T18:42:24",

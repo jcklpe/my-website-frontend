@@ -1499,7 +1499,7 @@ async function main() {
       doc: {
         schema: SCHEMA,
         id: `case-study-${cs.slug}`,
-        kind: 'case-study',
+        kind: 'caseStudy',
         slug: cs.slug,
         title: cs.title ?? '',
         ...(cs.date ? { date: cs.date } : {}),

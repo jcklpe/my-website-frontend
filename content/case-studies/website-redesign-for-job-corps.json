@@ -2,7 +2,7 @@
   "doc": {
     "schema": "content-graph/0.1",
     "id": "case-study-website-redesign-for-job-corps",
-    "kind": "case-study",
+    "kind": "caseStudy",
     "slug": "website-redesign-for-job-corps",
     "title": "Website Redesign for Job Corps",
     "date": "2026-05-29T18:43:24",

@@ -2,7 +2,7 @@
   "doc": {
     "schema": "content-graph/0.1",
     "id": "case-study-design-system-operations-at-uscis",
-    "kind": "case-study",
+    "kind": "caseStudy",
     "slug": "design-system-operations-at-uscis",
     "title": "Design System Operations at USCIS",
     "date": "2026-05-29T18:45:23",

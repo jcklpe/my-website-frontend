@@ -2,7 +2,7 @@
   "doc": {
     "schema": "content-graph/0.1",
     "id": "case-study-design-operations-for-lodestone-social",
-    "kind": "case-study",
+    "kind": "caseStudy",
     "slug": "design-operations-for-lodestone-social",
     "title": "Design Operations for Lodestone Social",
     "date": "2026-05-29T18:41:24",
