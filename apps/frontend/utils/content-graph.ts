@@ -128,7 +128,6 @@ const BLOCK_NAMES: Record<string, string> = {
   listItem: 'core/list-item',
   image: 'core/image',
   gallery: 'core/gallery',
-  megaGallery: 'my-website/mega-gallery',
   group: 'core/group',
   columns: 'core/columns',
   column: 'core/column',
@@ -137,7 +136,12 @@ const BLOCK_NAMES: Record<string, string> = {
   pullquote: 'core/pullquote',
   embed: 'core/embed',
   video: 'core/video',
-  mediaText: 'core/media-text',
+  audio: 'core/audio',
+  file: 'core/file',
+  table: 'core/table',
+  details: 'core/details',
+  accordion: 'core/accordion',
+  accordionItem: 'core/accordion-item',
   separator: 'core/separator',
   footnotes: 'core/footnotes',
 };
@@ -178,7 +182,9 @@ function hasClassToken(node: GraphNode | undefined, token: string): boolean {
 function isHorizontalGroup(node: GraphNode | undefined): boolean {
   return Boolean(
     node?.type === 'group' &&
-      (hasClassToken(node, 'is-layout-flex') ||
+      (node.style?.layout === 'horizontal' ||
+        node.style?.treatment === 'media-text' ||
+        hasClassToken(node, 'is-layout-flex') ||
         hasClassToken(node, 'is-style-timeline')),
   );
 }
@@ -429,14 +435,30 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
         return `<figure class="${classes('wp-block-gallery', align(node), 'has-nested-images', columns, cropped, className, 'is-layout-flex')}">\n${childHtml(node)}\n${caption}</figure>`;
       }
 
-      case 'megaGallery': {
-        const columns = Number(node.style?.columns ?? 3);
-        return `<div class="${classes('wp-block-my-website-mega-gallery', align(node), className)}" data-columns="${columns}">\n${childHtml(node)}\n</div>`;
-      }
-
       case 'group': {
         if (isHorizontalGroup(node)) {
-          return `<div class="${classes('wp-block-columns', align(node), className, 'is-layout-flex')}">\n${childHtml(node)}\n</div>`;
+          const treatmentCls =
+            node.style?.treatment === 'media-text'
+              ? 'is-treatment-media-text'
+              : '';
+          const mediaPosCls =
+            node.style?.mediaPosition === 'right'
+              ? 'has-media-on-the-right'
+              : '';
+          const vAlignCls =
+            node.style?.verticalAlignment === 'top'
+              ? 'are-vertically-aligned-top'
+              : node.style?.verticalAlignment === 'bottom'
+                ? 'are-vertically-aligned-bottom'
+                : node.style?.verticalAlignment === 'center'
+                  ? 'are-vertically-aligned-center'
+                  : '';
+          const surfaceCls =
+            typeof node.style?.backgroundColor === 'string' &&
+            node.style.backgroundColor
+              ? 'has-surface'
+              : '';
+          return `<div class="${classes('wp-block-columns', align(node), treatmentCls, mediaPosCls, vAlignCls, surfaceCls, className, 'is-layout-flex')}">\n${childHtml(node)}\n</div>`;
         }
         if (isHorizontalGroup(node.parent ? nodes[node.parent] : undefined)) {
           const width =
@@ -510,35 +532,98 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
         return `<figure class="${classes('wp-block-video', align(node), className)}"><video ${dims} controls src="${escapeHtml(toFrontendMediaUrl(asset.src))}"></video>${caption}</figure>`;
       }
 
-      case 'mediaText': {
+      case 'audio': {
         const asset = assets[node.asset as string];
-        const width = Number(node.style?.mediaWidth ?? 50);
-        const rightClass =
-          node.style?.mediaPosition === 'right' ? 'has-media-on-the-right' : '';
-        const stackedClass =
-          node.style?.isStackedOnMobile === false ? '' : 'is-stacked-on-mobile';
-        const verticalAlign =
-          node.style?.verticalAlignment === 'top'
-            ? 'is-vertically-aligned-top'
-            : node.style?.verticalAlignment === 'bottom'
-              ? 'is-vertically-aligned-bottom'
-              : '';
-        const bgColor =
-          typeof node.style?.backgroundColor === 'string' &&
-          node.style.backgroundColor
-            ? `;background-color:${escapeHtml(node.style.backgroundColor)}`
-            : '';
-        const media = asset
-          ? `<figure class="wp-block-media-text__media">${renderImgTag(asset)}</figure>`
+        if (!asset) return '';
+        const attrs = [
+          'controls=""',
+          `src="${escapeHtml(toFrontendMediaUrl(asset.src))}"`,
+          typeof node.style?.preload === 'string' && node.style.preload
+            ? `preload="${escapeHtml(node.style.preload)}"`
+            : '',
+          node.style?.loop ? 'loop=""' : '',
+          node.style?.muted ? 'muted=""' : '',
+        ]
+          .filter(Boolean)
+          .join(' ');
+        const caption = node.caption?.length
+          ? `<figcaption class="wp-element-caption">${inlineHtml(node.caption)}</figcaption>`
           : '';
-        return `<div class="${classes(
-          'wp-block-media-text',
-          align(node),
-          rightClass,
-          stackedClass,
-          verticalAlign,
-          className,
-        )}" style="grid-template-columns:${width}% auto${bgColor}">${media}<div class="wp-block-media-text__content">\n${childHtml(node)}\n</div></div>`;
+        return `<figure class="${classes('wp-block-audio', align(node), className)}"><audio ${attrs}></audio>${caption}</figure>`;
+      }
+
+      case 'file': {
+        const asset = assets[node.asset as string];
+        if (!asset) return '';
+        const url = toFrontendMediaUrl(asset.src);
+        const label = node.inline?.length
+          ? inlineHtml(node.inline)
+          : escapeHtml(url.split('/').pop() || 'Download');
+        const targetAttrs = node.openInNewTab
+          ? ' target="_blank" rel="noreferrer noopener"'
+          : '';
+        const buttonLabel =
+          typeof node.buttonLabel === 'string' && node.buttonLabel.trim()
+            ? node.buttonLabel
+            : 'Download';
+        const buttonHtml =
+          node.showDownloadButton === false
+            ? ''
+            : `<a href="${escapeHtml(url)}" class="wp-block-file__button wp-element-button" download=""${targetAttrs}>${escapeHtml(buttonLabel)}</a>`;
+        return `<div class="${classes('wp-block-file', align(node), className)}"><a href="${escapeHtml(url)}"${targetAttrs}>${label}</a>${buttonHtml}</div>`;
+      }
+
+      case 'table': {
+        type TableCell = { inline?: Span[]; tag?: string; align?: string };
+        type TableRow = { cells?: TableCell[] };
+        const renderSection = (
+          tag: 'thead' | 'tbody' | 'tfoot',
+          rows: TableRow[] | undefined,
+          defaultCellTag: 'th' | 'td',
+        ) => {
+          if (!rows?.length) return '';
+          const rowHtml = rows
+            .map((row) => {
+              const cellsHtml = (row.cells ?? [])
+                .map((cell) => {
+                  const cellTag = cell.tag === 'th' ? 'th' : defaultCellTag;
+                  const alignAttr = cell.align
+                    ? ` class="has-text-align-${escapeHtml(cell.align)}" data-align="${escapeHtml(cell.align)}"`
+                    : '';
+                  return `<${cellTag}${alignAttr}>${inlineHtml(cell.inline ?? [])}</${cellTag}>`;
+                })
+                .join('');
+              return `<tr>${cellsHtml}</tr>`;
+            })
+            .join('');
+          return `<${tag}>${rowHtml}</${tag}>`;
+        };
+        const headHtml = renderSection('thead', node.head as TableRow[] | undefined, 'th');
+        const bodyHtml = renderSection('tbody', (node.body as TableRow[] | undefined) ?? [], 'td');
+        const footHtml = renderSection('tfoot', node.foot as TableRow[] | undefined, 'td');
+        const fixedCls = node.style?.fixedLayout ? 'has-fixed-layout' : '';
+        const stripesCls = node.style?.stripes ? 'is-style-stripes' : '';
+        const caption = node.caption?.length
+          ? `<figcaption class="wp-element-caption">${inlineHtml(node.caption)}</figcaption>`
+          : '';
+        return `<figure class="${classes('wp-block-table', align(node), stripesCls, className)}"><table class="${fixedCls}">${headHtml}${bodyHtml}${footHtml}</table>${caption}</figure>`;
+      }
+
+      case 'details': {
+        const openAttr = node.open ? ' open=""' : '';
+        return `<details class="${classes('wp-block-details', align(node), className)}"${openAttr}><summary>${inlineHtml(node.inline)}</summary>\n${childHtml(node)}\n</details>`;
+      }
+
+      case 'accordion': {
+        const autoclose = Boolean(node.autoclose);
+        const ctx = escapeHtml(JSON.stringify({ autoclose, accordionItems: [] }));
+        return `<div data-wp-context="${ctx}" data-wp-interactive="core/accordion" role="group" class="${classes('wp-block-accordion', align(node), className)}">\n${childHtml(node)}\n</div>`;
+      }
+
+      case 'accordionItem': {
+        const openCls = node.open ? 'is-open' : '';
+        const level = Math.min(Math.max(Number(node.level ?? 3), 2), 6);
+        return `<div class="${classes('wp-block-accordion-item', openCls, className)}"><h${level} class="wp-block-accordion-heading"><button type="button" class="wp-block-accordion-heading__toggle" aria-expanded="${node.open ? 'true' : 'false'}"><span class="wp-block-accordion-heading__toggle-title">${inlineHtml(node.inline)}</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h${level}><div class="wp-block-accordion-panel">\n${childHtml(node)}\n</div></div>`;
       }
 
       case 'separator':
@@ -580,9 +665,26 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
         ...(node.type === 'code' && node.language
           ? { language: node.language }
           : {}),
+        ...(node.type === 'accordion'
+          ? { autoclose: Boolean(node.autoclose) }
+          : {}),
       },
       renderedHtml: html(node),
     });
+    if (node.type === 'accordionItem') {
+      const panelClientId = `${node.id}__panel`;
+      blocks.push({
+        name: 'core/accordion-panel',
+        clientId: panelClientId,
+        parentClientId: node.id,
+        attributes: {},
+        renderedHtml: '',
+      });
+      for (const child of node.children ?? []) {
+        visit(child, panelClientId);
+      }
+      return;
+    }
     for (const child of node.children ?? []) {
       visit(child, node.id);
     }

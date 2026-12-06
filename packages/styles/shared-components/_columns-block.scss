@@ -13,10 +13,31 @@
   // border-box ensures padding-inline on alignfull doesn't add to width:100vw
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  grid-template-columns: var(
+    --columns-template,
+    repeat(auto-fit, minmax(min(18rem, 100%), 1fr))
+  );
   gap: var(--space-5);
   width: 100%;
   background: var(--underlap-matte-color, transparent);
+
+  &.is-treatment-media-text {
+    align-items: center;
+    gap: var(--space-6);
+
+    &.has-surface {
+      padding: var(--space-5);
+      background: var(--media-text-surface, transparent);
+    }
+
+    &.has-media-on-the-right {
+      direction: rtl;
+
+      > * {
+        direction: ltr;
+      }
+    }
+  }
 
   @include mixins.width-alignment(default);
 
@@ -112,6 +133,10 @@
 @mixin columns-phone-stack {
   @include mixins.breakpoint(phone) {
     grid-template-columns: 1fr;
+
+    &.is-treatment-media-text.has-media-on-the-right {
+      direction: ltr;
+    }
 
     // alignwide and alignfull both reach the viewport edge on phone
     // (the wide track equals full on the phone grid). Add a gutter so

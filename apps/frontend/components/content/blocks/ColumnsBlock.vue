@@ -27,10 +27,27 @@
         candidateBlock.parentClientId === props.block.clientId,
     ),
   );
+  const columnsStyle = computed(() => {
+    const style: Record<string, string> = {};
+    const widths = columns.value.map((col) => {
+      const w = col.attributes?.width;
+      return typeof w === 'string' && w.trim() ? w.trim() : null;
+    });
+    if (widths.some(Boolean)) {
+      style['--columns-template'] = widths
+        .map((w) => w ?? 'minmax(0, 1fr)')
+        .join(' ');
+    }
+    const bg = props.block.attributes?.backgroundColor;
+    if (typeof bg === 'string' && bg.trim()) {
+      style['--media-text-surface'] = bg.trim();
+    }
+    return style;
+  });
 </script>
 
 <template>
-  <section class="columns-block" :class="sectionClass">
+  <section class="columns-block" :class="sectionClass" :style="columnsStyle">
     <ColumnBlock
       v-for="column in columns"
       :key="column.clientId"

@@ -9,7 +9,7 @@ Continues from: docs/archive/wcag-seo2.md
 ## Why This Exists
 The accessibility audit found meaningful images with empty alternatives, but writing descriptions before deciding which case studies survive would spend effort on content that may be dropped. The current site also contains formatting damage from Medium and Notion migrations. These are editorial lifecycle questions rather than renderer defects, so they need a visible home that future agents can discover without bloating the WCAG spike.
 
-Google Drive `LifeOS/writing/current-drafts/case-studies/` contains source folders for USCIS, VA Research, Deep Dimension, Lodestone, LifeOS, Travis County, and Job Corps. Its `drafts/` folder currently contains working files for Travis County, Job Corps, VA Research, and LifeOS. These drafts and source folders are research context; WordPress remains the public CMS, and no Drive draft becomes canonical merely because an LLM helped produce it.
+Private case-study drafts and portfolio sources live together in the external workspace selected by the ignored `.reference-paths.local.json` configuration (`caseStudies`); `uscisArchive` identifies the USCIS source collection. These files are research and editorial context. WordPress remains the public CMS; local drafts are not published versions.
 
 ## Scope And Sequence
 Start with an inventory that maps every public Page, writing post, and case study to its CMS record, public route, source provenance, and any corresponding Drive material. Give each case study an explicit retain, rework, remove/unpublish, or undecided disposition before substantial copy repair or alt-text drafting.

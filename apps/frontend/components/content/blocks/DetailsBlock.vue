@@ -22,6 +22,9 @@
       extractAttribute(details.value?.attributes, 'class'),
     ),
   );
+  const isOpenByDefault = computed(() =>
+    /\bopen(?:=["'][^"']*["'])?(?=\s|>|$)/i.test(details.value?.attributes ?? ''),
+  );
   const summaryHtml = computed(() =>
     extractElementInnerHtml(props.block.renderedHtml, 'summary'),
   );
@@ -44,7 +47,7 @@
 </script>
 
 <template>
-  <details v-if="details" :class="detailsClass">
+  <details v-if="details" :class="detailsClass" :open="isOpenByDefault || undefined">
     <summary v-if="summaryHtml" v-html="summaryHtml" />
     <div v-if="panelHtml" class="details-panel" v-html="panelHtml" />
   </details>

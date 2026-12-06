@@ -15,17 +15,26 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { JSDOM } = require('/Users/aslan/work/tailless/app/node_modules/jsdom');
+const { JSDOM } = require('/Users/aslan/work/tailless/tail-editor/app/node_modules/jsdom');
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '..');
-const uploadsRoot = path.join(repoRoot, 'apps/cms/wp-content/uploads');
-const contentRoot = path.join(repoRoot, 'content');
+const outArgIdx = process.argv.indexOf('--out');
+const cliOutDir = outArgIdx !== -1 ? process.argv[outArgIdx + 1] : undefined;
+const uploadsRoot =
+  process.env.WP_UPLOADS_DIR ||
+  path.join(repoRoot, 'apps/cms/wp-content/uploads');
+const contentRoot = path.resolve(
+  cliOutDir || process.env.CONTENT_OUT_DIR || path.join(repoRoot, '../content'),
+);
 const mediaRoot = path.join(contentRoot, 'media');
-const taillessBin = '/Users/aslan/work/tailless/target/debug/tailless';
+const taillessBin =
+  process.env.TAILLESS_CLI_BIN ||
+  '/Users/aslan/work/tailless/tailless-core/target/debug/tailless-cli';
 
 const graphqlEndpoint =
   process.env.WP_GRAPHQL_URL || 'http://127.0.0.1:8080/graphql';
+const graphqlOrigin = new URL(graphqlEndpoint).origin;
 
 const INTERNAL_HOSTS = new Set([
   'my-website.localhost',
@@ -148,8 +157,23 @@ async function copyUpload(rawUrl) {
       return targetMediaSrc;
     }
   } catch {
-    missingMedia.add(relPath);
+    // Fall through to HTTP fetch (used by cms_dev container volume).
   }
+
+  try {
+    const mediaResp = await fetch(`${graphqlOrigin}/wp-content/uploads/${relPath}`);
+    if (mediaResp.ok) {
+      const buf = Buffer.from(await mediaResp.arrayBuffer());
+      await mkdir(path.dirname(localDest), { recursive: true });
+      await writeFile(localDest, buf);
+      copiedMedia.set(relPath, localDest);
+      return targetMediaSrc;
+    }
+  } catch {
+    // Ignore and mark missing below.
+  }
+
+  missingMedia.add(relPath);
   return targetMediaSrc;
 }
 
@@ -1143,25 +1167,318 @@ function makeDocContext(docSlug) {
             ?.trim();
           const style = {
             ...(alignCls ? { align: alignCls.replace(/^align/, '') } : {}),
+            layout: 'horizontal',
+            treatment: 'media-text',
             mediaPosition,
-            ...(mediaWidth ? { mediaWidth } : {}),
             ...(verticalAlignment ? { verticalAlignment } : {}),
             ...(isStackedOnMobile ? { isStackedOnMobile: true } : {}),
             ...(bgMatch ? { backgroundColor: bgMatch } : {}),
           };
-          const id = allocNodeId('mediaText', 'media-text');
+          const id = allocNodeId('group', 'media-text');
+          const mediaColId = allocNodeId('group', 'media');
+          const contentColId = allocNodeId('group', 'content');
+          const mediaColChildren = [];
+          const contentColChildren = [];
+          nodes[id] = {
+            id,
+            type: 'group',
+            style,
+            ...(parentId ? { parent: parentId } : {}),
+            children: [mediaColId, contentColId],
+          };
+          nodes[mediaColId] = {
+            id: mediaColId,
+            type: 'group',
+            ...(mediaWidth ? { style: { width: `${mediaWidth}%` } } : {}),
+            parent: id,
+            children: mediaColChildren,
+          };
+          if (assetId) {
+            const imgId = allocNodeId('image', 'media');
+            nodes[imgId] = {
+              id: imgId,
+              type: 'image',
+              asset: assetId,
+              parent: mediaColId,
+            };
+            mediaColChildren.push(imgId);
+          }
+          nodes[contentColId] = {
+            id: contentColId,
+            type: 'group',
+            parent: id,
+            children: contentColChildren,
+          };
+          for (const childBlock of wpChildren) {
+            const cid = await convertBlock(childBlock, contentColId);
+            if (cid) contentColChildren.push(cid);
+          }
+          return id;
+        }
+
+        case 'core/table': {
+          const figure = body.querySelector('figure');
+          const table = figure?.querySelector('table') ?? body.querySelector('table');
+          const classes = stripWpBlockClasses(
+            classListFrom(figure),
+            'wp-block-table',
+          );
+          const alignCls = classes.find((c) => c.startsWith('align'));
+          const tableClasses = classListFrom(table);
+          const extraClasses = classes.filter((c) => !c.startsWith('align'));
+          const parseSection = async (sel) => {
+            const rows = [];
+            for (const tr of table?.querySelectorAll(`:scope > ${sel} > tr`) ?? []) {
+              const cells = [];
+              for (const cellEl of tr.querySelectorAll(':scope > th, :scope > td')) {
+                const tag = cellEl.tagName.toLowerCase();
+                const cellAlignCls = classListFrom(cellEl).find((c) =>
+                  c.startsWith('has-text-align-'),
+                );
+                const cellAlign =
+                  cellEl.getAttribute('data-align') ||
+                  cellAlignCls?.replace(/^has-text-align-/, '');
+                const inline = await extractInlineSpans(cellEl);
+                cells.push({
+                  inline,
+                  ...(tag === 'th' ? { tag: 'th' } : {}),
+                  ...(cellAlign ? { align: cellAlign } : {}),
+                });
+              }
+              rows.push({ cells });
+            }
+            return rows;
+          };
+          const head = await parseSection('thead');
+          const parsedBody = await parseSection('tbody');
+          const foot = await parseSection('tfoot');
+          const figcap = figure?.querySelector(':scope > figcaption');
+          const caption = figcap ? await extractInlineSpans(figcap) : undefined;
+          const style = {
+            ...(alignCls ? { align: alignCls.replace(/^align/, '') } : {}),
+            ...(tableClasses.includes('has-fixed-layout')
+              ? { fixedLayout: true }
+              : {}),
+            ...(extraClasses.includes('is-style-stripes')
+              ? { stripes: true }
+              : {}),
+            ...(extraClasses.filter((c) => c !== 'is-style-stripes').length
+              ? {
+                  className: extraClasses
+                    .filter((c) => c !== 'is-style-stripes')
+                    .join(' '),
+                }
+              : {}),
+          };
+          const id = allocNodeId('table', 'table');
+          nodes[id] = {
+            id,
+            type: 'table',
+            ...(head.length ? { head } : {}),
+            body: parsedBody,
+            ...(foot.length ? { foot } : {}),
+            ...(caption?.length ? { caption } : {}),
+            ...(Object.keys(style).length ? { style } : {}),
+            ...(parentId ? { parent: parentId } : {}),
+          };
+          return id;
+        }
+
+        case 'core/audio': {
+          const figure = body.querySelector('figure');
+          const audioEl =
+            figure?.querySelector('audio') ?? body.querySelector('audio');
+          const rawSrc =
+            audioEl?.getAttribute('src') ??
+            audioEl?.querySelector('source')?.getAttribute('src') ??
+            '';
+          const src = await copyUpload(rawSrc);
+          const assetId = src
+            ? registerAsset('audio', { src, alt: '', kind: 'audio' })
+            : null;
+          const classes = stripWpBlockClasses(
+            classListFrom(figure),
+            'wp-block-audio',
+          );
+          const alignCls = classes.find((c) => c.startsWith('align'));
+          const extraClasses = classes.filter((c) => !c.startsWith('align'));
+          const figcap = figure?.querySelector(':scope > figcaption');
+          const caption = figcap ? await extractInlineSpans(figcap) : undefined;
+          const preload = audioEl?.getAttribute('preload');
+          const style = {
+            ...(alignCls ? { align: alignCls.replace(/^align/, '') } : {}),
+            ...(preload ? { preload } : {}),
+            ...(audioEl?.hasAttribute('loop') ? { loop: true } : {}),
+            ...(audioEl?.hasAttribute('muted') ? { muted: true } : {}),
+            ...(extraClasses.length ? { className: extraClasses.join(' ') } : {}),
+          };
+          const id = allocNodeId('audio', 'audio');
+          nodes[id] = {
+            id,
+            type: 'audio',
+            ...(assetId ? { asset: assetId } : {}),
+            ...(caption?.length ? { caption } : {}),
+            ...(Object.keys(style).length ? { style } : {}),
+            ...(parentId ? { parent: parentId } : {}),
+          };
+          return id;
+        }
+
+        case 'core/file': {
+          const div = body.querySelector('div');
+          const anchors = [...(div ?? body).querySelectorAll('a')];
+          const primary =
+            anchors.find((a) => !a.classList.contains('wp-block-file__button')) ??
+            anchors[0];
+          const button = anchors.find((a) =>
+            a.classList.contains('wp-block-file__button'),
+          );
+          const rawHref = primary?.getAttribute('href') ?? button?.getAttribute('href') ?? '';
+          const src = rawHref ? await copyUpload(rawHref) : '';
+          const assetId = src
+            ? registerAsset('file', { src, alt: '', kind: 'file' })
+            : null;
+          const inline = primary ? await extractInlineSpans(primary) : [];
+          const classes = stripWpBlockClasses(
+            classListFrom(div),
+            'wp-block-file',
+          );
+          const alignCls = classes.find((c) => c.startsWith('align'));
+          const extraClasses = classes.filter((c) => !c.startsWith('align'));
+          const style = {
+            ...(alignCls ? { align: alignCls.replace(/^align/, '') } : {}),
+            ...(extraClasses.length ? { className: extraClasses.join(' ') } : {}),
+          };
+          const buttonLabel = button?.textContent?.trim();
+          const openInNewTab = primary?.getAttribute('target') === '_blank';
+          const id = allocNodeId(
+            'file',
+            inline.map((s) => s.text || '').join('') || 'file',
+          );
+          nodes[id] = {
+            id,
+            type: 'file',
+            ...(assetId ? { asset: assetId } : {}),
+            ...(inline.length ? { inline } : {}),
+            ...(button ? { buttonLabel: buttonLabel || 'Download' } : { showDownloadButton: false }),
+            ...(openInNewTab ? { openInNewTab: true } : {}),
+            ...(Object.keys(style).length ? { style } : {}),
+            ...(parentId ? { parent: parentId } : {}),
+          };
+          return id;
+        }
+
+        case 'core/details': {
+          const detailsEl = body.querySelector('details');
+          const summaryEl = detailsEl?.querySelector(':scope > summary');
+          const inline = summaryEl ? await extractInlineSpans(summaryEl) : [];
+          const classes = stripWpBlockClasses(
+            classListFrom(detailsEl),
+            'wp-block-details',
+          );
+          const alignCls = classes.find((c) => c.startsWith('align'));
+          const extraClasses = classes.filter((c) => !c.startsWith('align'));
+          const style = {
+            ...(alignCls ? { align: alignCls.replace(/^align/, '') } : {}),
+            ...(extraClasses.length ? { className: extraClasses.join(' ') } : {}),
+          };
+          const id = allocNodeId(
+            'details',
+            inline.map((s) => s.text || '').join('') || 'details',
+          );
           const children = [];
           nodes[id] = {
             id,
-            type: 'mediaText',
-            ...(assetId ? { asset: assetId } : {}),
-            style,
+            type: 'details',
+            inline,
+            ...(detailsEl?.hasAttribute('open') ? { open: true } : {}),
+            ...(Object.keys(style).length ? { style } : {}),
             ...(parentId ? { parent: parentId } : {}),
             children,
           };
           for (const childBlock of wpChildren) {
             const cid = await convertBlock(childBlock, id);
             if (cid) children.push(cid);
+          }
+          if (!children.length && detailsEl) {
+            for (const el of detailsEl.children) {
+              if (el.tagName?.toLowerCase() === 'summary') continue;
+              if (el.tagName?.toLowerCase() === 'p') {
+                const pInline = await extractInlineSpans(el);
+                if (pInline.length) {
+                  const pid = allocNodeId('p', pInline.map((s) => s.text || '').join(''));
+                  nodes[pid] = { id: pid, type: 'paragraph', inline: pInline, parent: id };
+                  children.push(pid);
+                }
+              }
+            }
+          }
+          return id;
+        }
+
+        case 'core/accordion': {
+          const div = body.querySelector('div');
+          const classes = stripWpBlockClasses(
+            classListFrom(div),
+            'wp-block-accordion',
+          );
+          const alignCls = classes.find((c) => c.startsWith('align'));
+          const extraClasses = classes.filter((c) => !c.startsWith('align'));
+          let autoclose = Boolean(block.attributes?.autoclose);
+          const ctxAttr = div?.getAttribute('data-wp-context');
+          if (ctxAttr) {
+            try {
+              const ctx = JSON.parse(ctxAttr);
+              if (typeof ctx.autoclose === 'boolean') autoclose = ctx.autoclose;
+            } catch {
+              // ignore malformed WP interactivity JSON
+            }
+          }
+          const style = {
+            ...(alignCls ? { align: alignCls.replace(/^align/, '') } : {}),
+            ...(extraClasses.length ? { className: extraClasses.join(' ') } : {}),
+          };
+          const id = allocNodeId('accordion', 'accordion');
+          const children = [];
+          nodes[id] = {
+            id,
+            type: 'accordion',
+            ...(autoclose ? { autoclose: true } : {}),
+            ...(Object.keys(style).length ? { style } : {}),
+            ...(parentId ? { parent: parentId } : {}),
+            children,
+          };
+          for (const childBlock of wpChildren) {
+            if (childBlock.name !== 'core/accordion-item') continue;
+            const itemDom = new JSDOM(`<body>${childBlock.renderedHtml ?? ''}</body>`).window.document.body;
+            const itemKids = byParent.get(childBlock.clientId) ?? [];
+            const headingChild = itemKids.find((k) => k.name === 'core/accordion-heading');
+            const panelChild = itemKids.find((k) => k.name === 'core/accordion-panel');
+            const headingDom = headingChild
+              ? new JSDOM(`<body>${headingChild.renderedHtml ?? ''}</body>`).window.document.body
+              : itemDom;
+            const titleEl =
+              headingDom.querySelector('.wp-block-accordion-heading__toggle-title') ??
+              headingDom.querySelector('button');
+            const inline = titleEl ? await extractInlineSpans(titleEl) : [];
+            const itemId = allocNodeId(
+              'accordionItem',
+              inline.map((s) => s.text || '').join('') || 'item',
+            );
+            const itemChildren = [];
+            nodes[itemId] = {
+              id: itemId,
+              type: 'accordionItem',
+              inline,
+              parent: id,
+              children: itemChildren,
+            };
+            const panelBlocks = panelChild ? (byParent.get(panelChild.clientId) ?? []) : [];
+            for (const pb of panelBlocks) {
+              const cid = await convertBlock(pb, itemId);
+              if (cid) itemChildren.push(cid);
+            }
+            children.push(itemId);
           }
           return id;
         }
