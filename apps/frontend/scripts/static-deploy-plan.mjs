@@ -2,6 +2,8 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { resolveContentMediaDir } from './content-dir.mjs';
+
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const frontendDir = path.resolve(scriptDir, '..');
 const repoRoot = path.resolve(frontendDir, '../..');
@@ -503,7 +505,7 @@ async function buildMediaPlan({ config, uploadReferences }) {
     const relativeUploadPath = getUploadRelativePath(reference.url);
     const candidatePaths = [
       safeResolve(localRoot, relativeUploadPath),
-      safeResolve(path.join(repoRoot, 'content/media'), relativeUploadPath),
+      safeResolve(resolveContentMediaDir(repoRoot), relativeUploadPath),
     ].filter(Boolean);
     let localPath = candidatePaths[0] ?? null;
     let localFile = null;

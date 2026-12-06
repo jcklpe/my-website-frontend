@@ -1,8 +1,10 @@
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
+import { resolveContentDir } from './scripts/content-dir.mjs';
 import { discoverStaticRoutes } from './scripts/static-routes.mjs';
 
 const rootDir = fileURLToPath(new URL('../../', import.meta.url));
+const contentDir = resolveContentDir(rootDir);
 const shouldDiscoverStaticRoutes = process.env.NUXT_STATIC_GENERATE === '1';
 const staticDeployConfig = readStaticDeployConfig();
 const phonePreview = process.env.NUXT_PHONE_PREVIEW === '1';
@@ -53,8 +55,12 @@ export default defineNuxtConfig({
       pathPrefix: false,
     },
   ],
+  alias: {
+    '#content': contentDir,
+  },
   css: ['photoswipe/style.css', '~/assets/scss/main.scss'],
   runtimeConfig: {
+    contentDir,
     phonePreview,
     wordpressGraphqlUrl,
     devWordpressGraphqlUrl: qaWordpressGraphqlUrl,
@@ -98,7 +104,7 @@ export default defineNuxtConfig({
   vite: {
     server: {
       fs: {
-        allow: [rootDir],
+        allow: [rootDir, contentDir],
       },
     },
     css: {

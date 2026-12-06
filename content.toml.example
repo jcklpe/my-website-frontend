@@ -1,0 +1,2 @@
+# Copy to content.toml (gitignored) to override where the frontend reads content graphs and media.
+content_dir = "./content"

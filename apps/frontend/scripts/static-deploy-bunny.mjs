@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveContentMediaDir } from './content-dir.mjs';
 import {
   applyReleaseRetention,
   captureVerifiedRelease,
@@ -908,7 +909,7 @@ async function buildMediaPlan(files, { config, outputDir }) {
     const relativeUploadPath = reference.relativeUploadPath;
     const candidatePaths = [
       safeResolve(localRoot, relativeUploadPath),
-      safeResolve(path.join(repoRoot, 'content/media'), relativeUploadPath),
+      safeResolve(resolveContentMediaDir(repoRoot), relativeUploadPath),
     ].filter(Boolean);
     let localPath = candidatePaths[0] ?? null;
     let localFile = null;

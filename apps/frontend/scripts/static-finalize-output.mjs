@@ -8,6 +8,7 @@ import {
 } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveContentMediaDir } from './content-dir.mjs';
 import { discoverStaticRoutes } from './static-routes.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -19,7 +20,7 @@ const clientAssetsDir = path.join(
   '.nuxt-static/frontend/dist/client',
 );
 const publicAssetsDir = path.join(frontendDir, 'public');
-const contentMediaDir = path.join(repoRoot, 'content/media');
+const contentMediaDir = resolveContentMediaDir(repoRoot);
 
 const textExtensions = new Set(['.css', '.html', '.js', '.json']);
 const localAssetPrefixes = [

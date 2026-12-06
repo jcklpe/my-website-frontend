@@ -21,19 +21,19 @@ import {
 } from '~/utils/content-graph';
 
 const postModules = import.meta.glob<ContentGraph>(
-  '../../../content/posts/*.json',
+  '#content/posts/*.json',
   { import: 'default' },
 );
 const caseStudyModules = import.meta.glob<ContentGraph>(
-  '../../../content/case-studies/*.json',
+  '#content/case-studies/*.json',
   { import: 'default' },
 );
 const pageModules = import.meta.glob<ContentGraph>(
-  '../../../content/pages/*.json',
+  '#content/pages/*.json',
   { import: 'default' },
 );
 const siteSettingsModules = import.meta.glob<SiteSettingsFile>(
-  '../../../content/site-settings.json',
+  '#content/site-settings.json',
   { import: 'default', eager: true },
 );
 
@@ -63,8 +63,20 @@ async function readDevJsonFromDisk<T>(modulePath: string): Promise<T> {
   const repoRoot = cwd.endsWith(path.join('apps', 'frontend'))
     ? path.resolve(cwd, '../..')
     : cwd;
-  const cleanRel = modulePath.replace(/^(?:\.\.\/)+/, '');
-  const absPath = path.resolve(repoRoot, cleanRel);
+  let contentRoot = path.join(repoRoot, 'content');
+  try {
+    const cfgDir = useRuntimeConfig().contentDir;
+    if (typeof cfgDir === 'string' && cfgDir.trim()) {
+      contentRoot = cfgDir;
+    }
+  } catch {
+    // Fallback to repoRoot/content outside Nuxt setup.
+  }
+  const match = /(?:posts|case-studies|pages)\/[^/]+\.json$|site-settings\.json$/.exec(
+    modulePath,
+  );
+  const rel = match ? match[0] : modulePath.replace(/^(?:\.\.\/)+content\//, '');
+  const absPath = path.resolve(contentRoot, rel);
   return JSON.parse(await fs.readFile(absPath, 'utf8')) as T;
 }
 

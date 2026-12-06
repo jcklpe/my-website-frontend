@@ -27,22 +27,17 @@ const MIME_TYPES: Record<string, string> = {
 };
 
 function resolveMediaRoot(): string {
-  const candidates = [
-    path.resolve(process.cwd(), 'content/media'),
-    path.resolve(process.cwd(), '../../content/media'),
-  ];
-
-  for (const candidate of candidates) {
-    if (candidate.endsWith(path.join('content', 'media'))) {
-      // Prefer repo root when invoked from apps/frontend
-      if (process.cwd().endsWith(path.join('apps', 'frontend'))) {
-        return candidates[1]!;
-      }
-      return candidates[0]!;
+  try {
+    const contentDir = useRuntimeConfig().contentDir;
+    if (typeof contentDir === 'string' && contentDir.trim()) {
+      return path.resolve(contentDir, 'media');
     }
+  } catch {
+    // Fall back to process.cwd() relative paths if outside Nitro request setup.
   }
-
-  return candidates[0]!;
+  return process.cwd().endsWith(path.join('apps', 'frontend'))
+    ? path.resolve(process.cwd(), '../../content/media')
+    : path.resolve(process.cwd(), 'content/media');
 }
 
 export default defineEventHandler(async (event) => {

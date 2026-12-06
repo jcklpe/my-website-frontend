@@ -121,3 +121,4 @@ report/
 
 # Local paths only; actual context/reference locations are not public configuration.
 /.reference-paths.local.json
+/content.toml

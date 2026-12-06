@@ -2,9 +2,11 @@ import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { resolveContentDir } from './content-dir.mjs';
+
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '../../..');
-const contentRoot = path.join(repoRoot, 'content');
+const contentRoot = resolveContentDir(repoRoot);
 
 const fixedRoutes = ['/', '/about', '/now', '/side-projects', '/writing'];
 
