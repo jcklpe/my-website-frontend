@@ -15,9 +15,11 @@ import {
   compileContentGraph,
   formatAssetSrcSet,
   renderSpansToHtml,
+  resolveLinkHref,
   toFrontendMediaUrl,
   type ContentGraph,
   type SiteSettingsFile,
+  type Span,
 } from '~/utils/content-graph';
 
 const postModules = import.meta.glob<ContentGraph>(
@@ -274,34 +276,128 @@ function getPageSlugFromUri(uri: string): string {
   return trimmed.split('/').at(-1) ?? trimmed;
 }
 
+function plainTextFromSpans(spans: Span[] = []): string {
+  return spans
+    .map((span) =>
+      'text' in span && typeof span.text === 'string'
+        ? span.text
+        : 'label' in span && typeof span.label === 'string'
+          ? span.label
+          : '',
+    )
+    .join('')
+    .replace(/\u00a0/g, ' ')
+    .trim();
+}
+
+function findGroupByRole(
+  graph: ContentGraph | null,
+  role: string,
+): { children?: string[]; style?: Record<string, unknown> } | null {
+  if (!graph) return null;
+  for (const id of graph.doc.children ?? []) {
+    const node = graph.nodes[id];
+    if (node?.type === 'group' && node.style?.role === role) {
+      return node;
+    }
+  }
+  for (const node of Object.values(graph.nodes)) {
+    if (node.type === 'group' && node.style?.role === role) {
+      return node;
+    }
+  }
+  return null;
+}
+
 export async function queryHomePageContentFromContent(): Promise<HomePageContent> {
   const loader = findModuleBySlug(pageModules, 'home');
   const graph = loader ? await loader() : null;
   const doc = graph?.doc;
 
-  const quickLinks = normalizeSiteLinks(doc?.quickLinks);
-  const employerTestimonials = (doc?.employerTestimonials ?? [])
-    .map((item) => ({
-      quote: stripHtmlTags(item.quote),
-      name: stripHtmlTags(item.name),
-      role: stripHtmlTags(item.role),
-      organization: stripHtmlTags(item.organization),
-    }))
+  const heroGroup = findGroupByRole(graph, 'hero');
+  const testimonialsGroup = findGroupByRole(graph, 'testimonials');
+  const sideProjectsGroup = findGroupByRole(graph, 'side-projects');
+
+  let heroTaglineFromGroup = '';
+  let heroAssetFromGroup: (typeof graph extends null ? never : NonNullable<typeof graph>['assets'][string]) | null =
+    null;
+  const quickLinksFromGroup: Array<{ label: string; url: string }> = [];
+
+  for (const childId of heroGroup?.children ?? []) {
+    const node = graph?.nodes[childId];
+    if (!node) continue;
+    if (node.type === 'image' && !heroAssetFromGroup) {
+      const assetId = typeof node.asset === 'string' ? node.asset : '';
+      heroAssetFromGroup = (assetId && graph?.assets[assetId]) || null;
+    } else if (node.type === 'paragraph' && !heroTaglineFromGroup) {
+      heroTaglineFromGroup = plainTextFromSpans(node.inline);
+    } else if (node.type === 'repeater') {
+      const items = Array.isArray(node.items) ? (node.items as Record<string, unknown>[]) : [];
+      for (const item of items) {
+        const label = String(item.label ?? item.title ?? '').trim();
+        const url = resolveLinkHref(item.link ?? item.url);
+        if (label && url) {
+          quickLinksFromGroup.push({ label, url });
+        }
+      }
+    }
+  }
+
+  const testimonialsFromGroup = (testimonialsGroup?.children ?? [])
+    .map((childId) => graph?.nodes[childId])
+    .filter(
+      (node): node is NonNullable<typeof node> =>
+        Boolean(node && node.type === 'group' && node.contract === 'testimonial'),
+    )
+    .map((node) => {
+      const quoteText = (node.children ?? [])
+        .map((id) => graph?.nodes[id])
+        .filter((child): child is NonNullable<typeof child> => Boolean(child))
+        .map((child) => plainTextFromSpans(child.inline))
+        .filter(Boolean)
+        .join('\n\n');
+      const fields = (node.fields ?? {}) as Record<string, unknown>;
+      return {
+        quote: stripHtmlTags(quoteText),
+        name: stripHtmlTags(String(fields.name ?? '')),
+        role: stripHtmlTags(String(fields.role ?? '')),
+        organization: stripHtmlTags(String(fields.organization ?? '')),
+      };
+    })
     .filter((item) => Boolean(item.quote) && Boolean(item.name));
 
+  let sideProjectsHeadingFromGroup = '';
+  for (const childId of sideProjectsGroup?.children ?? []) {
+    const node = graph?.nodes[childId];
+    if (node && (node.type === 'heading' || node.type === 'paragraph')) {
+      const text = plainTextFromSpans(node.inline);
+      if (text) {
+        sideProjectsHeadingFromGroup = text;
+        break;
+      }
+    }
+  }
+
+  const quickLinks = normalizeSiteLinks(quickLinksFromGroup);
+  const employerTestimonials = testimonialsFromGroup;
+
+  const groupTexture = testimonialsGroup?.style?.texture as
+    | TestimonialsTexture
+    | undefined;
   const rawTexture =
-    doc?.testimonialsTexture ?? doc?.homepageTestimonialsTexture;
+    groupTexture ?? doc?.testimonialsTexture ?? doc?.homepageTestimonialsTexture;
   const testimonialsTexture: TestimonialsTexture =
     rawTexture && VALID_TEXTURES.has(rawTexture) ? rawTexture : 'dots';
 
   const heroAsset =
-    doc?.heroPortrait && graph?.assets[doc.heroPortrait]
+    heroAssetFromGroup ??
+    (doc?.heroPortrait && graph?.assets[doc.heroPortrait]
       ? graph.assets[doc.heroPortrait]
-      : null;
+      : null);
 
   return {
     aboutTagline:
-      stripHtmlTags(doc?.aboutTagline) ||
+      stripHtmlTags(heroTaglineFromGroup || doc?.aboutTagline) ||
       'This is the website of Aslan French, design technologist and researcher.',
     quickLinks: quickLinks.length
       ? quickLinks
@@ -315,7 +411,9 @@ export async function queryHomePageContentFromContent(): Promise<HomePageContent
     testimonialsTexture,
     sideProjectsHeading:
       stripHtmlTags(
-        doc?.sideProjectsHeading ?? doc?.homepageSideProjectsHeading,
+        sideProjectsHeadingFromGroup ||
+          doc?.sideProjectsHeading ||
+          doc?.homepageSideProjectsHeading,
       ) || 'Experiments, prototypes, and smaller builds.',
     heroPortrait: heroAsset ? toFrontendMediaUrl(heroAsset.src) : null,
     heroPortraitSrcSet: heroAsset ? formatAssetSrcSet(heroAsset) || null : null,

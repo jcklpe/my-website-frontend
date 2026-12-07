@@ -51,6 +51,12 @@ export const blockComponentLoaders: Record<string, BlockComponentLoader> = {
     import('~/components/content/blocks/FootnotesBlock.vue'),
   'my-website/mega-gallery': () =>
     import('~/components/content/blocks/MegaGalleryBlock.vue'),
+  'tailless/repeater': () =>
+    import('~/components/content/blocks/RepeaterBlock.vue'),
+  'tailless/collection': () =>
+    import('~/components/content/blocks/CollectionBlock.vue'),
+  'tailless/testimonial': () =>
+    import('~/components/content/blocks/TestimonialBlock.vue'),
 };
 
 export const blockComponentRegistry = Object.fromEntries(

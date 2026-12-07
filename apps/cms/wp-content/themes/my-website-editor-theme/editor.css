@@ -1697,10 +1697,24 @@ h6.wp-block-heading {
 .wp-block-columns {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  grid-template-columns: var(--columns-template, repeat(auto-fit, minmax(min(18rem, 100%), 1fr)));
   gap: var(--space-5);
   width: 100%;
   background: var(--underlap-matte-color, transparent);
+}
+.wp-block-columns.is-treatment-media-text {
+  align-items: center;
+  gap: var(--space-6);
+}
+.wp-block-columns.is-treatment-media-text.has-surface {
+  padding: var(--space-5);
+  background: var(--media-text-surface, transparent);
+}
+.wp-block-columns.is-treatment-media-text.has-media-on-the-right {
+  direction: rtl;
+}
+.wp-block-columns.is-treatment-media-text.has-media-on-the-right > * {
+  direction: ltr;
 }
 .content-flow > .wp-block-columns {
   grid-column: content;
@@ -1735,6 +1749,9 @@ h6.wp-block-heading {
 @media (max-width: 767px) {
   .wp-block-columns {
     grid-template-columns: 1fr;
+  }
+  .wp-block-columns.is-treatment-media-text.has-media-on-the-right {
+    direction: ltr;
   }
   .wp-block-columns.alignwide, .wp-block-columns.alignfull {
     padding-inline: var(--space-4);

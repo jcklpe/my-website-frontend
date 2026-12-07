@@ -7,21 +7,32 @@
 
   definePageMeta({ hideSiteNav: true });
 
-  // Now text is authored on About; the current portrait follows the Home CMS field.
+  // Now statement lives in standalone /now page content; portrait follows the Home CMS hero group.
   const {
-    data: aboutPage,
+    data: nowPage,
     error,
     status,
   } = await useAsyncData('now-page-source', () =>
-    queryWordPressPageByUri('/about'),
+    queryWordPressPageByUri('/now'),
   );
 
   const isLoading = computed(
     () => status.value === 'idle' || status.value === 'pending',
   );
 
-  const nowContent = computed(() => aboutPage.value?.nowContent ?? '');
-  const hasContent = computed(() => Boolean(nowContent.value.trim()));
+  const nowBlocks = computed(() => nowPage.value?.blocks ?? []);
+  const nowContent = computed(() => nowPage.value?.nowContent ?? '');
+  const hasContent = computed(
+    () => nowBlocks.value.length > 0 || Boolean(nowContent.value.trim()),
+  );
+  const displayHeading = computed(
+    () => nowPage.value?.displayHeading || "What I'm doing now",
+  );
+  const seoDescription = computed(
+    () =>
+      nowPage.value?.seoDescription ||
+      'What Aslan French is focused on right now — a short, current statement of work and direction.',
+  );
 
   const { getHomeContent } = useHomeSurfacePrefetch();
   const { data: homeContent } = await useAsyncData('homepage-content', () =>
@@ -35,15 +46,14 @@
   }));
 
   useSiteSeoMeta({
-    title: () => 'Now',
-    description: () =>
-      'What Aslan French is focused on right now — a short, current statement of work and direction.',
+    title: () => nowPage.value?.title || 'Now',
+    description: () => seoDescription.value,
   });
 </script>
 
 <template>
   <article class="now-page">
-    <h1 class="title">What I'm doing now</h1>
+    <h1 class="title">{{ displayHeading }}</h1>
 
     <figure v-if="portrait" class="portrait">
       <img
@@ -56,7 +66,8 @@
       />
     </figure>
 
-    <div v-if="hasContent" class="body" v-html="nowContent" />
+    <BlockRenderer v-if="nowBlocks.length" class="body" :blocks="nowBlocks" />
+    <div v-else-if="hasContent" class="body" v-html="nowContent" />
     <p v-else-if="isLoading" class="body empty">Loading…</p>
     <p v-else-if="error" class="body empty">
       The Now statement could not be loaded right now.
@@ -106,6 +117,7 @@
   }
 
   .body {
+    display: block;
     color: var(--type-body-color);
     font-family: var(--font-sans);
     font-size: var(--type-body-size);

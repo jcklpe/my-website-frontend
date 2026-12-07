@@ -1,20 +1,27 @@
 <script setup lang="ts">
   import type { WordPressPage } from '~/types/wordpress';
 
-  const {
-    data: aboutPage,
-    error,
-    status,
-  } = await useAsyncData<WordPressPage | null>('about-page', () =>
-    queryWordPressPageByUri('/about'),
-  );
+  const [
+    { data: aboutPage, error, status },
+    { data: nowPage },
+  ] = await Promise.all([
+    useAsyncData<WordPressPage | null>('about-page', () =>
+      queryWordPressPageByUri('/about'),
+    ),
+    useAsyncData<WordPressPage | null>('about-now-section', () =>
+      queryWordPressPageByUri('/now'),
+    ),
+  ]);
 
   const isLoading = computed(
     () => status.value === 'idle' || status.value === 'pending',
   );
   const aboutBlocks = computed(() => aboutPage.value?.blocks ?? []);
+  const nowBlocks = computed(() => nowPage.value?.blocks ?? []);
   const nowContent = computed(() => aboutPage.value?.nowContent ?? '');
-  const hasNowContent = computed(() => Boolean(nowContent.value.trim()));
+  const hasNowContent = computed(
+    () => nowBlocks.value.length > 0 || Boolean(nowContent.value.trim()),
+  );
   const displayHeading = computed(
     () => aboutPage.value?.displayHeading || aboutPage.value?.title || 'About',
   );
@@ -51,7 +58,12 @@
 
       <section v-if="hasNowContent" id="now" class="now-section">
         <h2 class="now-heading">Now</h2>
-        <div class="now-body" v-html="nowContent" />
+        <BlockRenderer
+          v-if="nowBlocks.length"
+          class="now-body"
+          :blocks="nowBlocks"
+        />
+        <div v-else class="now-body" v-html="nowContent" />
       </section>
     </div>
   </article>

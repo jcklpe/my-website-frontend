@@ -144,7 +144,19 @@ const BLOCK_NAMES: Record<string, string> = {
   accordionItem: 'core/accordion-item',
   separator: 'core/separator',
   footnotes: 'core/footnotes',
+  repeater: 'tailless/repeater',
+  collection: 'tailless/collection',
 };
+
+export function resolveLinkHref(raw: unknown): string {
+  if (typeof raw === 'string') return raw.trim();
+  if (raw && typeof raw === 'object') {
+    const obj = raw as Record<string, unknown>;
+    if (typeof obj.url === 'string' && obj.url.trim()) return obj.url.trim();
+    if (typeof obj.docId === 'string' && obj.docId.trim()) return `/${obj.docId.trim().replace(/^\/+|\/+$/g, '')}`;
+  }
+  return '';
+}
 
 const MARK_TAGS: Record<string, string> = {
   strong: 'strong',
@@ -629,6 +641,10 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
       case 'separator':
         return `<hr class="${classes('wp-block-separator', 'has-alpha-channel-opacity', align(node), className)}"/>`;
 
+      case 'repeater':
+      case 'collection':
+        return '';
+
       case 'footnotes': {
         const notes = (node.notes as { id: string; inline: Span[] }[]) ?? [];
         return `<ol class="wp-block-footnotes">${notes
@@ -647,8 +663,13 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
   function visit(id: string, parentClientId: string | null) {
     const node = nodes[id];
     if (!node) return;
-    const blockName =
-      node.type === 'gallery' && node.style?.layout === 'masonry'
+    const contractName =
+      node.type === 'group' && typeof node.contract === 'string' && node.contract.trim()
+        ? node.contract.trim()
+        : '';
+    const blockName = contractName
+      ? `tailless/${contractName}`
+      : node.type === 'gallery' && node.style?.layout === 'masonry'
         ? 'my-website/mega-gallery'
         : isHorizontalGroup(node)
           ? 'core/columns'
@@ -662,6 +683,25 @@ export function compileContentGraph(graph: ContentGraph): GutenbergBlock[] {
       parentClientId,
       attributes: {
         ...(node.style ?? {}),
+        ...(contractName
+          ? { contract: contractName, fields: node.fields ?? {} }
+          : {}),
+        ...(node.type === 'repeater'
+          ? {
+              view: node.view ?? 'list',
+              fields: node.fields ?? [],
+              items: node.items ?? [],
+            }
+          : {}),
+        ...(node.type === 'collection'
+          ? {
+              kind: node.kind ?? 'post',
+              limit: node.limit ?? 6,
+              sort: node.sort ?? 'date_desc',
+              view: node.view ?? 'list',
+              ...(node.tags ? { tags: node.tags } : {}),
+            }
+          : {}),
         ...(node.type === 'code' && node.language
           ? { language: node.language }
           : {}),
